@@ -140,9 +140,96 @@ paths:
           description: Demande invalide (aucune réponse du client, message trop long)
         "503":
           description: La demande n'a pas pu être enregistrée
+    get:
+      tags: [Briefs]
+      summary: Liste les demandes d'un client
+      description: De la plus récente à la plus ancienne. Prototype, sans authentification.
+      operationId: listBriefs
+      parameters:
+        - name: email
+          in: query
+          required: true
+          schema:
+            type: string
+          example: leonie.durand@company.com
+      responses:
+        "200":
+          description: Les demandes du client
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Brief"
+
+  /briefs/{brief_id}:
+    get:
+      tags: [Briefs]
+      summary: Le suivi d'une demande
+      operationId: getBrief
+      parameters:
+        - name: brief_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: DEM-20261104-7A2C
+      responses:
+        "200":
+          description: La demande, avec son avancement et son historique
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Brief"
+        "404":
+          description: Demande introuvable
 
 components:
   schemas:
+    Brief:
+      type: object
+      description: Une demande enregistrée. step va de 1 (brief reçu) à 5 (validé).
+      required: [id, created_at, answers, aromas, step, history]
+      properties:
+        id:
+          type: string
+          example: DEM-20261104-7A2C
+        created_at:
+          type: string
+          format: date-time
+        client:
+          type: [object, "null"]
+          properties:
+            name: { type: string }
+            company: { type: string }
+            email: { type: string }
+        answers:
+          type: array
+          items: { type: string }
+        aromas:
+          type: array
+          items:
+            type: object
+            required: [source_id, name]
+            properties:
+              source_id: { type: string }
+              name: { type: string }
+        message:
+          type: [string, "null"]
+        step:
+          type: integer
+          minimum: 1
+          maximum: 5
+        history:
+          type: array
+          items:
+            type: object
+            required: [date, step, label]
+            properties:
+              date: { type: string, format: date-time }
+              step: { type: integer }
+              label: { type: string }
+
     BriefRequest:
       type: object
       required: [answers]

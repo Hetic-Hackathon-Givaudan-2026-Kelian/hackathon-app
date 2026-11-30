@@ -1,34 +1,14 @@
-import json
 from datetime import datetime
-from pathlib import Path
 from secrets import token_hex
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from backend.config import settings
+from backend.briefs.factory import build_brief_repository
+from backend.briefs.models import Brief, BriefRequest, Event
 
 router = APIRouter(prefix="/briefs", tags=["Briefs"])
-
-
-class AttachedAroma(BaseModel):
-    source_id: str
-    name: str
-
-
-class Client(BaseModel):
-    """Le client connecté. Prototype : compte de démo, sans vérification côté back."""
-
-    name: str
-    company: str
-    email: str
-
-
-class BriefRequest(BaseModel):
-    client: Client | None = None
-    answers: list[str] = Field(min_length=1, description="Ce que le client a dit à Umi")
-    aromas: list[AttachedAroma] = Field(default_factory=list)
-    message: str | None = Field(default=None, max_length=2000)
+repository = build_brief_repository()
 
 
 class BriefResponse(BaseModel):
@@ -38,33 +18,37 @@ class BriefResponse(BaseModel):
 
 
 @router.post("", response_model=BriefResponse, status_code=201)
-def send_brief(brief: BriefRequest) -> BriefResponse:
+def send_brief(request: BriefRequest) -> BriefResponse:
     """Enregistre la demande du client pour les experts Givaudan.
 
-    Prototype : la demande est écrite dans un fichier JSON. En V1, elle serait
-    transmise aux outils existants (CRM, suivi des projets) sans ressaisie.
+    Prototype : pas de back-office, la demande reste à l'étape « Brief reçu ».
     """
     now = datetime.now().astimezone()
-    brief_id = f"DEM-{now:%Y%m%d}-{token_hex(2).upper()}"
-
-    folder = Path(settings.briefs_dir)
+    brief = Brief(
+        **request.model_dump(),
+        id=f"DEM-{now:%Y%m%d}-{token_hex(2).upper()}",
+        created_at=now,
+        history=[Event(date=now, step=1, label="Brief validé et envoyé avec Umi")],
+    )
     try:
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / f"{brief_id}.json").write_text(
-            json.dumps(
-                {
-                    "id": brief_id,
-                    "created_at": now.isoformat(),
-                    **brief.model_dump(),
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
+        repository.save(brief)
     except OSError as e:
         raise HTTPException(
             status_code=503, detail="La demande n'a pas pu être enregistrée."
         ) from e
 
-    return BriefResponse(id=brief_id, status="sent", created_at=now)
+    return BriefResponse(id=brief.id, status="sent", created_at=now)
+
+
+@router.get("", response_model=list[Brief])
+def list_briefs(email: str) -> list[Brief]:
+    """Les demandes d'un client, de la plus récente à la plus ancienne."""
+    return repository.list_for(email)
+
+
+@router.get("/{brief_id}", response_model=Brief)
+def get_brief(brief_id: str) -> Brief:
+    brief = repository.get(brief_id)
+    if brief is None:
+        raise HTTPException(status_code=404, detail="Demande introuvable.")
+    return brief

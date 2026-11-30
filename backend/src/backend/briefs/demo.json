@@ -1,0 +1,41 @@
+[
+  {
+    "id": "DEM-20261104-7A2C",
+    "created_at": "2026-11-04T10:12:00+01:00",
+    "client": {
+      "name": "Léonie Durand",
+      "company": "Maison Durand",
+      "email": "leonie.durand@company.com"
+    },
+    "answers": ["Un yaourt aux fruits rouges", "Plutôt sucré", "Aucune exigence"],
+    "aromas": [
+      { "source_id": "AR-2087", "name": "Fraise des bois" },
+      { "source_id": "AR-2112", "name": "Framboise" },
+      { "source_id": "AR-2140", "name": "Cassis" }
+    ],
+    "message": "Nous lançons la gamme au printemps.",
+    "step": 3,
+    "history": [
+      { "date": "2026-11-04T10:12:00+01:00", "step": 1, "label": "Brief validé et envoyé avec Umi" },
+      { "date": "2026-11-05T09:30:00+01:00", "step": 2, "label": "Votre brief est pris en charge par Camille Martin" },
+      { "date": "2026-11-12T16:00:00+01:00", "step": 3, "label": "Échantillons envoyés : 3 références · colis n° 6A1940257" }
+    ]
+  },
+  {
+    "id": "DEM-20261120-3F81",
+    "created_at": "2026-11-20T14:40:00+01:00",
+    "client": {
+      "name": "Léonie Durand",
+      "company": "Maison Durand",
+      "email": "leonie.durand@company.com"
+    },
+    "answers": ["Un sirop à la vanille", "Notes gourmandes", "Bio"],
+    "aromas": [{ "source_id": "AR-1042", "name": "Vanille bourbon" }],
+    "message": null,
+    "step": 2,
+    "history": [
+      { "date": "2026-11-20T14:40:00+01:00", "step": 1, "label": "Brief validé et envoyé avec Umi" },
+      { "date": "2026-11-21T11:05:00+01:00", "step": 2, "label": "Votre brief est pris en charge par Camille Martin" }
+    ]
+  }
+]
