@@ -1,95 +1,153 @@
 import { useState } from "react";
 
-type Message = { role: "user" | "assistant"; content: string };
+import { toCardData } from "./aromas";
+import Confirmation from "./screens/Confirmation";
+import Conversation from "./screens/Conversation";
+import Landing from "./screens/Landing";
+import Login from "./screens/Login";
+import Summary from "./screens/Summary";
+import { useChat } from "./useChat";
+import type { User } from "./user";
+
+type Screen = "landing" | "login" | "conversation" | "summary" | "sent";
 
 export default function App() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [tools, setTools] = useState<string[]>([]);
-  const [input, setInput] = useState("");
+  const [screen, setScreen] = useState<Screen>("landing");
+  const [selection, setSelection] = useState<string[] | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [briefId, setBriefId] = useState("");
+  const [user, setUser] = useState<User | null>(null);
+  const chat = useChat();
 
-  async function send() {
-    const question = input;
-    const history = messages;
-    let answer = "";
+  const aromas = chat.aromas.map(toCardData);
+  const selected = selection ?? aromas.map((a) => a.id);
+  const attached = aromas.filter((a) => selected.includes(a.id));
+  const answers = chat.messages
+    .filter((m) => m.role === "user")
+    .map((m) => m.content);
 
-    setInput("");
-    setTools([]);
-    setMessages([...history, { role: "user", content: question }]);
+  function toggle(id: string) {
+    setSelection(
+      selected.includes(id)
+        ? selected.filter((x) => x !== id)
+        : [...selected, id],
+    );
+  }
 
-    const response = await fetch("/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: question, history }),
-    });
+  function newRequest() {
+    chat.reset();
+    setSelection(null);
+    setBriefId("");
+    setScreen("conversation");
+  }
 
-    const reader = response.body!.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-
-      buffer += decoder.decode(value);
-      const lines = buffer.split("\n\n");
-      buffer = lines.pop()!;
-
-      for (const line of lines) {
-        const event = JSON.parse(line.replace("data: ", ""));
-
-        if (event.type === "tool_call") {
-          setTools((t) => [
-            ...t,
-            `🔧 ${event.tool_name} ${JSON.stringify(event.arguments)}`,
-          ]);
-        }
-        if (event.type === "text") {
-          answer += event.content;
-        }
-        if (event.type === "error") {
-          answer += `⚠️ ${event.message}`;
-        }
-
-        setMessages([
-          ...history,
-          { role: "user", content: question },
-          { role: "assistant", content: answer },
-        ]);
-      }
+  async function sendBrief(message: string) {
+    setSending(true);
+    setSendError(null);
+    try {
+      const response = await fetch("/briefs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          answers,
+          client: user
+            ? {
+                name: `${user.firstName} ${user.lastName}`,
+                company: user.company,
+                email: user.email,
+              }
+            : null,
+          aromas: attached.map((a) => ({ source_id: a.id, name: a.name })),
+          message: message.trim() || null,
+        }),
+      });
+      if (!response.ok) throw new Error();
+      const brief = (await response.json()) as { id: string };
+      setBriefId(brief.id);
+      setScreen("sent");
+    } catch {
+      setSendError(
+        "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
+      );
+    } finally {
+      setSending(false);
     }
   }
 
-  return (
-    <div className="app">
-      <h1>Givaudan · Assistant</h1>
-
-      <div className="messages">
-        {messages.map((m, i) => (
-          <div key={i} className={`msg ${m.role}`}>
-            {m.content}
-          </div>
-        ))}
-        {tools.map((t, i) => (
-          <div key={i} className="tool">
-            {t}
-          </div>
-        ))}
+  if (screen === "landing") {
+    return (
+      <div key="landing" className="screen-fade">
+        <Landing onStart={() => setScreen(user ? "conversation" : "login")} />
       </div>
+    );
+  }
 
-      <form
-        className="input"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send();
-        }}
-      >
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Pose ta question…"
+  if (screen === "login") {
+    return (
+      <div key="login" className="screen-fade">
+        <Login
+          onLogin={(u) => {
+            setUser(u);
+            setScreen("conversation");
+          }}
+          onBack={() => setScreen("landing")}
         />
-        <button>Envoyer</button>
-      </form>
+      </div>
+    );
+  }
+
+  if (screen === "summary") {
+    return (
+      <div key="summary" className="screen-fade">
+        <Summary
+          user={user}
+          answers={answers}
+          aromas={attached}
+          sending={sending}
+          error={sendError}
+          onBack={() => setScreen("conversation")}
+          onSend={sendBrief}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "sent") {
+    return (
+      <div key="sent" className="screen-fade">
+        <Confirmation
+          user={user}
+          id={briefId}
+          aromaCount={attached.length}
+          onNew={newRequest}
+          onHome={() => {
+            newRequest();
+            setScreen("landing");
+          }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div key="conversation" className="screen-fade">
+      <Conversation
+        user={user}
+        messages={chat.messages}
+        suggestions={chat.suggestions}
+        loading={chat.loading}
+        error={chat.error}
+        onSend={chat.send}
+        onCancel={() => {
+          chat.reset();
+          setSelection(null);
+        }}
+        onSummary={() => setScreen("summary")}
+        aromas={aromas}
+        selected={selected}
+        onToggle={toggle}
+      />
     </div>
   );
 }
