@@ -1,4 +1,4 @@
-# Umi — assistant de commande d'arômes
+# Umi assistant de commande d'arômes
 
 **En ligne : https://umi-y1al.onrender.com**
 Hébergement gratuit : après 15 min sans visite, le site met environ une minute à se réveiller.
