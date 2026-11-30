@@ -12,8 +12,8 @@ type Props = {
 /** Connexion d'après la maquette « Authentification ».
  *  Prototype : un seul compte de démo, vérifié côté navigateur (voir user.ts). */
 export default function Login({ onLogin, onBack }: Props) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO_USER.email);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [error, setError] = useState<string | null>(null);
 
   function submit() {

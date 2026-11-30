@@ -4,7 +4,7 @@ import type { AromaCardData } from "../aromas";
 import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
-import type { Message } from "../useChat";
+import type { AnswerSource, Message } from "../useChat";
 import type { User } from "../user";
 
 type Props = {
@@ -13,6 +13,7 @@ type Props = {
   suggestions: string[];
   loading: boolean;
   error: string | null;
+  notice: string | null;
   onSend: (text: string) => void;
   onCancel: () => void;
   onSummary: () => void;
@@ -31,6 +32,7 @@ export default function Conversation({
   suggestions,
   loading,
   error,
+  notice,
   onSend,
   onCancel,
   onSummary,
@@ -49,6 +51,7 @@ export default function Conversation({
     last?.role === "assistant" ? last.content : opening
   ).replaceAll("**", "");
   const isQuestion = question.trim().endsWith("?");
+  const source = last?.role === "assistant" ? last.source : null;
   const answers = messages
     .map((m, i) => ({ ...m, index: i }))
     .filter((m) => m.role === "user")
@@ -149,6 +152,15 @@ export default function Conversation({
           ) : (
             <div key={question} className="anim-up">
               <h1 className="question">{question}</h1>
+              {source && <SourceBadge source={source} />}
+              {notice && (
+                <p className="notice" role="status">
+                  <span className="info-icon" aria-hidden="true">
+                    i
+                  </span>
+                  {notice}
+                </p>
+              )}
               {isQuestion && (
                 <p className="hint">
                   Vous pouvez répondre librement
@@ -201,5 +213,25 @@ export default function Conversation({
         </form>
       </main>
     </div>
+  );
+}
+
+/** « Réponse pré-calculée · qwen3.5:4b · 30 novembre » : le jury sait ce qu'il voit. */
+function SourceBadge({ source }: { source: AnswerSource }) {
+  if (source.kind === "direct") {
+    return <p className="source-badge">Générée en direct</p>;
+  }
+  const date = source.generated_at
+    ? new Date(source.generated_at).toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "long",
+      })
+    : null;
+  return (
+    <p className="source-badge">
+      Réponse pré-calculée
+      {source.model && ` · ${source.model}`}
+      {date && ` · ${date}`}
+    </p>
   );
 }

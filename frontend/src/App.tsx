@@ -138,6 +138,7 @@ export default function App() {
         suggestions={chat.suggestions}
         loading={chat.loading}
         error={chat.error}
+        notice={chat.notice}
         onSend={chat.send}
         onCancel={() => {
           chat.reset();
