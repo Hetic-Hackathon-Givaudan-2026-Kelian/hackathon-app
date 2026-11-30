@@ -1,6 +1,6 @@
 /** Le client connecté, renvoyé par POST /auth/login.
  *  Prototype : les comptes de démo et de test sont en base (db/init/).
- *  En V1, la connexion passera par l'annuaire clients de Givaudan. */
+ *  En production, la connexion passerait par l'annuaire clients de Givaudan. */
 export type User = {
   firstName: string;
   lastName: string;
@@ -45,3 +45,14 @@ export async function login(email: string, password: string): Promise<User> {
     company: account.company,
   };
 }
+
+export function initials(user: User): string {
+  return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
+}
+
+/** Le contact Givaudan du compte de démo (fictif). */
+export const DEMO_CONTACT = {
+  name: "Camille Martin",
+  role: "Chargée de clientèle arômes",
+  email: "camille.martin@exemple.com",
+};

@@ -36,4 +36,4 @@ Le schéma, les données de démo et les comptes de test sont dans `db/init/`, j
 - **+** Le mot de passe n'est plus dans le code du front.
 - **−** Un service de plus à surveiller, et une première requête lente si Neon dort.
 - **−** Les essais restent en base : `scripts/init_db.py --reset` remet la démo à zéro entre deux tests.
-- **À revoir si** on passe à une vraie authentification (V1) : sessions ou jetons, et un compte par client.
+- **À revoir si** Givaudan déploie l'outil pour de vrai : connexion par son annuaire clients, avec sessions ou jetons.

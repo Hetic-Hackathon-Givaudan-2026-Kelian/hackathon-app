@@ -109,8 +109,8 @@ paths:
       tags: [Briefs]
       summary: Envoie la demande du client aux experts Givaudan
       description: |
-        Prototype : la demande est enregistrée dans un fichier JSON (ia/data/briefs/).
-        En V1, elle serait transmise aux outils existants (CRM, suivi des projets).
+        Prototype : la demande est enregistrée en base PostgreSQL (ADR 0006).
+        En production, elle serait transmise aux outils existants (CRM, suivi des projets).
       operationId: sendBrief
       requestBody:
         required: true

@@ -12,7 +12,7 @@ Projet du Givaudan AI Challenge 2026 (HETIC), équipe Peanuts.
 | | En ligne (démo) | En production |
 |---|---|---|
 | Réponses d'Umi | Pré-calculées avec le vrai modèle, sur les parcours de démo ([ADR 0005](docs/ADR/0005-cache-ia.md)) | Générées en direct par l'API de l'équipe data |
-| Connexion | Un compte de démo (Léonie Durand), pré-rempli | Le compte du client |
+| Connexion | Comptes de démo et de test en base, mot de passe haché, sans session | Le compte client, par l'annuaire Givaudan |
 | Envoi de la demande | Enregistrée en base, sans back-office : les étapes de démo sont fixées | Transmise aux outils des experts, qui font avancer les étapes |
 | Catalogue | 201 arômes de démonstration | Le catalogue Givaudan |
 
@@ -58,13 +58,14 @@ Le script écrit `ia/cache/responses.json`, à relire en PR avant de fusionner.
 Navigateur ──► FastAPI ──► AgentPort ──┬── DataApiAgent   (API data, en direct)
                 │                      ├── CacheAgent     (réponses pré-calculées)
                 │                      └── PydanticAIAgent (agent de secours)
+                ├── BriefRepository ──► PostgreSQL (comptes, demandes, commandes)
                 └── sert aussi le front construit (une seule adresse)
 ```
 
 Le moteur se choisit avec `AGENT_ENGINE`, sans toucher au front ni à la route `/chat`.
 
 - `frontend/` : React + Vite
-- `backend/src/backend/` : `api/` (routes), `agent/` (port et adaptateurs), `services/` (API data, cache)
+- `backend/src/backend/` : `api/` (routes), `agent/` (port et adaptateurs), `briefs/` (demandes et leur stockage), `services/` (API data, cache)
 - `ia/cache/` : parcours de démo et réponses pré-calculées
 - `db/init/` : schéma de la base et données de démo
 - `openapi.yaml` : le contrat de notre API — `ia/contrat-api.json` : celui de l'API data

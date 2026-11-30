@@ -14,7 +14,7 @@ class LoginRequest(BaseModel):
 
 @router.post("/login", response_model=User)
 def login(request: LoginRequest) -> User:
-    """Vérifie l'adresse et le mot de passe. Prototype : pas de session ni de jeton (V1)."""
+    """Vérifie l'adresse et le mot de passe. Prototype : pas de session ni de jeton."""
     try:
         user = authenticate(request.email, request.password)
     except StorageError as error:
