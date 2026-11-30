@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Limonade aux agrumes",
+    "messages": ["Une limonade aux agrumes", "Plutôt acidulée", "Aucune exigence"]
+  },
+  {
+    "name": "Yaourt aux fruits rouges",
+    "messages": ["Un yaourt", "Fruits rouges", "Plutôt sucré"]
+  }
+]

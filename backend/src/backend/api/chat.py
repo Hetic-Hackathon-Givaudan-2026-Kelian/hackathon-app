@@ -22,3 +22,8 @@ async def chat(request: ChatRequest):
             yield f"data: {event.model_dump_json()}\n\n"
 
     return StreamingResponse(generer(), media_type="text/event-stream")
+
+
+@router.get("/starters")
+def starters() -> list[str]:
+    return getattr(agent, "starters", list)()

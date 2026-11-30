@@ -81,6 +81,24 @@ paths:
         "422":
           description: Requête invalide (champ manquant ou mauvais type)
 
+  /chat/starters:
+    get:
+      tags: [Chat]
+      summary: Premières phrases des parcours de démo
+      description: |
+        En production (AGENT_ENGINE=cache), les débuts de conversation prévus dans le cache,
+        à proposer au client. Liste vide quand l'assistant répond en direct.
+      responses:
+        "200":
+          description: Les phrases proposées
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+              example: ["Une limonade aux agrumes", "Un yaourt"]
+
   /briefs:
     post:
       tags: [Briefs]
@@ -205,6 +223,27 @@ components:
           const: text
         content:
           type: string
+        source:
+          $ref: "#/components/schemas/AnswerSource"
+
+    AnswerSource:
+      type: object
+      description: |
+        D'où vient la réponse. Le front l'affiche, il ne la devine pas.
+        direct : générée en direct par l'API data ; cache : pré-calculée avec le vrai modèle ;
+        unavailable : hors des parcours de démo.
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [direct, cache, unavailable]
+        model:
+          type: [string, "null"]
+          examples: ["qwen3.5:4b"]
+        generated_at:
+          type: [string, "null"]
+          description: Date de calcul de la réponse (cache uniquement)
+          examples: ["2026-11-30T14:00:00+00:00"]
 
     ToolCallEvent:
       type: object

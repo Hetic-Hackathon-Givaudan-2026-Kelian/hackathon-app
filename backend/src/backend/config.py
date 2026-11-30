@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    agent_engine: Literal["pydantic_ai", "data_api"] = "pydantic_ai"
+    agent_engine: Literal["pydantic_ai", "data_api", "cache"] = "pydantic_ai"
 
     llm_provider: Literal["ollama", "mistral"] = "ollama"
     llm_model: str = "qwen3.5:4b"
@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     data_api_timeout: float = 60.0
 
     data_api_fake: bool = False
+
+    cache_file: str = "../ia/cache/responses.json"
 
 
 settings = Settings()
