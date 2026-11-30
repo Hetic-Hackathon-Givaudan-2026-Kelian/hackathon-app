@@ -10,6 +10,7 @@ export default defineConfig({
       // Le front appelle /chat, Vite redirige vers le back FastAPI
       "/chat": "http://localhost:8000",
       "/briefs": "http://localhost:8000",
+      "/health": "http://localhost:8000",
     },
   },
 });

@@ -35,11 +35,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [status]
+                required: [status, engine]
                 properties:
                   status:
                     type: string
                     example: ok
+                  engine:
+                    type: string
+                    enum: [pydantic_ai, data_api, cache]
+                    description: Le moteur qui répond (cache en production)
+                    example: cache
 
   /chat:
     post:

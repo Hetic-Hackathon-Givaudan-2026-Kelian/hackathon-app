@@ -15,7 +15,7 @@ app.include_router(briefs_router)
 
 @app.get("/health")
 def get_server_health():
-    return {"status": "ok"}
+    return {"status": "ok", "engine": settings.agent_engine}
 
 
 if settings.static_dir and Path(settings.static_dir).is_dir():
