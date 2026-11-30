@@ -7,6 +7,7 @@ type Props = {
   id: string;
   aromaCount: number;
   onNew: () => void;
+  onTrack: () => void;
   onHome: () => void;
 };
 
@@ -15,13 +16,14 @@ export default function Confirmation({
   id,
   aromaCount,
   onNew,
+  onTrack,
   onHome,
 }: Props) {
   return (
     <div className="page confirmation-page">
       <Header trail={["Umi", "Demande transmise"]} user={user}>
         <button className="btn btn-outline" onClick={onHome}>
-          Retour à l'accueil
+          Mon espace client
         </button>
       </Header>
 
@@ -43,9 +45,14 @@ export default function Confirmation({
             Givaudan. Un expert va étudier votre demande et reviendra vers vous.
             Gardez ce numéro pour vos échanges avec nous.
           </p>
-          <button className="btn btn-plum btn-cta" onClick={onNew}>
-            Démarrer une nouvelle demande
-          </button>
+          <div className="confirm-actions">
+            <button className="btn btn-plum btn-cta" onClick={onTrack}>
+              Suivre ma demande <span aria-hidden="true">→</span>
+            </button>
+            <button className="btn btn-outline" onClick={onNew}>
+              Démarrer une nouvelle demande
+            </button>
+          </div>
         </section>
       </main>
     </div>
