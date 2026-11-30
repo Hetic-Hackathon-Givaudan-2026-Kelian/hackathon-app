@@ -12,7 +12,7 @@ def build_agent() -> AgentPort:
 
         return DataApiAgent()
     if settings.agent_engine == "cache":
-        from backend.agent.adapters.cache_adapter.py import CacheAgent
+        from backend.agent.adapters.cache_adapter import CacheAgent
 
         return CacheAgent()
     raise ValueError(f"Moteur d'agent inconnu : {settings.agent_engine}")
