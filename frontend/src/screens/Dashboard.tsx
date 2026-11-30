@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   briefTitle,
   briefTone,
+  canOrder,
   fetchBriefs,
   formatDate,
   type Brief,
@@ -17,11 +18,18 @@ type Props = {
   user: User;
   onNew: () => void;
   onOpen: (id: string) => void;
+  onOrder: (id: string) => void;
   onLogout: () => void;
 };
 
 /** Espace client : les demandes du client et leur avancement. */
-export default function Dashboard({ user, onNew, onOpen, onLogout }: Props) {
+export default function Dashboard({
+  user,
+  onNew,
+  onOpen,
+  onOrder,
+  onLogout,
+}: Props) {
   const [briefs, setBriefs] = useState<Brief[] | null>(null);
   const [error, setError] = useState(false);
 
@@ -86,17 +94,32 @@ export default function Dashboard({ user, onNew, onOpen, onLogout }: Props) {
               <div className="brief-body">
                 <div className="brief-head">
                   <div>
-                    <h3>{briefTitle(brief)}</h3>
+                    <h3>
+                      {briefTitle(brief)}
+                      {canOrder(brief) && (
+                        <span className="order-badge">À commander</span>
+                      )}
+                    </h3>
                     <p className="brief-meta">
                       Créée le {formatDate(brief.created_at)} · Réf. {brief.id}
                     </p>
                   </div>
-                  <button
-                    className="btn btn-outline btn-small"
-                    onClick={() => onOpen(brief.id)}
-                  >
-                    Voir le suivi
-                  </button>
+                  <div className="brief-actions">
+                    {canOrder(brief) && (
+                      <button
+                        className="btn btn-plum btn-small"
+                        onClick={() => onOrder(brief.id)}
+                      >
+                        Commander
+                      </button>
+                    )}
+                    <button
+                      className="btn btn-outline btn-small"
+                      onClick={() => onOpen(brief.id)}
+                    >
+                      Voir le suivi
+                    </button>
+                  </div>
                 </div>
                 <StepChecks step={brief.step} />
               </div>

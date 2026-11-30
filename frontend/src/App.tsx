@@ -147,6 +147,7 @@ export default function App() {
           user={user}
           onNew={newRequest}
           onOpen={openTracking}
+          onOrder={openOrder}
           onLogout={logout}
         />
       </div>

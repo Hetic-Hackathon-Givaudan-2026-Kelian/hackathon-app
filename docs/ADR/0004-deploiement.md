@@ -1,6 +1,6 @@
 # ADR 0004 — Déploiement sur Render, en une seule image
 
-- **Statut** : acceptée
+- **Statut** : acceptée — pour la base, remplacée par l'[ADR 0006](0006-base-postgresql.md)
 - **Date** : 30/11/2026
 - **Décideur** : Kelian Halleray (tech lead)
 

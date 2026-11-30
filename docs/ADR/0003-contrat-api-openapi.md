@@ -22,4 +22,4 @@ Le back s'appuie sur cette version. Si leur API change, l'équipe data met à jo
 ## Conséquences
 
 - Le front et les data peuvent lire le contrat sans lancer le back, et ses changements apparaissent dans l'historique Git.
-- Le fichier peut prendre du retard sur le code. On le vérifie en relecture de PR ; un test automatique pourra être ajouté en V1.
+- Le fichier peut prendre du retard sur le code. On le vérifie en relecture de PR ; un test automatique pourra être ajouté plus tard.
