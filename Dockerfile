@@ -14,7 +14,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     PYTHONUNBUFFERED=1 \
     STATIC_DIR=/app/static \
-    BRIEFS_DIR=/tmp/briefs \
+    BRIEFS_DIR=/tmp/briefs 
 
 WORKDIR /app/backend
 # Les dépendances 
@@ -24,7 +24,6 @@ COPY backend/README.md ./
 COPY backend/src ./src
 RUN uv sync --frozen --no-dev
 
-COPY ia/prompts /app/ia/prompts
 COPY --from=front /front/dist /app/static
 
 # Pas de root : l'appli tourne avec un utilisateur sans privilèges
