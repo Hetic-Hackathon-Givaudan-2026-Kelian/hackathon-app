@@ -25,3 +25,10 @@ export function checkLogin(email: string, password: string): User | null {
 export function initials(user: User): string {
   return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
 }
+
+/** Le contact Givaudan du compte de démo (fictif). */
+export const DEMO_CONTACT = {
+  name: "Camille Martin",
+  role: "Chargée de clientèle arômes",
+  email: "camille.martin@exemple.com",
+};

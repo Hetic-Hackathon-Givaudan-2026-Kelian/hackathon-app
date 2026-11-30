@@ -1,15 +1,26 @@
 import { useState } from "react";
 
 import { toCardData } from "./aromas";
+import Order from "./screens/Order";
 import Confirmation from "./screens/Confirmation";
 import Conversation from "./screens/Conversation";
+import Dashboard from "./screens/Dashboard";
 import Landing from "./screens/Landing";
 import Login from "./screens/Login";
 import Summary from "./screens/Summary";
+import Tracking from "./screens/Tracking";
 import { useChat } from "./useChat";
 import type { User } from "./user";
 
-type Screen = "landing" | "login" | "conversation" | "summary" | "sent";
+type Screen =
+  | "landing"
+  | "login"
+  | "dashboard"
+  | "tracking"
+  | "order"
+  | "conversation"
+  | "summary"
+  | "sent";
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("landing");
@@ -18,28 +29,55 @@ export default function App() {
   const [sendError, setSendError] = useState<string | null>(null);
   const [briefId, setBriefId] = useState("");
   const [user, setUser] = useState<User | null>(null);
+  const [trackingId, setTrackingId] = useState("");
   const chat = useChat();
 
   const aromas = chat.aromas.map(toCardData);
-  const selected = selection ?? aromas.map((a) => a.id);
-  const attached = aromas.filter((a) => selected.includes(a.id));
+  const selected = selection ?? aromas.map((aroma) => aroma.id);
+  const attached = aromas.filter((aroma) => selected.includes(aroma.id));
   const answers = chat.messages
-    .filter((m) => m.role === "user")
-    .map((m) => m.content);
+    .filter((message) => message.role === "user")
+    .map((message) => message.content);
 
   function toggle(id: string) {
     setSelection(
       selected.includes(id)
-        ? selected.filter((x) => x !== id)
+        ? selected.filter((selectedId) => selectedId !== id)
         : [...selected, id],
     );
   }
 
-  function newRequest() {
+  function clearRequest() {
     chat.reset();
     setSelection(null);
     setBriefId("");
+  }
+
+  function newRequest() {
+    clearRequest();
     setScreen("conversation");
+  }
+
+  function goToSpace() {
+    clearRequest();
+    setScreen("dashboard");
+  }
+
+  function openTracking(id: string) {
+    clearRequest();
+    setTrackingId(id);
+    setScreen("tracking");
+  }
+
+  function openOrder(id: string) {
+    setTrackingId(id);
+    setScreen("order");
+  }
+
+  function logout() {
+    clearRequest();
+    setUser(null);
+    setScreen("landing");
   }
 
   async function sendBrief(message: string) {
@@ -58,7 +96,12 @@ export default function App() {
                 email: user.email,
               }
             : null,
-          aromas: attached.map((a) => ({ source_id: a.id, name: a.name })),
+          aromas: attached.map((aroma) => ({
+            source_id: aroma.id,
+            name: aroma.name,
+            price_per_kg: toNumber(aroma.price),
+            lead_time_days: toNumber(aroma.leadTime),
+          })),
           message: message.trim() || null,
         }),
       });
@@ -78,7 +121,7 @@ export default function App() {
   if (screen === "landing") {
     return (
       <div key="landing" className="screen-fade">
-        <Landing onStart={() => setScreen(user ? "conversation" : "login")} />
+        <Landing onStart={() => setScreen(user ? "dashboard" : "login")} />
       </div>
     );
   }
@@ -87,11 +130,53 @@ export default function App() {
     return (
       <div key="login" className="screen-fade">
         <Login
-          onLogin={(u) => {
-            setUser(u);
-            setScreen("conversation");
+          onLogin={(loggedUser) => {
+            setUser(loggedUser);
+            setScreen("dashboard");
           }}
           onBack={() => setScreen("landing")}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "dashboard" && user) {
+    return (
+      <div key="dashboard" className="screen-fade">
+        <Dashboard
+          user={user}
+          onNew={newRequest}
+          onOpen={openTracking}
+          onLogout={logout}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "tracking" && user) {
+    return (
+      <div key={`tracking-${trackingId}`} className="screen-fade">
+        <Tracking
+          user={user}
+          id={trackingId}
+          onBack={goToSpace}
+          onOrder={openOrder}
+          onOpen={openTracking}
+          onLogout={logout}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "order" && user) {
+    return (
+      <div key="order" className="screen-fade">
+        <Order
+          user={user}
+          id={trackingId}
+          onBack={() => openTracking(trackingId)}
+          onConfirmed={openTracking}
+          onLogout={logout}
         />
       </div>
     );
@@ -121,10 +206,8 @@ export default function App() {
           id={briefId}
           aromaCount={attached.length}
           onNew={newRequest}
-          onHome={() => {
-            newRequest();
-            setScreen("landing");
-          }}
+          onTrack={() => openTracking(briefId)}
+          onHome={goToSpace}
         />
       </div>
     );
@@ -138,11 +221,9 @@ export default function App() {
         suggestions={chat.suggestions}
         loading={chat.loading}
         error={chat.error}
+        notice={chat.notice}
         onSend={chat.send}
-        onCancel={() => {
-          chat.reset();
-          setSelection(null);
-        }}
+        onCancel={goToSpace}
         onSummary={() => setScreen("summary")}
         aromas={aromas}
         selected={selected}
@@ -150,4 +231,10 @@ export default function App() {
       />
     </div>
   );
+}
+
+/** « 38.5 » → 38.5 ; texte vide ou illisible → null. */
+function toNumber(value?: string): number | null {
+  const number = Number(value);
+  return value && Number.isFinite(number) ? number : null;
 }

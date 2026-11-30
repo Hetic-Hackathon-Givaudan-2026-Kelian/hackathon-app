@@ -4,6 +4,7 @@ from pydantic import ValidationError
 
 from backend.agent.events import (
     AgentEvent,
+    AnswerSource,
     DoneEvent,
     ErrorEvent,
     Message,
@@ -11,7 +12,28 @@ from backend.agent.events import (
     ToolCallEvent,
     ToolResultEvent,
 )
-from backend.services.data_client import DataApiError, ask_assistant
+from backend.services.data_client import AskResponse, DataApiError, ask_assistant
+
+
+def events_from_answer(response: AskResponse, source: AnswerSource) -> list[AgentEvent]:
+    """Traduit une réponse de l'API data en événements pour le front."""
+    events: list[AgentEvent] = [TextEvent(content=response.answer, source=source)]
+
+    if response.suggestions:
+        events.append(
+            ToolResultEvent(tool_name="suggestions", result=response.suggestions)
+        )
+
+    if response.status == "recommendations_ready" and response.sources:
+        events.append(
+            ToolResultEvent(
+                tool_name="recommend_aromas",
+                result=[source.model_dump() for source in response.sources],
+            )
+        )
+
+    events.append(DoneEvent())
+    return events
 
 
 class DataApiAgent:
@@ -33,15 +55,6 @@ class DataApiAgent:
             )
             return
 
-        yield TextEvent(content=response.answer)
-
-        if response.suggestions:
-            yield ToolResultEvent(tool_name="suggestions", result=response.suggestions)
-
-        if response.status == "recommendations_ready" and response.sources:
-            yield ToolResultEvent(
-                tool_name="recommend_aromas",
-                result=[source.model_dump() for source in response.sources],
-            )
-
-        yield DoneEvent()
+        source = AnswerSource(kind="direct", model=response.model)
+        for event in events_from_answer(response, source):
+            yield event
