@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { toCardData } from "./aromas";
+import Order from "./screens/Order";
 import Confirmation from "./screens/Confirmation";
 import Conversation from "./screens/Conversation";
 import Dashboard from "./screens/Dashboard";
@@ -16,6 +17,7 @@ type Screen =
   | "login"
   | "dashboard"
   | "tracking"
+  | "order"
   | "conversation"
   | "summary"
   | "sent";
@@ -67,6 +69,11 @@ export default function App() {
     setScreen("tracking");
   }
 
+  function openOrder(id: string) {
+    setTrackingId(id);
+    setScreen("order");
+  }
+
   function logout() {
     clearRequest();
     setUser(null);
@@ -92,6 +99,8 @@ export default function App() {
           aromas: attached.map((aroma) => ({
             source_id: aroma.id,
             name: aroma.name,
+            price_per_kg: toNumber(aroma.price),
+            lead_time_days: toNumber(aroma.leadTime),
           })),
           message: message.trim() || null,
         }),
@@ -151,6 +160,22 @@ export default function App() {
           user={user}
           id={trackingId}
           onBack={goToSpace}
+          onOrder={openOrder}
+          onOpen={openTracking}
+          onLogout={logout}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "order" && user) {
+    return (
+      <div key="order" className="screen-fade">
+        <Order
+          user={user}
+          id={trackingId}
+          onBack={() => openTracking(trackingId)}
+          onConfirmed={openTracking}
           onLogout={logout}
         />
       </div>
@@ -206,4 +231,10 @@ export default function App() {
       />
     </div>
   );
+}
+
+/** « 38.5 » → 38.5 ; texte vide ou illisible → null. */
+function toNumber(value?: string): number | null {
+  const number = Number(value);
+  return value && Number.isFinite(number) ? number : null;
 }

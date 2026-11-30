@@ -4,8 +4,10 @@ import {
   briefTitle,
   fetchBrief,
   formatDate,
+  formatPrice,
   NEXT_STEP,
   STEPS,
+  reorderBrief,
   stepDate,
   type Brief,
 } from "../briefs";
@@ -18,14 +20,37 @@ type Props = {
   user: User;
   id: string;
   onBack: () => void;
+  onOrder: (id: string) => void;
+  onOpen: (id: string) => void;
   onLogout: () => void;
 };
 
 /** Suivi d'une demande : avancement, brief envoyé, historique. */
-export default function Tracking({ user, id, onBack, onLogout }: Props) {
+export default function Tracking({
+  user,
+  id,
+  onBack,
+  onOrder,
+  onOpen,
+  onLogout,
+}: Props) {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [error, setError] = useState(false);
   const [showFull, setShowFull] = useState(false);
+  const [reordering, setReordering] = useState(false);
+  const [reorderError, setReorderError] = useState(false);
+
+  async function reorder() {
+    setReordering(true);
+    setReorderError(false);
+    try {
+      const newBrief = await reorderBrief(id);
+      onOpen(newBrief.id);
+    } catch {
+      setReorderError(true);
+      setReordering(false);
+    }
+  }
 
   useEffect(() => {
     fetchBrief(id)
@@ -35,6 +60,9 @@ export default function Tracking({ user, id, onBack, onLogout }: Props) {
 
   const title = brief ? briefTitle(brief) : "Suivi de demande";
   const lastUpdate = brief?.history.at(-1)?.date;
+  // On commande une fois les échantillons envoyés, et une seule fois par demande.
+  const canOrder =
+    brief != null && brief.step >= 3 && brief.step < 5 && brief.order == null;
 
   return (
     <div className="page tracking-page">
@@ -87,7 +115,7 @@ export default function Tracking({ user, id, onBack, onLogout }: Props) {
                   const stepNumber = index + 1;
                   const date = stepDate(brief, stepNumber);
                   const state =
-                    stepNumber < brief.step
+                    stepNumber < brief.step || brief.step === STEPS.length
                       ? "done"
                       : stepNumber === brief.step
                         ? "current"
@@ -107,6 +135,42 @@ export default function Tracking({ user, id, onBack, onLogout }: Props) {
                 })}
               </ol>
             </section>
+
+            {brief.order && (
+              <section className="track-block anim-up">
+                <div className="track-head">
+                  <h2>Ma commande</h2>
+                  <button
+                    className="btn btn-outline btn-small"
+                    onClick={reorder}
+                    disabled={reordering}
+                  >
+                    {reordering ? "Envoi…" : "Recommander"}
+                  </button>
+                </div>
+                <dl className="brief-full">
+                  <dt>Arôme</dt>
+                  <dd>{brief.order.aroma.name}</dd>
+                  <dt>Quantité</dt>
+                  <dd>{brief.order.quantity_kg} kg</dd>
+                  <dt>Total estimé</dt>
+                  <dd>
+                    {brief.order.estimated_total != null
+                      ? formatPrice(brief.order.estimated_total)
+                      : "Sur devis"}
+                  </dd>
+                  <dt>Livraison estimée</dt>
+                  <dd>{formatDate(brief.order.estimated_delivery)}</dd>
+                  <dt>Paiement</dt>
+                  <dd>Sur facture, à 30 jours</dd>
+                </dl>
+                {reorderError && (
+                  <p className="error" role="alert">
+                    La recommande n'a pas abouti. Réessayez dans un instant.
+                  </p>
+                )}
+              </section>
+            )}
 
             <section className="track-block anim-up">
               <div className="track-head">
@@ -155,7 +219,19 @@ export default function Tracking({ user, id, onBack, onLogout }: Props) {
           <div className="side-stack">
             <aside className="side-card next-card">
               <h2>Prochaine étape</h2>
-              <p>{NEXT_STEP[brief.step]}</p>
+              <p>
+                {canOrder
+                  ? "Vos échantillons sont arrivés ? Commandez l'arôme retenu, votre contact confirme le devis."
+                  : NEXT_STEP[brief.step]}
+              </p>
+              {canOrder && (
+                <button
+                  className="btn btn-light btn-block"
+                  onClick={() => onOrder(brief.id)}
+                >
+                  Commander
+                </button>
+              )}
             </aside>
             <HelpCard title="Mon contact Givaudan" />
           </div>

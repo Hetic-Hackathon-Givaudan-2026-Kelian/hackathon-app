@@ -1877,3 +1877,103 @@ button:disabled {
     flex-direction: column;
   }
 }
+/* ---------- Commander ---------- */
+
+.btn-light {
+  margin-top: 16px;
+  background: var(--white);
+  color: var(--plum);
+}
+
+.order-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.order-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e3d3e6;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.order-choice:has(input:checked) {
+  border-color: var(--plum);
+  background: #fbf3f8;
+}
+
+.order-choice input {
+  margin-top: 4px;
+  accent-color: var(--plum);
+}
+
+.order-choice span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.order-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.order-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.order-fields input {
+  padding: 10px 12px;
+  border: 1px solid #e3d3e6;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.order-fields .muted,
+.order-fields .error {
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.order-payment {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.order-submit {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.order-summary dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  margin: 0 0 16px;
+}
+
+.order-summary dt {
+  color: #f6e3ee;
+}
+
+.order-summary dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.order-note {
+  margin: 0 0 8px !important;
+  font-size: 13px;
+}
