@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     briefs_dir: str = "../ia/data/briefs"
 
+    static_dir: str | None = None
+
     data_api_url: str = "http://host.docker.internal:8001"
 
     data_api_timeout: float = 60.0
