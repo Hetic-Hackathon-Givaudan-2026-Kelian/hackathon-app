@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from secrets import token_hex
 
@@ -13,6 +14,7 @@ from backend.briefs.models import (
     Order,
     OrderRequest,
 )
+from backend.briefs.port import StorageError
 
 router = APIRouter(prefix="/briefs", tags=["Briefs"])
 repository = build_brief_repository()
@@ -45,12 +47,12 @@ def send_brief(request: BriefRequest) -> BriefResponse:
 @router.get("", response_model=list[Brief])
 def list_briefs(email: str) -> list[Brief]:
     """Les demandes d'un client, de la plus récente à la plus ancienne."""
-    return repository.list_for(email)
+    return _read(lambda: repository.list_for(email))
 
 
 @router.get("/{brief_id}", response_model=Brief)
 def get_brief(brief_id: str) -> Brief:
-    brief = repository.get(brief_id)
+    brief = _read(lambda: repository.get(brief_id))
     if brief is None:
         raise HTTPException(status_code=404, detail="Demande introuvable.")
     return brief
@@ -66,7 +68,7 @@ def order_brief(brief_id: str, request: OrderRequest) -> Brief:
     Prototype : pas de paiement en ligne, la commande est facturée selon le
     contrat du client. Le prix et la livraison sont des estimations du catalogue.
     """
-    brief = repository.get(brief_id)
+    brief = _read(lambda: repository.get(brief_id))
     if brief is None:
         raise HTTPException(status_code=404, detail="Demande introuvable.")
     if brief.step < 3 or brief.order is not None:
@@ -90,7 +92,7 @@ def order_brief(brief_id: str, request: OrderRequest) -> Brief:
 @router.post("/{brief_id}/reorder", response_model=Brief, status_code=201)
 def reorder_brief(brief_id: str) -> Brief:
     """Recommande à l'identique une commande déjà passée, sans repasser par les échantillons."""
-    previous = repository.get(brief_id)
+    previous = _read(lambda: repository.get(brief_id))
     if previous is None or previous.order is None:
         raise HTTPException(status_code=404, detail="Commande introuvable.")
 
@@ -153,7 +155,16 @@ def _confirm_order(
 def _save(brief: Brief) -> None:
     try:
         repository.save(brief)
-    except OSError as error:
+    except StorageError as error:
         raise HTTPException(
             status_code=503, detail="La demande n'a pas pu être enregistrée."
+        ) from error
+
+
+def _read[T](read: Callable[[], T]) -> T:
+    try:
+        return read()
+    except StorageError as error:
+        raise HTTPException(
+            status_code=503, detail="Les demandes sont indisponibles pour le moment."
         ) from error

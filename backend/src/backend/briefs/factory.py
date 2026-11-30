@@ -1,8 +1,7 @@
 from backend.briefs.port import BriefRepository
-from backend.config import settings
 
 
 def build_brief_repository() -> BriefRepository:
-    from backend.briefs.adapters.file_store import FileBriefStore
+    from backend.briefs.adapters.postgres_store import PostgresBriefStore
 
-    return FileBriefStore(settings.briefs_dir)
+    return PostgresBriefStore()

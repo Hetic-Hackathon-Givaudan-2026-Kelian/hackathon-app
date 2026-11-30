@@ -14,7 +14,6 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     PYTHONUNBUFFERED=1 \
     STATIC_DIR=/app/static \
-    BRIEFS_DIR=/tmp/briefs \
     CACHE_FILE=/app/ia/cache/responses.json
 
 WORKDIR /app/backend
