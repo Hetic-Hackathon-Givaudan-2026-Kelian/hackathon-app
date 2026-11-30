@@ -1,6 +1,6 @@
 # ADR 0001 — Choix de la pile technique
 
-- **Statut** : accepté
+- **Statut** : accepté — en production, le modèle est remplacé par un cache ([ADR 0005](0005-cache-ia.md))
 - **Date** : 09/11/2026
 - **Décideur** : Kelian Halleray (tech lead)
 
