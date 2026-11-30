@@ -255,6 +255,40 @@ paths:
                 $ref: "#/components/schemas/Brief"
         "404":
           description: Commande introuvable
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Connexion avec le compte de démo
+      description: Vérifie l'adresse et le mot de passe (haché en base). Prototype, sans session ni jeton.
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+            example: { email: leonie.durand@company.com, password: umi2026 }
+      responses:
+        "200":
+          description: Le compte
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [email, first_name, last_name, company]
+                properties:
+                  email: { type: string }
+                  first_name: { type: string }
+                  last_name: { type: string }
+                  company: { type: string }
+        "401":
+          description: Adresse mail ou mot de passe incorrect
+        "503":
+          description: Base de données injoignable
 
 components:
   schemas:

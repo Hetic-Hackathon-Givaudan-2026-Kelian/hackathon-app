@@ -13,7 +13,7 @@ Projet du Givaudan AI Challenge 2026 (HETIC), équipe Peanuts.
 |---|---|---|
 | Réponses d'Umi | Pré-calculées avec le vrai modèle, sur les parcours de démo ([ADR 0005](docs/ADR/0005-cache-ia.md)) | Générées en direct par l'API de l'équipe data |
 | Connexion | Un compte de démo (Léonie Durand), pré-rempli | Le compte du client |
-| Envoi de la demande | Fichier JSON, effacé au redémarrage | Transmise aux outils des experts |
+| Envoi de la demande | Enregistrée en base, sans back-office : les étapes de démo sont fixées | Transmise aux outils des experts, qui font avancer les étapes |
 | Catalogue | 201 arômes de démonstration | Le catalogue Givaudan |
 
 Une réponse en dehors des parcours de démo affiche un message, et les réponses prévues sont proposées.
@@ -30,7 +30,16 @@ Une réponse en dehors des parcours de démo affiche un message, et les réponse
 | `cache` | Les réponses pré-calculées, comme en ligne | `ia/cache/responses.json` |
 | `pydantic_ai` | Notre agent de secours | Ollama avec `qwen3.5:4b` |
 
-3. `bash dev.sh` → http://localhost:5173
+3. Créer la base, une seule fois :
+   ```
+   docker exec aromes-db createdb -U postgres umi
+   cd backend && uv run python scripts/init_db.py
+   ```
+   (`DATABASE_URL` dans `backend/.env` ; en ligne, la base est chez Neon — [ADR 0006](docs/ADR/0006-base-postgresql.md)).
+   Pour remettre la démo à zéro : `uv run python scripts/init_db.py --reset`
+4. `bash dev.sh` → http://localhost:5173
+
+Comptes (mot de passe `umi2026`) : `leonie.durand@company.com` pour la démo, `ines.moreau@exemple.com` et `sam.bernard@exemple.com` pour les tests utilisateurs (chacun ses demandes), `utilisateur@exemple.com` sans aucune demande.
 
 ## Remplir le cache de l'IA
 
@@ -57,12 +66,13 @@ Le moteur se choisit avec `AGENT_ENGINE`, sans toucher au front ni à la route `
 - `frontend/` : React + Vite
 - `backend/src/backend/` : `api/` (routes), `agent/` (port et adaptateurs), `services/` (API data, cache)
 - `ia/cache/` : parcours de démo et réponses pré-calculées
+- `db/init/` : schéma de la base et données de démo
 - `openapi.yaml` : le contrat de notre API — `ia/contrat-api.json` : celui de l'API data
 - `docs/ADR/` : les décisions
 
 ## Déploiement
 
-Render construit le `Dockerfile` à chaque push sur `main` ([ADR 0004](docs/ADR/0004-deploiement.md)). La configuration (`AGENT_ENGINE=cache`) est dans la console Render, rien dans l'image.
+Render construit le `Dockerfile` à chaque push sur `main` ([ADR 0004](docs/ADR/0004-deploiement.md)). La configuration (`AGENT_ENGINE=cache`, `DATABASE_URL`) est dans la console Render, rien dans l'image.
 
 ## Règles
 
