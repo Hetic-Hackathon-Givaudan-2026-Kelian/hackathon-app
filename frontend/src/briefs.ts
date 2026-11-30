@@ -1,22 +1,50 @@
 /** Les demandes envoyées aux experts, lues depuis GET /briefs. */
 export type BriefEvent = { date: string; step: number; label: string };
 
+export type BriefAroma = {
+  source_id: string;
+  name: string;
+  price_per_kg?: number | null;
+  lead_time_days?: number | null;
+};
+
+export type Order = {
+  aroma: BriefAroma;
+  quantity_kg: number;
+  desired_date: string;
+  estimated_delivery: string;
+  estimated_total: number | null;
+  confirmed_at: string;
+};
+
 export type Brief = {
   id: string;
   created_at: string;
   answers: string[];
-  aromas: { source_id: string; name: string }[];
+  aromas: BriefAroma[];
   message: string | null;
   step: number;
   history: BriefEvent[];
+  order: Order | null;
 };
+
+export type OrderRequest = {
+  source_id: string;
+  quantity_kg: number;
+  desired_date: string;
+};
+
+/** Minimum de commande du catalogue de démo. */
+export const MINIMUM_ORDER_KG = 25;
+/** Délai de fabrication quand le catalogue n'en donne pas. */
+export const DEFAULT_LEAD_TIME_DAYS = 21;
 
 export const STEPS = [
   "Brief reçu",
   "En traitement",
   "Échantillons envoyés",
   "Retour attendu",
-  "Validé",
+  "Commande confirmée",
 ];
 
 /** Ce que le client a à faire, selon l'étape. */
@@ -25,7 +53,7 @@ export const NEXT_STEP: Record<number, string> = {
   2: "Un expert étudie votre brief et prépare une sélection d'échantillons.",
   3: "Vos échantillons sont en route. Testez-les dès réception : votre expert vous recontactera pour recueillir votre retour.",
   4: "Votre expert attend votre retour sur les échantillons.",
-  5: "Votre arôme est validé. Votre expert vous accompagne pour la suite.",
+  5: "Votre commande est confirmée. La facture vous sera envoyée selon les conditions de votre contrat.",
 };
 
 export async function fetchBriefs(email: string): Promise<Brief[]> {
@@ -38,6 +66,36 @@ export async function fetchBrief(id: string): Promise<Brief> {
   const response = await fetch(`/briefs/${encodeURIComponent(id)}`);
   if (!response.ok) throw new Error();
   return response.json();
+}
+
+export async function orderBrief(
+  id: string,
+  order: OrderRequest,
+): Promise<Brief> {
+  const response = await fetch(`/briefs/${encodeURIComponent(id)}/order`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(order),
+  });
+  if (!response.ok) throw new Error();
+  return response.json();
+}
+
+export async function reorderBrief(id: string): Promise<Brief> {
+  const response = await fetch(`/briefs/${encodeURIComponent(id)}/reorder`, {
+    method: "POST",
+  });
+  if (!response.ok) throw new Error();
+  return response.json();
+}
+
+/** « 1 925 € » : les montants à la française. */
+export function formatPrice(amount: number): string {
+  return amount.toLocaleString("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  });
 }
 
 /** Le titre d'une demande : la première chose que le client a dite à Umi. */

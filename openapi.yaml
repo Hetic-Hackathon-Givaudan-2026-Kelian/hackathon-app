@@ -184,6 +184,78 @@ paths:
         "404":
           description: Demande introuvable
 
+  /briefs/{brief_id}/order:
+    post:
+      tags: [Briefs]
+      summary: Commande un arôme de la demande
+      description: |
+        Une fois les échantillons envoyés (étape 3 ou 4). Prototype : pas de paiement en ligne,
+        la commande est facturée selon le contrat. Passe la demande à l'étape 5.
+      operationId: orderBrief
+      parameters:
+        - name: brief_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_id, quantity_kg, desired_date]
+              properties:
+                source_id:
+                  type: string
+                quantity_kg:
+                  type: number
+                  minimum: 25
+                desired_date:
+                  type: string
+                  format: date
+            example:
+              {
+                source_id: "AR-2112",
+                quantity_kg: 40,
+                desired_date: "2026-12-30",
+              }
+      responses:
+        "200":
+          description: La demande, avec sa commande
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Brief"
+        "404":
+          description: Demande introuvable
+        "409":
+          description: La demande ne peut pas être commandée à cette étape
+        "422":
+          description: Quantité sous le minimum, ou arôme absent de la demande
+
+  /briefs/{brief_id}/reorder:
+    post:
+      tags: [Briefs]
+      summary: Recommande une commande à l'identique
+      description: Crée une nouvelle demande, directement à l'étape 5, sans repasser par les échantillons.
+      operationId: reorderBrief
+      parameters:
+        - name: brief_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: La nouvelle demande, déjà commandée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Brief"
+        "404":
+          description: Commande introuvable
+
 components:
   schemas:
     Brief:
@@ -220,6 +292,32 @@ components:
           type: integer
           minimum: 1
           maximum: 5
+        order:
+          description: La commande, une fois confirmée (étape 5)
+          oneOf:
+            - type: "null"
+            - type: object
+              required:
+                [
+                  aroma,
+                  quantity_kg,
+                  desired_date,
+                  estimated_delivery,
+                  confirmed_at,
+                ]
+              properties:
+                aroma:
+                  type: object
+                  properties:
+                    source_id: { type: string }
+                    name: { type: string }
+                    price_per_kg: { type: [number, "null"] }
+                    lead_time_days: { type: [integer, "null"] }
+                quantity_kg: { type: number }
+                desired_date: { type: string, format: date }
+                estimated_delivery: { type: string, format: date }
+                estimated_total: { type: [number, "null"] }
+                confirmed_at: { type: string, format: date-time }
         history:
           type: array
           items:

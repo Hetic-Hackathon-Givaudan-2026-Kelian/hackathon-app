@@ -27,13 +27,15 @@ class FileBriefStore:
         )
 
     def _all(self) -> list[Brief]:
-        saved = []
+        saved: list[Brief] = []
         if self._folder.is_dir():
             saved = [
                 Brief.model_validate_json(file.read_text(encoding="utf-8"))
                 for file in self._folder.glob("*.json")
             ]
-        return saved + self._demo
+        saved_ids = {brief.id for brief in saved}
+        demo_not_saved = [brief for brief in self._demo if brief.id not in saved_ids]
+        return saved + demo_not_saved
 
     def list_for(self, email: str) -> list[Brief]:
         client_briefs = [

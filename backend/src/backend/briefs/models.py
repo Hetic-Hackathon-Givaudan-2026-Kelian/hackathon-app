@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field
 
@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 class AttachedAroma(BaseModel):
     source_id: str
     name: str
+    price_per_kg: float | None = None
+    lead_time_days: int | None = None
 
 
 class Client(BaseModel):
@@ -31,6 +33,27 @@ class Event(BaseModel):
     label: str
 
 
+class OrderRequest(BaseModel):
+    """Ce que le client commande, une fois les échantillons reçus."""
+
+    source_id: str
+    quantity_kg: float = Field(
+        ge=25, le=10000, description="Minimum de commande : 25 kg"
+    )
+    desired_date: date
+
+
+class Order(BaseModel):
+    """Une commande confirmée. Prototype : pas de paiement, facturée selon le contrat."""
+
+    aroma: AttachedAroma
+    quantity_kg: float
+    desired_date: date
+    estimated_delivery: date
+    estimated_total: float | None
+    confirmed_at: datetime
+
+
 class Brief(BriefRequest):
     """Une demande enregistrée, avec son avancement (étapes 1 à 5)."""
 
@@ -38,3 +61,4 @@ class Brief(BriefRequest):
     created_at: datetime
     step: int = Field(default=1, ge=1, le=5)
     history: list[Event] = Field(default_factory=list)
+    order: Order | None = None
