@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import {
   briefTitle,
+  canOrder,
   fetchBrief,
   formatDate,
   formatPrice,
@@ -60,9 +61,8 @@ export default function Tracking({
 
   const title = brief ? briefTitle(brief) : "Suivi de demande";
   const lastUpdate = brief?.history.at(-1)?.date;
-  // On commande une fois les échantillons envoyés, et une seule fois par demande.
-  const canOrder =
-    brief != null && brief.step >= 3 && brief.step < 5 && brief.order == null;
+
+  const orderable = brief != null && canOrder(brief);
 
   return (
     <div className="page tracking-page">
@@ -220,11 +220,11 @@ export default function Tracking({
             <aside className="side-card next-card">
               <h2>Prochaine étape</h2>
               <p>
-                {canOrder
+                {orderable
                   ? "Vos échantillons sont arrivés ? Commandez l'arôme retenu, votre contact confirme le devis."
                   : NEXT_STEP[brief.step]}
               </p>
-              {canOrder && (
+              {orderable && (
                 <button
                   className="btn btn-light btn-block"
                   onClick={() => onOrder(brief.id)}

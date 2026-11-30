@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     prompts_dir: str = "../ia/prompts"
 
-    briefs_dir: str = "../ia/data/briefs"
+    database_url: str | None = None
 
     static_dir: str | None = None
 
