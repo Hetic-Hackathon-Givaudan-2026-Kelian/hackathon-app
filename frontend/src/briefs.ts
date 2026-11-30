@@ -98,6 +98,11 @@ export function formatPrice(amount: number): string {
   });
 }
 
+/** On commande après les échantillons (étapes 3 et 4), une seule fois par demande. */
+export function canOrder(brief: Brief): boolean {
+  return brief.step >= 3 && brief.step < 5 && brief.order == null;
+}
+
 /** Le titre d'une demande : la première chose que le client a dite à Umi. */
 export function briefTitle(brief: Brief): string {
   const first = brief.answers[0] ?? "Ma demande";

@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import Header from "../components/Header";
 import Visual from "../components/Visual";
-import { checkLogin, DEMO_PASSWORD, DEMO_USER, type User } from "../user";
+import { DEMO_EMAIL, DEMO_PASSWORD, login, type User } from "../user";
 
 type Props = {
   onLogin: (user: User) => void;
@@ -10,16 +10,23 @@ type Props = {
 };
 
 /** Connexion d'après la maquette « Authentification ».
- *  Prototype : un seul compte de démo, vérifié côté navigateur (voir user.ts). */
+ *  Le mot de passe est vérifié par le back (POST /auth/login, voir user.ts). */
 export default function Login({ onLogin, onBack }: Props) {
-  const [email, setEmail] = useState(DEMO_USER.email);
+  const [email, setEmail] = useState(DEMO_EMAIL);
   const [password, setPassword] = useState(DEMO_PASSWORD);
   const [error, setError] = useState<string | null>(null);
 
-  function submit() {
-    const user = checkLogin(email, password);
-    if (user) onLogin(user);
-    else setError("Adresse mail ou mot de passe incorrect.");
+  const [submitting, setSubmitting] = useState(false);
+
+  async function submit(loginEmail: string, loginPassword: string) {
+    setSubmitting(true);
+    setError(null);
+    try {
+      onLogin(await login(loginEmail, loginPassword));
+    } catch (loginError) {
+      setError((loginError as Error).message);
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -39,9 +46,9 @@ export default function Login({ onLogin, onBack }: Props) {
 
         <form
           className="login-form anim-up"
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
+          onSubmit={(event) => {
+            event.preventDefault();
+            submit(email, password);
           }}
         >
           <h1>Accédez à votre espace client</h1>
@@ -93,15 +100,16 @@ export default function Login({ onLogin, onBack }: Props) {
             </a>
           </div>
 
-          <button className="btn btn-dark btn-block">Se connecter</button>
-
+          <button className="btn btn-dark btn-block" disabled={submitting}>
+            {submitting ? "Connexion…" : "Se connecter"}
+          </button>
           <p className="login-demo">
             Compte de démonstration :{" "}
             <button
               type="button"
               className="link-button"
               onClick={() => {
-                setEmail(DEMO_USER.email);
+                setEmail(DEMO_EMAIL);
                 setPassword(DEMO_PASSWORD);
                 setError(null);
               }}
@@ -116,7 +124,8 @@ export default function Login({ onLogin, onBack }: Props) {
           <button
             type="button"
             className="btn btn-outline btn-block"
-            onClick={() => onLogin(DEMO_USER)}
+            onClick={() => submit(DEMO_EMAIL, DEMO_PASSWORD)}
+            disabled={submitting}
           >
             Créer un compte client
           </button>
