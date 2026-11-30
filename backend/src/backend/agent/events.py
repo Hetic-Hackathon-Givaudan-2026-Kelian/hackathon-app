@@ -3,9 +3,16 @@ from typing import Any, Literal
 from pydantic import BaseModel
 
 
+class AnswerSource(BaseModel):
+    kind: Literal["direct", "cache", "unavailable"]
+    model: str | None = None
+    generated_at: str | None = None
+
+
 class TextEvent(BaseModel):
     type: Literal["text"] = "text"
     content: str
+    source: AnswerSource | None = None
 
 
 class ToolCallEvent(BaseModel):
