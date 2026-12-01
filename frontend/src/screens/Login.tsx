@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 import Header from "../components/Header";
-import Visual, { type VisualLayer } from "../components/Visual";
+import Visual from "../components/Visual";
+import { LOGIN_LAYERS } from "../illustrations";
 import {
   DEMO_CONTACT,
   DEMO_EMAIL,
@@ -9,26 +10,6 @@ import {
   login,
   type User,
 } from "../user";
-
-/** L'illustration de la connexion découpée : chaque fruit flotte à son propre rythme. */
-const LOGIN_LAYERS: VisualLayer[] = [
-  { src: "/images/login-shadow.webp", depth: 0 },
-  {
-    src: "/images/login-raspberry.webp",
-    depth: 0.6,
-    float: { durationSeconds: 7, delaySeconds: 0 },
-  },
-  {
-    src: "/images/login-lychee.webp",
-    depth: 0.4,
-    float: { durationSeconds: 8.5, delaySeconds: -3 },
-  },
-  {
-    src: "/images/login-bubbles.webp",
-    depth: 1.2,
-    float: { durationSeconds: 5.5, delaySeconds: -1 },
-  },
-];
 
 type Props = {
   onLogin: (user: User) => void;

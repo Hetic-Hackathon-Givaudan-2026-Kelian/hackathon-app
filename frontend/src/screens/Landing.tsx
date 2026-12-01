@@ -1,26 +1,14 @@
+import { useEffect } from "react";
+
 import Header from "../components/Header";
 import { ChatIcon, ExploreIcon, SendIcon, UserIcon } from "../components/Icons";
-import Visual, { type VisualLayer } from "../components/Visual";
+import Visual from "../components/Visual";
+import { HERO_LAYERS, LOGIN_LAYERS, preloadLayers } from "../illustrations";
 import { useInView } from "../useInView";
 
 type Props = {
   onStart: () => void;
 };
-
-/** L'illustration de l'accueil découpée : l'orange et les bulles ne bougent pas à la même vitesse. */
-const HERO_LAYERS: VisualLayer[] = [
-  { src: "/images/hero-shadow.webp", depth: 0 },
-  {
-    src: "/images/hero-orange.webp",
-    depth: 0.5,
-    float: { durationSeconds: 9, delaySeconds: 0 },
-  },
-  {
-    src: "/images/hero-bubbles.webp",
-    depth: 1.3,
-    float: { durationSeconds: 6, delaySeconds: -2 },
-  },
-];
 
 const STEPS = [
   {
@@ -44,6 +32,9 @@ const STEPS = [
 export default function Landing({ onStart }: Props) {
   const [stepsRef, stepsVisible] = useInView<HTMLElement>();
   const [showcaseRef, showcaseVisible] = useInView<HTMLElement>();
+
+  // Une fois l'accueil affiché, on charge déjà les fruits de la connexion : l'écran suivant.
+  useEffect(() => preloadLayers(LOGIN_LAYERS), []);
 
   return (
     <div className="page landing">
