@@ -1803,6 +1803,20 @@ button:disabled {
   margin: 0;
 }
 
+.hero-order {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hero-order-hint {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .space-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

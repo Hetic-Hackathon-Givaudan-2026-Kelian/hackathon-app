@@ -99,6 +99,19 @@ export default function Tracking({
             </p>
           )}
         </div>
+        {orderable && (
+          <div className="hero-order anim-up">
+            <button
+              className="btn btn-plum btn-cta"
+              onClick={() => onOrder(brief.id)}
+            >
+              Commander l'arôme retenu <span aria-hidden="true">→</span>
+            </button>
+            <span className="hero-order-hint">
+              Échantillons reçus : vous pouvez commander
+            </span>
+          </div>
+        )}
       </section>
 
       {error && (
