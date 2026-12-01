@@ -176,6 +176,7 @@ export default function App() {
           user={user}
           id={trackingId}
           onBack={() => openTracking(trackingId)}
+          onHome={goToSpace}
           onConfirmed={openTracking}
           onLogout={logout}
         />
@@ -193,6 +194,7 @@ export default function App() {
           sending={sending}
           error={sendError}
           onBack={() => setScreen("conversation")}
+          onHome={goToSpace}
           onSend={sendBrief}
         />
       </div>

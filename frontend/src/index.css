@@ -94,6 +94,45 @@ button:disabled {
   color: var(--ink);
 }
 
+/* le logo et les étapes passées du fil d'Ariane sont cliquables */
+.brand-home,
+.trail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trail-link {
+  color: var(--plum);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.brand-home:hover .brand-name,
+.trail-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.brand-home:hover .brand-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brand-home:focus-visible,
+.trail-link:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .header-actions {
   display: flex;
   gap: 10px;
