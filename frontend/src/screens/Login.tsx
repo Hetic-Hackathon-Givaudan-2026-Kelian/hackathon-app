@@ -2,7 +2,14 @@ import { useState } from "react";
 
 import Header from "../components/Header";
 import Visual from "../components/Visual";
-import { DEMO_EMAIL, DEMO_PASSWORD, login, type User } from "../user";
+import { LOGIN_LAYERS } from "../illustrations";
+import {
+  DEMO_CONTACT,
+  DEMO_EMAIL,
+  DEMO_PASSWORD,
+  login,
+  type User,
+} from "../user";
 
 type Props = {
   onLogin: (user: User) => void;
@@ -12,11 +19,12 @@ type Props = {
 /** Connexion d'après la maquette « Authentification ».
  *  Le mot de passe est vérifié par le back (POST /auth/login, voir user.ts). */
 export default function Login({ onLogin, onBack }: Props) {
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
+  const [showPasswordHelp, setShowPasswordHelp] = useState(false);
 
   async function submit(loginEmail: string, loginPassword: string) {
     setSubmitting(true);
@@ -40,7 +48,7 @@ export default function Login({ onLogin, onBack }: Props) {
       <main className="login">
         <Visual
           variant="berry"
-          image="/images/login.png"
+          layers={LOGIN_LAYERS}
           className="login-visual"
         />
 
@@ -61,11 +69,11 @@ export default function Login({ onLogin, onBack }: Props) {
             <input
               type="email"
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
+              onChange={(event) => {
+                setEmail(event.target.value);
                 setError(null);
               }}
-              placeholder="leonie.durand@company.com"
+              placeholder={DEMO_EMAIL}
               autoComplete="email"
               required
             />
@@ -75,8 +83,8 @@ export default function Login({ onLogin, onBack }: Props) {
             <input
               type="password"
               value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
+              onChange={(event) => {
+                setPassword(event.target.value);
                 setError(null);
               }}
               placeholder="••••••••"
@@ -92,13 +100,22 @@ export default function Login({ onLogin, onBack }: Props) {
           )}
 
           <div className="login-row">
-            <label className="check">
-              <input type="checkbox" /> Se souvenir de moi
-            </label>
-            <a href="#" onClick={(e) => e.preventDefault()}>
+            <button
+              type="button"
+              className="link-button"
+              aria-expanded={showPasswordHelp}
+              onClick={() => setShowPasswordHelp(!showPasswordHelp)}
+            >
               Mot de passe oublié ?
-            </a>
+            </button>
           </div>
+          {showPasswordHelp && (
+            <p className="login-help" role="status">
+              Pour recevoir un nouveau mot de passe, écrivez à votre chargée de
+              clientèle, {DEMO_CONTACT.name} :{" "}
+              <a href={`mailto:${DEMO_CONTACT.email}`}>{DEMO_CONTACT.email}</a>
+            </p>
+          )}
 
           <button className="btn btn-dark btn-block" disabled={submitting}>
             {submitting ? "Connexion…" : "Se connecter"}
@@ -127,7 +144,7 @@ export default function Login({ onLogin, onBack }: Props) {
             onClick={() => submit(DEMO_EMAIL, DEMO_PASSWORD)}
             disabled={submitting}
           >
-            Créer un compte client
+            Découvrir avec le compte de démo
           </button>
         </form>
       </main>

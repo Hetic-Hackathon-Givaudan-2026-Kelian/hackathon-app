@@ -1,6 +1,9 @@
+import { useEffect } from "react";
+
 import Header from "../components/Header";
 import { ChatIcon, ExploreIcon, SendIcon, UserIcon } from "../components/Icons";
 import Visual from "../components/Visual";
+import { HERO_LAYERS, LOGIN_LAYERS, preloadLayers } from "../illustrations";
 import { useInView } from "../useInView";
 
 type Props = {
@@ -30,6 +33,9 @@ export default function Landing({ onStart }: Props) {
   const [stepsRef, stepsVisible] = useInView<HTMLElement>();
   const [showcaseRef, showcaseVisible] = useInView<HTMLElement>();
 
+  // Une fois l'accueil affiché, on charge déjà les fruits de la connexion : l'écran suivant.
+  useEffect(() => preloadLayers(LOGIN_LAYERS), []);
+
   return (
     <div className="page landing">
       <Header>
@@ -40,11 +46,7 @@ export default function Landing({ onStart }: Props) {
       </Header>
 
       <section className="hero">
-        <Visual
-          variant="peach"
-          image="/images/hero.png"
-          className="hero-visual"
-        />
+        <Visual variant="peach" layers={HERO_LAYERS} className="hero-visual" />
         <div className="hero-text">
           <h1 className="anim-up">
             Une nouvelle façon
