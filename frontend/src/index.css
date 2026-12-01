@@ -2224,6 +2224,91 @@ button:disabled {
   margin-top: 14px;
 }
 
+/* Bulle « i » : explication d'une étape, au survol, au clavier ou au toucher */
+.progress-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.info-tip-button {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+}
+
+.info-tip-button:hover,
+.info-tip-button:focus-visible {
+  color: var(--plum);
+}
+
+.info-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: -12px;
+  z-index: 5;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.info-tip.is-right .info-tip-bubble {
+  right: -12px;
+  left: auto;
+}
+
+.info-tip:hover .info-tip-bubble,
+.info-tip:focus-within .info-tip-bubble,
+.info-tip-bubble.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sur mobile, les étapes sont en colonne : la bulle prend la largeur de l'étape */
+@media (max-width: 640px) {
+  .progress li {
+    position: relative;
+  }
+
+  .progress .info-tip {
+    position: static;
+  }
+
+  .progress .info-tip-bubble,
+  .progress .info-tip.is-right .info-tip-bubble {
+    right: 0;
+    left: 0;
+    width: auto;
+  }
+}
+
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;

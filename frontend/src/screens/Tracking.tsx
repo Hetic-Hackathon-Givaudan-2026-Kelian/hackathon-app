@@ -7,6 +7,7 @@ import {
   formatDate,
   formatPrice,
   NEXT_STEP,
+  STEP_DESCRIPTIONS,
   STEP_STATE_LABELS,
   STEPS,
   reorderBrief,
@@ -17,6 +18,7 @@ import {
 import Header from "../components/Header";
 import { estimatedSchedule } from "../schedule";
 import HelpCard from "../components/HelpCard";
+import InfoTip from "../components/InfoTip";
 import Ribbon from "../components/Ribbon";
 import type { User } from "../user";
 
@@ -135,8 +137,13 @@ export default function Tracking({
                   return (
                     <li key={label} className={`is-${state}`}>
                       <span className="progress-bar" />
-                      <strong>
+                      <strong className="progress-label">
                         {stepNumber}. {label}
+                        <InfoTip
+                          label={label}
+                          text={STEP_DESCRIPTIONS[index]}
+                          alignRight={stepNumber >= 4}
+                        />
                       </strong>
                       <span className="muted">
                         {state === "todo"
