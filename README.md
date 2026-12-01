@@ -13,6 +13,7 @@ Projet du Givaudan AI Challenge 2026 (HETIC), équipe Peanuts.
 |---|---|---|
 | Réponses d'Umi | Pré-calculées avec le vrai modèle, sur les parcours de démo ([ADR 0005](docs/ADR/0005-cache-ia.md)) | Générées en direct par l'API de l'équipe data |
 | Connexion | Comptes de démo et de test en base, mot de passe haché, sans session | Le compte client, par l'annuaire Givaudan |
+| Synthèse du brief | Phrases construites à partir des réponses et des questions d'Umi (`frontend/src/synthesis.ts`), sans IA | Rédigée par l'IA à partir de la conversation |
 | Envoi de la demande | Enregistrée en base, sans back-office : les étapes de démo sont fixées | Transmise aux outils des experts, qui font avancer les étapes |
 | Catalogue | 201 arômes de démonstration | Le catalogue Givaudan |
 | Adresses de livraison et de facturation | Adresses fictives par compte (`frontend/src/user.ts`), à changer par mail avec le contact | Les adresses de la fiche client Givaudan |

@@ -21,6 +21,8 @@ export type Brief = {
   id: string;
   created_at: string;
   answers: string[];
+  /** La question d'Umi avant chaque réponse (absente sur les anciennes demandes). */
+  questions?: string[];
   aromas: BriefAroma[];
   message: string | null;
   step: number;
@@ -146,6 +148,24 @@ export function briefStatus(brief: Brief): Exclude<BriefFilter, "all"> {
 
 export function matchesFilter(brief: Brief, filter: BriefFilter): boolean {
   return filter === "all" || briefStatus(brief) === filter;
+}
+
+/** L'ordre d'affichage des demandes, par date de création. */
+export type BriefSort = "newest" | "oldest";
+
+export const BRIEF_SORTS: { value: BriefSort; label: string }[] = [
+  { value: "newest", label: "Plus récentes d'abord" },
+  { value: "oldest", label: "Plus anciennes d'abord" },
+];
+
+export function sortBriefs(briefs: Brief[], sort: BriefSort): Brief[] {
+  const direction = sort === "newest" ? -1 : 1;
+  return [...briefs].sort(
+    (first, second) =>
+      direction *
+      (new Date(first.created_at).getTime() -
+        new Date(second.created_at).getTime()),
+  );
 }
 
 /** Minuscules et sans accents, pour que « creme » trouve « crème ». */

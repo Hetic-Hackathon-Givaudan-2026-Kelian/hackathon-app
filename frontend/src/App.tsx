@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { toCardData } from "./aromas";
 import Order from "./screens/Order";
+import OrderConfirmation from "./screens/OrderConfirmation";
 import Confirmation from "./screens/Confirmation";
 import Conversation from "./screens/Conversation";
 import Dashboard from "./screens/Dashboard";
@@ -18,6 +19,7 @@ type Screen =
   | "dashboard"
   | "tracking"
   | "order"
+  | "ordered"
   | "conversation"
   | "summary"
   | "sent";
@@ -26,7 +28,12 @@ type Screen =
 type HistoryEntry = { screen: Screen; trackingId: string };
 
 /** Les écrans réservés à un client connecté. */
-const SCREENS_NEEDING_USER: Screen[] = ["dashboard", "tracking", "order"];
+const SCREENS_NEEDING_USER: Screen[] = [
+  "dashboard",
+  "tracking",
+  "order",
+  "ordered",
+];
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("landing");
@@ -48,6 +55,12 @@ export default function App() {
   const answers = chat.messages
     .filter((message) => message.role === "user")
     .map((message) => message.content);
+  // La question d'Umi juste avant chaque réponse, pour garder le contexte dans la synthèse.
+  const questions = chat.messages.flatMap((message, index) => {
+    if (message.role !== "user") return [];
+    const previous = chat.messages[index - 1];
+    return [previous?.role === "assistant" ? previous.content : ""];
+  });
 
   function toggle(id: string) {
     setSelection(
@@ -152,6 +165,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           answers,
+          questions,
           client: user
             ? {
                 name: `${user.firstName} ${user.lastName}`,
@@ -246,8 +260,24 @@ export default function App() {
           }
           onTrack={() => openTracking(trackingId)}
           onHome={goToSpace}
-          onConfirmed={(id) => openTracking(id, { replace: true })}
+          onConfirmed={(id) =>
+            // Remplace la commande : précédent ne rouvre pas le formulaire.
+            show("ordered", { id, replace: true })
+          }
           onLogout={logout}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "ordered" && user) {
+    return (
+      <div key="ordered" className="screen-fade">
+        <OrderConfirmation
+          user={user}
+          id={trackingId}
+          onTrack={() => openTracking(trackingId)}
+          onHome={goToSpace}
         />
       </div>
     );
@@ -259,6 +289,7 @@ export default function App() {
         <Summary
           user={user}
           answers={answers}
+          questions={questions}
           aromas={attached}
           sending={sending}
           error={sendError}

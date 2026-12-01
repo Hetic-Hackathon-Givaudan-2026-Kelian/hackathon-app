@@ -21,6 +21,10 @@ class Client(BaseModel):
 class BriefRequest(BaseModel):
     client: Client | None = None
     answers: list[str] = Field(min_length=1, description="Ce que le client a dit à Umi")
+    questions: list[str] = Field(
+        default_factory=list,
+        description="La question d'Umi juste avant chaque réponse (vide pour le premier message)",
+    )
     aromas: list[AttachedAroma] = Field(default_factory=list)
     message: str | None = Field(default=None, max_length=2000)
 
