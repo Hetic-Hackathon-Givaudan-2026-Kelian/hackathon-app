@@ -228,7 +228,8 @@ export default function Order({
               </div>
               <p className="muted order-address-note">
                 Adresse enregistrée sur votre compte. Pour livrer ailleurs,{" "}
-                {DEMO_CONTACT.name} met à jour la commande avec vous.
+                {DEMO_CONTACT.name} met à jour la commande avec vous : le bouton
+                ouvre votre messagerie avec un mail déjà rempli.
               </p>
             </section>
 
