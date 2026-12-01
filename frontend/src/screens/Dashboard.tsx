@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import {
   BRIEF_FILTERS,
+  BRIEF_SORTS,
   briefTitle,
   briefTone,
   canOrder,
@@ -9,8 +10,10 @@ import {
   formatDate,
   matchesFilter,
   matchesSearch,
+  sortBriefs,
   type Brief,
   type BriefFilter,
+  type BriefSort,
 } from "../briefs";
 import Header from "../components/Header";
 import HelpCard from "../components/HelpCard";
@@ -38,6 +41,7 @@ export default function Dashboard({
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState<BriefFilter>("all");
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<BriefSort>("newest");
 
   useEffect(() => {
     fetchBriefs(user.email)
@@ -46,9 +50,12 @@ export default function Dashboard({
   }, [user.email]);
 
   const searchedBriefs = briefs?.filter((brief) => matchesSearch(brief, query));
-  const visibleBriefs = searchedBriefs?.filter((brief) =>
-    matchesFilter(brief, filter),
-  );
+  const visibleBriefs =
+    searchedBriefs &&
+    sortBriefs(
+      searchedBriefs.filter((brief) => matchesFilter(brief, filter)),
+      sort,
+    );
   const isFiltering = filter !== "all" || query.trim() !== "";
 
   function countFor(value: BriefFilter): number {
@@ -113,6 +120,19 @@ export default function Dashboard({
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />
+              </label>
+              <label className="brief-sort">
+                <span className="visually-hidden">Trier les demandes</span>
+                <select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value as BriefSort)}
+                >
+                  {BRIEF_SORTS.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
               </label>
               <div
                 className="brief-filters"
