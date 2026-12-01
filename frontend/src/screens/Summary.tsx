@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { AromaCardData } from "../aromas";
 import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
-import type { User } from "../user";
+import { deliveryAddress, type User } from "../user";
 
 type Props = {
   user: User | null;
@@ -69,6 +69,16 @@ export default function Summary({
               <br />
               <span className="summary-email">{user.email}</span>
             </p>
+          </section>
+        )}
+
+        {user && (
+          <section
+            className="summary-block summary-client anim-up"
+            style={{ "--delay": "90ms" } as React.CSSProperties}
+          >
+            <h2>Livraison des échantillons</h2>
+            <SamplesAddress user={user} />
           </section>
         )}
 
@@ -149,5 +159,24 @@ export default function Summary({
         </div>
       </main>
     </div>
+  );
+}
+
+/** Où partiront les échantillons : l'adresse enregistrée sur le compte. */
+function SamplesAddress({ user }: { user: User }) {
+  const address = deliveryAddress(user);
+  return (
+    <p>
+      <strong>
+        {user.company} · {address.site}
+      </strong>
+      <br />
+      {address.street}, {address.postalCode} {address.city}
+      <br />
+      <span className="summary-email">
+        Adresse enregistrée sur votre compte. Pour une autre adresse,
+        indiquez-la dans le mot pour les experts, en bas de page.
+      </span>
+    </p>
   );
 }
