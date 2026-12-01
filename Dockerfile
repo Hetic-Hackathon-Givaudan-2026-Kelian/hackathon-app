@@ -13,8 +13,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     PYTHONUNBUFFERED=1 \
-    STATIC_DIR=/app/static \
-    CACHE_FILE=/app/ia/cache/responses.json
+    STATIC_DIR=/app/static 
 
 WORKDIR /app/backend
 # Les dépendances 
@@ -25,8 +24,6 @@ COPY backend/src ./src
 RUN uv sync --frozen --no-dev
 
 COPY --from=front /front/dist /app/static
-# Les réponses pré-calculées de l'IA 
-COPY ia/cache /app/ia/cache
 
 # Pas de root : l'appli tourne avec un utilisateur sans privilèges
 RUN useradd --create-home app
