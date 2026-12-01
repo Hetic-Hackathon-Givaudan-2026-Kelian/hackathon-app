@@ -47,6 +47,15 @@ export const STEPS = [
   "Commande confirmée",
 ];
 
+/** Ce qui se passe à chaque étape, expliqué au client (bulles « i » du suivi). */
+export const STEP_DESCRIPTIONS = [
+  "Votre demande est enregistrée et transmise aux experts arômes de Givaudan.",
+  "Un expert étudie votre brief, vérifie la faisabilité et choisit les arômes à vous faire goûter.",
+  "Les échantillons choisis partent chez vous, avec leur fiche technique.",
+  "Vous testez les échantillons dans votre recette, puis vous donnez votre avis à votre contact.",
+  "Vous avez commandé l'arôme retenu : la livraison et la facture suivent le calendrier estimé.",
+];
+
 /** Une étape est terminée, en cours ou à venir. Une fois la commande confirmée, tout est terminé. */
 export type StepState = "done" | "current" | "todo";
 
