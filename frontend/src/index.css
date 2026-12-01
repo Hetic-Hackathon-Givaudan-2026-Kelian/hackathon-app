@@ -2612,6 +2612,34 @@ button:disabled {
   line-height: 1.6;
 }
 
+.order-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.order-address address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.order-address address strong {
+  display: block;
+}
+
+.order-address-change {
+  flex-shrink: 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.order-address-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
 .order-submit {
   align-self: flex-start;
   margin: 0;
