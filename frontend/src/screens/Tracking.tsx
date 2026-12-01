@@ -15,6 +15,7 @@ import {
   type Brief,
 } from "../briefs";
 import Header from "../components/Header";
+import { estimatedSchedule } from "../schedule";
 import HelpCard from "../components/HelpCard";
 import Ribbon from "../components/Ribbon";
 import type { User } from "../user";
@@ -151,6 +152,35 @@ export default function Tracking({
                   );
                 })}
               </ol>
+            </section>
+
+            <section className="track-block anim-up">
+              <h2>Calendrier estimé</h2>
+              <ul className="schedule">
+                {estimatedSchedule(brief).map((milestone) => (
+                  <li
+                    key={milestone.label}
+                    className={`is-${milestone.status}`}
+                  >
+                    <span className="schedule-mark" aria-hidden="true">
+                      {milestone.status === "done"
+                        ? "✓"
+                        : milestone.status === "rule"
+                          ? "i"
+                          : "≈"}
+                    </span>
+                    <span>
+                      <strong>{milestone.label}</strong>
+                      <span className="muted">{milestone.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="schedule-note">
+                Estimations indicatives, à partir de délais moyens de
+                démonstration. En production, elles viendraient du planning des
+                équipes Givaudan.
+              </p>
             </section>
 
             {brief.order && (

@@ -2246,6 +2246,62 @@ button:disabled {
   font-weight: 700;
 }
 
+/* Calendrier estimé du suivi : fait (✓), estimé (≈) ou règle fixe (i) */
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.schedule li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.schedule li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.schedule .is-done .schedule-mark {
+  background: var(--plum);
+  color: var(--white);
+}
+
+.schedule .is-estimated .schedule-mark {
+  border: 1.5px dashed var(--step-current);
+  color: var(--step-current);
+}
+
+.schedule .is-rule .schedule-mark {
+  border: 1.5px solid var(--ink-soft);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.schedule-note {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
 .reorder-hint {
   margin: -4px 0 14px;
   color: var(--ink-soft);
