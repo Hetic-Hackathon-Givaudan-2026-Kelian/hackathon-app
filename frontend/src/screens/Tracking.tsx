@@ -66,7 +66,14 @@ export default function Tracking({
 
   return (
     <div className="page tracking-page">
-      <Header trail={["Espace client", `Suivi : ${title}`]} user={user}>
+      <Header
+        trail={[
+          { label: "Espace client", onClick: onBack },
+          `Suivi : ${title}`,
+        ]}
+        user={user}
+        onHome={onBack}
+      >
         <button className="btn btn-outline" onClick={onBack}>
           Mes demandes
         </button>

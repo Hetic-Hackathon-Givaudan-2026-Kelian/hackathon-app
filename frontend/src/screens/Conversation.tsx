@@ -80,7 +80,15 @@ export default function Conversation({
 
   return (
     <div className="page page-conversation">
-      <Header trail={["Umi", "Nouvelle demande"]} user={user}>
+      <Header
+        trail={[
+          { label: "Espace client", onClick: onCancel },
+          "Umi",
+          "Nouvelle demande",
+        ]}
+        user={user}
+        onHome={onCancel}
+      >
         <button className="btn btn-outline" onClick={onCancel}>
           Annuler la demande
         </button>

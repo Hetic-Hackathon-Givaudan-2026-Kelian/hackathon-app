@@ -18,6 +18,7 @@ type Props = {
   user: User;
   id: string;
   onBack: () => void;
+  onHome: () => void;
   onConfirmed: (id: string) => void;
   onLogout: () => void;
 };
@@ -35,6 +36,7 @@ export default function Order({
   user,
   id,
   onBack,
+  onHome,
   onConfirmed,
   onLogout,
 }: Props) {
@@ -87,7 +89,15 @@ export default function Order({
 
   return (
     <div className="page order-page">
-      <Header trail={["Espace client", "Valider ma commande"]} user={user}>
+      <Header
+        trail={[
+          { label: "Espace client", onClick: onHome },
+          { label: "Suivi", onClick: onBack },
+          "Valider ma commande",
+        ]}
+        user={user}
+        onHome={onHome}
+      >
         <button className="btn btn-outline" onClick={onBack}>
           Retour au suivi
         </button>
