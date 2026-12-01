@@ -2182,7 +2182,78 @@ button:disabled {
   margin: 0;
 }
 
-.help-card .btn {
+/* Le contact humain : carte blanche, avec un visage, bien distincte d'Umi (prune) */
+.contact-card {
+  border: 1.5px solid var(--line);
+  background: var(--white);
+}
+
+.contact-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--peach-light);
+  color: var(--plum-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contact-person > span:last-child {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.contact-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--plum);
+  font-weight: 800;
+}
+
+.contact-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.contact-lines li {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-lines a {
+  overflow-wrap: anywhere;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+.contact-hours {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.contact-card .btn {
   display: flex;
   justify-content: center;
   text-decoration: none;
