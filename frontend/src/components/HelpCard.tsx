@@ -27,11 +27,17 @@ export default function HelpCard({
       <ul className="contact-lines">
         <li>
           <span aria-hidden="true">☎</span>
-          <a href={`tel:${DEMO_CONTACT.phoneLink}`}>{DEMO_CONTACT.phone}</a>
+          <span>
+            <a href={`tel:${DEMO_CONTACT.phoneLink}`}>{DEMO_CONTACT.phone}</a>
+            <span className="channel-hint">Lance un appel</span>
+          </span>
         </li>
         <li>
           <span aria-hidden="true">✉</span>
-          <a href={`mailto:${DEMO_CONTACT.email}`}>{DEMO_CONTACT.email}</a>
+          <span>
+            <a href={`mailto:${DEMO_CONTACT.email}`}>{DEMO_CONTACT.email}</a>
+            <span className="channel-hint">Ouvre votre messagerie</span>
+          </span>
         </li>
       </ul>
       <p className="contact-hours">{DEMO_CONTACT.hours}</p>
@@ -41,6 +47,9 @@ export default function HelpCard({
       >
         Appeler {DEMO_CONTACT.name.split(" ")[0]}
       </a>
+      <p className="channel-hint channel-hint-center">
+        Le bouton lance un appel depuis votre téléphone ou votre ordinateur
+      </p>
     </aside>
   );
 }

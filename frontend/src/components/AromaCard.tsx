@@ -51,9 +51,9 @@ export default function AromaCard({
           ))}
         </dl>
       )}
-      {!compact && (aroma.price || aroma.leadTime) && (
+      {(aroma.price || aroma.leadTime) && (
         <p className="arome-conditions">
-          {aroma.price && <>{aroma.price} €/kg indicatif</>}
+          {aroma.price && <>{formatPricePerKg(aroma.price)} €/kg indicatif</>}
           {aroma.price && aroma.leadTime && " · "}
           {aroma.leadTime && <>{aroma.leadTime} jours</>}
         </p>
@@ -88,4 +88,12 @@ export default function AromaCard({
       {content}
     </button>
   );
+}
+
+/** « 121.72 » → « 121,72 » : les prix à la française. */
+function formatPricePerKg(price: string): string {
+  const amount = Number(price);
+  return Number.isFinite(amount)
+    ? amount.toLocaleString("fr-FR", { maximumFractionDigits: 2 })
+    : price;
 }

@@ -14,6 +14,7 @@ import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
 import {
   addressChangeMailto,
+  billingAddress,
   DEMO_CONTACT,
   deliveryAddress,
   type User,
@@ -22,7 +23,10 @@ import {
 type Props = {
   user: User;
   id: string;
+  /** L'écran d'où vient le client : « Retour » l'y ramène. */
+  from: "dashboard" | "tracking";
   onBack: () => void;
+  onTrack: () => void;
   onHome: () => void;
   onConfirmed: (id: string) => void;
   onLogout: () => void;
@@ -40,7 +44,9 @@ function inDays(days: number): string {
 export default function Order({
   user,
   id,
+  from,
   onBack,
+  onTrack,
   onHome,
   onConfirmed,
   onLogout,
@@ -73,6 +79,7 @@ export default function Order({
     aroma?.price_per_kg != null ? aroma.price_per_kg * quantity : null;
   const quantityOk = quantity >= MINIMUM_ORDER_KG;
   const address = deliveryAddress(user);
+  const billing = billingAddress(user);
 
   async function confirm() {
     if (!aroma || !quantityOk) return;
@@ -98,14 +105,14 @@ export default function Order({
       <Header
         trail={[
           { label: "Espace client", onClick: onHome },
-          { label: "Suivi", onClick: onBack },
+          { label: "Suivi", onClick: onTrack },
           "Valider ma commande",
         ]}
         user={user}
         onHome={onHome}
       >
         <button className="btn btn-outline" onClick={onBack}>
-          Retour au suivi
+          {from === "dashboard" ? "Retour à mes demandes" : "Retour au suivi"}
         </button>
         <button className="btn btn-outline" onClick={onLogout}>
           Se déconnecter
@@ -221,20 +228,43 @@ export default function Order({
               </div>
               <p className="muted order-address-note">
                 Adresse enregistrée sur votre compte. Pour livrer ailleurs,{" "}
-                {DEMO_CONTACT.name} met à jour la commande avec vous.
+                {DEMO_CONTACT.name} met à jour la commande avec vous : le bouton
+                ouvre votre messagerie avec un mail déjà rempli.
               </p>
             </section>
 
             <section className="track-block anim-up">
-              <h2>Paiement</h2>
-              <p className="order-payment">
-                Sur facture, à 30 jours, selon les conditions de votre contrat.
-                <br />
-                <span className="muted">
-                  Facturation : {user.company} · {user.firstName}{" "}
-                  {user.lastName}
-                </span>
-              </p>
+              <h2>Facturation et paiement</h2>
+              <div className="order-billing">
+                <address>
+                  <strong>
+                    {user.company} · {billing.site}
+                  </strong>
+                  {billing.street}
+                  <br />
+                  {billing.postalCode} {billing.city}
+                </address>
+                <ul className="order-payment-steps">
+                  <li>
+                    <strong>Aujourd'hui</strong>
+                    <span className="muted">
+                      Rien n'est débité : vous confirmez la commande.
+                    </span>
+                  </li>
+                  <li>
+                    <strong>À l'expédition</strong>
+                    <span className="muted">
+                      La facture est envoyée au service comptabilité.
+                    </span>
+                  </li>
+                  <li>
+                    <strong>Sous 30 jours</strong>
+                    <span className="muted">
+                      Paiement par virement, selon votre contrat.
+                    </span>
+                  </li>
+                </ul>
+              </div>
             </section>
 
             {sendError && (

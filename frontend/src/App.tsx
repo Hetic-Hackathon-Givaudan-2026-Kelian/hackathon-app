@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { toCardData } from "./aromas";
 import Order from "./screens/Order";
@@ -22,6 +22,12 @@ type Screen =
   | "summary"
   | "sent";
 
+/** Ce qu'on range dans l'historique du navigateur pour chaque écran. */
+type HistoryEntry = { screen: Screen; trackingId: string };
+
+/** Les écrans réservés à un client connecté. */
+const SCREENS_NEEDING_USER: Screen[] = ["dashboard", "tracking", "order"];
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>("landing");
   const [selection, setSelection] = useState<string[] | null>(null);
@@ -30,6 +36,10 @@ export default function App() {
   const [briefId, setBriefId] = useState("");
   const [user, setUser] = useState<User | null>(null);
   const [trackingId, setTrackingId] = useState("");
+  /** D'où le client a ouvert la commande, pour l'y ramener. */
+  const [orderFrom, setOrderFrom] = useState<"dashboard" | "tracking">(
+    "tracking",
+  );
   const chat = useChat();
 
   const aromas = chat.aromas.map(toCardData);
@@ -47,6 +57,60 @@ export default function App() {
     );
   }
 
+  /** Change d'écran et l'inscrit dans l'historique, pour que précédent / suivant marchent.
+   *  « replace » remplace l'entrée courante : on ne doit pas pouvoir y revenir. */
+  function show(
+    next: Screen,
+    options: { id?: string; replace?: boolean } = {},
+  ) {
+    const nextTrackingId = options.id ?? trackingId;
+    setTrackingId(nextTrackingId);
+    setScreen(next);
+    const entry: HistoryEntry = { screen: next, trackingId: nextTrackingId };
+    if (options.replace) window.history.replaceState(entry, "");
+    else window.history.pushState(entry, "");
+  }
+
+  useEffect(() => {
+    // Première entrée de l'historique : l'accueil.
+    const entry: HistoryEntry = { screen: "landing", trackingId: "" };
+    window.history.replaceState(entry, "");
+  }, []);
+
+  useEffect(() => {
+    /** Précédent / suivant : on revient à l'écran rangé dans l'historique,
+     *  sauf s'il n'a plus de sens (déconnecté, demande déjà envoyée…). */
+    function onPopState(event: PopStateEvent) {
+      const entry = event.state as HistoryEntry | null;
+      const target = entry?.screen ?? "landing";
+      if (SCREENS_NEEDING_USER.includes(target) && !user) {
+        show("landing", { replace: true });
+        return;
+      }
+      const requestAlreadySent = briefId !== "";
+      if (
+        (target === "conversation" || target === "summary") &&
+        requestAlreadySent
+      ) {
+        clearRequest();
+        show(user ? "dashboard" : "landing", { replace: true });
+        return;
+      }
+      if (target === "sent" && !requestAlreadySent) {
+        show(user ? "dashboard" : "landing", { replace: true });
+        return;
+      }
+      if (target === "summary" && answers.length === 0) {
+        show("conversation", { replace: true });
+        return;
+      }
+      setTrackingId(entry?.trackingId ?? "");
+      setScreen(target);
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  });
+
   function clearRequest() {
     chat.reset();
     setSelection(null);
@@ -55,29 +119,28 @@ export default function App() {
 
   function newRequest() {
     clearRequest();
-    setScreen("conversation");
+    show("conversation");
   }
 
   function goToSpace() {
     clearRequest();
-    setScreen("dashboard");
+    show("dashboard");
   }
 
-  function openTracking(id: string) {
+  function openTracking(id: string, options: { replace?: boolean } = {}) {
     clearRequest();
-    setTrackingId(id);
-    setScreen("tracking");
+    show("tracking", { id, replace: options.replace });
   }
 
-  function openOrder(id: string) {
-    setTrackingId(id);
-    setScreen("order");
+  function openOrder(id: string, from: "dashboard" | "tracking") {
+    setOrderFrom(from);
+    show("order", { id });
   }
 
   function logout() {
     clearRequest();
     setUser(null);
-    setScreen("landing");
+    show("landing", { replace: true });
   }
 
   async function sendBrief(message: string) {
@@ -108,7 +171,8 @@ export default function App() {
       if (!response.ok) throw new Error();
       const brief = (await response.json()) as { id: string };
       setBriefId(brief.id);
-      setScreen("sent");
+      // Remplace la synthèse : précédent ne doit pas permettre de renvoyer la demande.
+      show("sent", { replace: true });
     } catch {
       setSendError(
         "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
@@ -121,7 +185,7 @@ export default function App() {
   if (screen === "landing") {
     return (
       <div key="landing" className="screen-fade">
-        <Landing onStart={() => setScreen(user ? "dashboard" : "login")} />
+        <Landing onStart={() => show(user ? "dashboard" : "login")} />
       </div>
     );
   }
@@ -132,9 +196,10 @@ export default function App() {
         <Login
           onLogin={(loggedUser) => {
             setUser(loggedUser);
-            setScreen("dashboard");
+            // Remplace la connexion : précédent ne ramène pas au formulaire.
+            show("dashboard", { replace: true });
           }}
-          onBack={() => setScreen("landing")}
+          onBack={() => show("landing")}
         />
       </div>
     );
@@ -147,7 +212,7 @@ export default function App() {
           user={user}
           onNew={newRequest}
           onOpen={openTracking}
-          onOrder={openOrder}
+          onOrder={(id) => openOrder(id, "dashboard")}
           onLogout={logout}
         />
       </div>
@@ -161,7 +226,7 @@ export default function App() {
           user={user}
           id={trackingId}
           onBack={goToSpace}
-          onOrder={openOrder}
+          onOrder={(id) => openOrder(id, "tracking")}
           onOpen={openTracking}
           onLogout={logout}
         />
@@ -175,9 +240,13 @@ export default function App() {
         <Order
           user={user}
           id={trackingId}
-          onBack={() => openTracking(trackingId)}
+          from={orderFrom}
+          onBack={() =>
+            orderFrom === "dashboard" ? goToSpace() : openTracking(trackingId)
+          }
+          onTrack={() => openTracking(trackingId)}
           onHome={goToSpace}
-          onConfirmed={openTracking}
+          onConfirmed={(id) => openTracking(id, { replace: true })}
           onLogout={logout}
         />
       </div>
@@ -193,7 +262,7 @@ export default function App() {
           aromas={attached}
           sending={sending}
           error={sendError}
-          onBack={() => setScreen("conversation")}
+          onBack={() => show("conversation")}
           onHome={goToSpace}
           onSend={sendBrief}
         />
@@ -227,7 +296,7 @@ export default function App() {
         notice={chat.notice}
         onSend={chat.send}
         onCancel={goToSpace}
-        onSummary={() => setScreen("summary")}
+        onSummary={() => show("summary")}
         aromas={aromas}
         selected={selected}
         onToggle={toggle}

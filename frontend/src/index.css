@@ -1803,6 +1803,20 @@ button:disabled {
   margin: 0;
 }
 
+.hero-order {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hero-order-hint {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .space-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -2215,6 +2229,16 @@ button:disabled {
   overflow: visible;
 }
 
+/* Dans le suivi, on a la place : les réponses s'affichent en entier. */
+.answers-static .answer-pill {
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+.answers-static .answer-text {
+  white-space: normal;
+}
+
 .brief-full {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2591,6 +2615,10 @@ button:disabled {
   min-width: 0;
 }
 
+.contact-lines li > span {
+  min-width: 0;
+}
+
 .contact-lines a {
   overflow-wrap: anywhere;
   color: var(--plum);
@@ -2692,11 +2720,6 @@ button:disabled {
   font-size: 13px;
 }
 
-.order-payment {
-  margin: 0;
-  line-height: 1.6;
-}
-
 .order-address {
   display: flex;
   flex-wrap: wrap;
@@ -2718,6 +2741,38 @@ button:disabled {
   flex-shrink: 0;
   font-size: 14px;
   text-decoration: none;
+}
+
+.order-billing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 24px;
+}
+
+.order-billing address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.order-billing address strong {
+  display: block;
+}
+
+.order-payment-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--rose);
+  list-style: none;
+}
+
+.order-payment-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
 }
 
 .order-address-note {
@@ -2750,4 +2805,15 @@ button:disabled {
 .order-note {
   margin: 0 0 8px !important;
   font-size: 13px;
+}
+
+.channel-hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.channel-hint-center {
+  margin: 6px 0 0;
+  text-align: center;
 }
