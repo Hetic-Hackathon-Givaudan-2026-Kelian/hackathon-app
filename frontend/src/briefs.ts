@@ -47,6 +47,21 @@ export const STEPS = [
   "Commande confirmée",
 ];
 
+/** Une étape est terminée, en cours ou à venir. Une fois la commande confirmée, tout est terminé. */
+export type StepState = "done" | "current" | "todo";
+
+export function stepState(currentStep: number, stepNumber: number): StepState {
+  if (stepNumber < currentStep || currentStep === STEPS.length) return "done";
+  if (stepNumber === currentStep) return "current";
+  return "todo";
+}
+
+export const STEP_STATE_LABELS: Record<StepState, string> = {
+  done: "Terminée",
+  current: "En cours",
+  todo: "À venir",
+};
+
 /** Ce que le client a à faire, selon l'étape. */
 export const NEXT_STEP: Record<number, string> = {
   1: "Votre brief est bien arrivé. Un expert va le prendre en charge sous 48 h.",
