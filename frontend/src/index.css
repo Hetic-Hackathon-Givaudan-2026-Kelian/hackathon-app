@@ -788,6 +788,11 @@ button:disabled {
   .login-visual {
     min-height: 180px;
   }
+
+  /* bandeau bas sur mobile : on cadre sur la framboise */
+  .login-visual .visual-image {
+    object-position: center 25%;
+  }
 }
 
 .visual-image {
@@ -856,15 +861,6 @@ button:disabled {
   }
 }
 
-@keyframes slow-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
-}
-
 @keyframes float {
   0%,
   100% {
@@ -914,7 +910,8 @@ button:disabled {
 
 /* Image d'accueil : zoom très lent, comme une respiration */
 .hero-visual .visual-image {
-  animation: slow-zoom 18s ease-in-out infinite alternate;
+  /* l'orange est à droite et un peu haut dans l'image : on garde la fleur visible */
+  object-position: 70% 30%;
 }
 
 /* Bulles et voile de l'écran de conversation */
@@ -1113,6 +1110,49 @@ button:disabled {
 
 .question-zone:has(.sensory):has(.answers-wrap) {
   margin-top: 60px;
+}
+
+/* ---------- Illustrations en calques ---------- */
+
+/* le fond uni des illustrations, sous les calques découpés */
+.hero-visual.visual-layered {
+  background: #fde6dd;
+}
+
+.login-visual.visual-layered {
+  background: #f8d6dc;
+}
+
+/* chaque calque suit la souris et le défilement selon sa profondeur */
+.visual-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--pointer-x, 0) * var(--depth) * -18px),
+    calc(
+      var(--pointer-y, 0) * var(--depth) * -12px + var(--scroll-y, 0) *
+        var(--depth) * -0.25px
+    ),
+    0
+  );
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* et certains flottent tout seuls, chacun à son rythme */
+.visual-image.is-floating {
+  animation: visual-float var(--float-duration) ease-in-out var(--float-delay)
+    infinite;
+}
+
+@keyframes visual-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1.2deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
