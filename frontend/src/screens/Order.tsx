@@ -22,7 +22,10 @@ import {
 type Props = {
   user: User;
   id: string;
+  /** L'écran d'où vient le client : « Retour » l'y ramène. */
+  from: "dashboard" | "tracking";
   onBack: () => void;
+  onTrack: () => void;
   onHome: () => void;
   onConfirmed: (id: string) => void;
   onLogout: () => void;
@@ -40,7 +43,9 @@ function inDays(days: number): string {
 export default function Order({
   user,
   id,
+  from,
   onBack,
+  onTrack,
   onHome,
   onConfirmed,
   onLogout,
@@ -98,14 +103,14 @@ export default function Order({
       <Header
         trail={[
           { label: "Espace client", onClick: onHome },
-          { label: "Suivi", onClick: onBack },
+          { label: "Suivi", onClick: onTrack },
           "Valider ma commande",
         ]}
         user={user}
         onHome={onHome}
       >
         <button className="btn btn-outline" onClick={onBack}>
-          Retour au suivi
+          {from === "dashboard" ? "Retour à mes demandes" : "Retour au suivi"}
         </button>
         <button className="btn btn-outline" onClick={onLogout}>
           Se déconnecter

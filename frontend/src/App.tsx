@@ -36,6 +36,10 @@ export default function App() {
   const [briefId, setBriefId] = useState("");
   const [user, setUser] = useState<User | null>(null);
   const [trackingId, setTrackingId] = useState("");
+  /** D'où le client a ouvert la commande, pour l'y ramener. */
+  const [orderFrom, setOrderFrom] = useState<"dashboard" | "tracking">(
+    "tracking",
+  );
   const chat = useChat();
 
   const aromas = chat.aromas.map(toCardData);
@@ -128,7 +132,8 @@ export default function App() {
     show("tracking", { id, replace: options.replace });
   }
 
-  function openOrder(id: string) {
+  function openOrder(id: string, from: "dashboard" | "tracking") {
+    setOrderFrom(from);
     show("order", { id });
   }
 
@@ -207,7 +212,7 @@ export default function App() {
           user={user}
           onNew={newRequest}
           onOpen={openTracking}
-          onOrder={openOrder}
+          onOrder={(id) => openOrder(id, "dashboard")}
           onLogout={logout}
         />
       </div>
@@ -221,7 +226,7 @@ export default function App() {
           user={user}
           id={trackingId}
           onBack={goToSpace}
-          onOrder={openOrder}
+          onOrder={(id) => openOrder(id, "tracking")}
           onOpen={openTracking}
           onLogout={logout}
         />
@@ -235,7 +240,11 @@ export default function App() {
         <Order
           user={user}
           id={trackingId}
-          onBack={() => openTracking(trackingId)}
+          from={orderFrom}
+          onBack={() =>
+            orderFrom === "dashboard" ? goToSpace() : openTracking(trackingId)
+          }
+          onTrack={() => openTracking(trackingId)}
           onHome={goToSpace}
           onConfirmed={(id) => openTracking(id, { replace: true })}
           onLogout={logout}
