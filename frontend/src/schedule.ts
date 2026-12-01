@@ -191,3 +191,30 @@ export function estimatedSchedule(
   }
   return milestones;
 }
+
+/** Ce qui attend le client juste après l'envoi de son brief, avec les dates estimées. */
+export function nextStepsAfterSending(today: Date = new Date()): Milestone[] {
+  const takenInCharge = shiftRange(
+    asRange(today),
+    DELAY_ASSUMPTIONS.takenInCharge,
+  );
+  const shipped = shiftRange(takenInCharge, DELAY_ASSUMPTIONS.samplesShipped);
+  const received = shiftRange(shipped, DELAY_ASSUMPTIONS.samplesDelivered);
+  return [
+    {
+      label: "Un expert prend en charge votre brief",
+      status: "estimated",
+      text: `Estimé ${formatRange(takenInCharge)} · il sélectionne les arômes à vous faire goûter`,
+    },
+    {
+      label: "Vous recevez vos échantillons",
+      status: "estimated",
+      text: `Estimé ${formatRange(received)} · testez-les dans votre recette`,
+    },
+    {
+      label: "Vous donnez votre avis, puis vous commandez",
+      status: "rule",
+      text: "Depuis votre espace client, quand vous êtes prêt",
+    },
+  ];
+}
