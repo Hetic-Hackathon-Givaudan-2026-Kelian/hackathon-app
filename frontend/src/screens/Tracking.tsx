@@ -162,9 +162,13 @@ export default function Tracking({
                     onClick={reorder}
                     disabled={reordering}
                   >
-                    {reordering ? "Envoi…" : "Recommander"}
+                    {reordering ? "Envoi…" : "Recommander à l'identique"}
                   </button>
                 </div>
+                <p className="reorder-hint">
+                  Recommander passe une nouvelle commande du même arôme, dans la
+                  même quantité, sans repasser par les échantillons.
+                </p>
                 <dl className="brief-full">
                   <dt>Arôme</dt>
                   <dd>{brief.order.aroma.name}</dd>
