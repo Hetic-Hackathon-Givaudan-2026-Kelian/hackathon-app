@@ -104,6 +104,11 @@ export function deliveryAddress(user: User): DeliveryAddress {
   return DEMO_DELIVERY_ADDRESSES[user.email] ?? DEFAULT_DELIVERY_ADDRESS;
 }
 
+/** L'adresse de facturation : le service comptable, au siège du client (fictive en démo). */
+export function billingAddress(user: User): DeliveryAddress {
+  return { ...deliveryAddress(user), site: "Service comptabilité" };
+}
+
 /** Lien mail vers le contact Givaudan pour changer l'adresse d'une commande. */
 export function addressChangeMailto(user: User, briefId: string): string {
   const subject = `Adresse de livraison · Réf. ${briefId}`;
