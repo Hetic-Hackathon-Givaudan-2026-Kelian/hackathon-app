@@ -9,6 +9,7 @@
   --peach-light: #fcebe3;
   --rose: #f3d3d8;
   --line: #ead9d6;
+  --step-current: #d4567a;
   --white: #ffffff;
   --radius: 999px;
   font-family: "Manrope", system-ui, sans-serif;
@@ -92,6 +93,45 @@ button:disabled {
 
 .trail-arrow {
   color: var(--ink);
+}
+
+/* le logo et les étapes passées du fil d'Ariane sont cliquables */
+.brand-home,
+.trail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trail-link {
+  color: var(--plum);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.brand-home:hover .brand-name,
+.trail-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.brand-home:hover .brand-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brand-home:focus-visible,
+.trail-link:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .header-actions {
@@ -1907,6 +1947,15 @@ button:disabled {
   color: var(--ink);
 }
 
+.step-checks li.is-current {
+  color: var(--step-current);
+  font-weight: 700;
+}
+
+.step-checks li.is-todo {
+  opacity: 0.6;
+}
+
 .step-check {
   display: inline-grid;
   place-items: center;
@@ -1922,6 +1971,31 @@ button:disabled {
   border-color: var(--plum);
   background: var(--plum);
   color: var(--white);
+}
+
+/* l'étape en cours : un point qui « respire » */
+.is-current .step-check {
+  border-color: var(--step-current);
+  background: radial-gradient(
+    circle,
+    var(--step-current) 0 3px,
+    transparent 3.5px
+  );
+  animation: step-pulse 2s ease-in-out infinite;
+}
+
+.is-todo .step-check {
+  border-style: dashed;
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(212 86 122 / 35%);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(212 86 122 / 0%);
+  }
 }
 
 .side-stack {
@@ -1995,13 +2069,59 @@ button:disabled {
   background: #e3d3e6;
 }
 
-.progress .is-done .progress-bar,
-.progress .is-current .progress-bar {
+.progress .is-done .progress-bar {
   background: var(--plum);
+}
+
+.progress .is-current .progress-bar {
+  background: var(--step-current);
+  animation: step-pulse 2s ease-in-out infinite;
+}
+
+.progress .is-current strong,
+.step-now {
+  color: var(--step-current);
 }
 
 .progress .is-todo strong {
   color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* légende des couleurs, à côté du titre « Avancement » */
+.step-legend {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.step-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-legend li::before {
+  content: "";
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.step-legend .is-done::before {
+  background: var(--plum);
+}
+
+.step-legend .is-current::before {
+  background: var(--step-current);
+}
+
+.step-legend .is-todo::before {
+  background: #e3d3e6;
 }
 
 .answers-static {
@@ -2062,7 +2182,147 @@ button:disabled {
   margin: 0;
 }
 
-.help-card .btn {
+/* Le contact humain : carte blanche, avec un visage, bien distincte d'Umi (prune) */
+/* Échantillons ou commande : le type de la demande, en tête de la ligne d'infos */
+.kind-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.kind-badge.is-samples {
+  background: var(--peach-light);
+  color: var(--plum-soft);
+}
+
+.kind-badge.is-order {
+  background: var(--plum);
+  color: var(--white);
+}
+
+/* Le rappel en bas de la liste : créer une nouvelle demande avec Umi */
+.new-brief-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border: 1.5px dashed var(--plum-soft);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.new-brief-card:hover {
+  border-color: var(--plum);
+  background: var(--peach-light);
+}
+
+.new-brief-card > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.new-brief-plus {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.reorder-hint {
+  margin: -4px 0 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.contact-card {
+  border: 1.5px solid var(--line);
+  background: var(--white);
+}
+
+.contact-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--peach-light);
+  color: var(--plum-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contact-person > span:last-child {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.contact-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--plum);
+  font-weight: 800;
+}
+
+.contact-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.contact-lines li {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-lines a {
+  overflow-wrap: anywhere;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+.contact-hours {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.contact-card .btn {
   display: flex;
   justify-content: center;
   text-decoration: none;

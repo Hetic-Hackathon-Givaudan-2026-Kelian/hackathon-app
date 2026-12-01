@@ -55,4 +55,8 @@ export const DEMO_CONTACT = {
   name: "Camille Martin",
   role: "Chargée de clientèle arômes",
   email: "camille.martin@exemple.com",
+  // Numéro fictif (plage réservée aux fictions par l'Arcep).
+  phone: "01 99 00 12 34",
+  phoneLink: "+33199001234",
+  hours: "Du lundi au vendredi, de 9 h à 18 h",
 };

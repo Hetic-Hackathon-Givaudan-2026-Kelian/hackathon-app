@@ -21,7 +21,15 @@ export default function Confirmation({
 }: Props) {
   return (
     <div className="page confirmation-page">
-      <Header trail={["Umi", "Demande transmise"]} user={user}>
+      <Header
+        trail={[
+          { label: "Espace client", onClick: onHome },
+          "Umi",
+          "Demande transmise",
+        ]}
+        user={user}
+        onHome={onHome}
+      >
         <button className="btn btn-outline" onClick={onHome}>
           Mon espace client
         </button>

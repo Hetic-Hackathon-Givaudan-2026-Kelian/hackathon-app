@@ -12,6 +12,7 @@ type Props = {
   sending: boolean;
   error: string | null;
   onBack: () => void;
+  onHome: () => void;
   onSend: (message: string) => void;
 };
 
@@ -23,13 +24,22 @@ export default function Summary({
   sending,
   error,
   onBack,
+  onHome,
   onSend,
 }: Props) {
   const [message, setMessage] = useState("");
 
   return (
     <div className="page summary-page">
-      <Header trail={["Umi", "Synthèse"]} user={user}>
+      <Header
+        trail={[
+          { label: "Espace client", onClick: onHome },
+          { label: "Umi", onClick: onBack },
+          "Synthèse",
+        ]}
+        user={user}
+        onHome={onHome}
+      >
         <button className="btn btn-outline" onClick={onBack}>
           <span aria-hidden="true">←</span> Revenir à la conversation
         </button>

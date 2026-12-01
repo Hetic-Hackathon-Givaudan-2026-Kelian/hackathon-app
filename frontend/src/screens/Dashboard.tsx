@@ -101,6 +101,11 @@ export default function Dashboard({
                       )}
                     </h3>
                     <p className="brief-meta">
+                      <span
+                        className={`kind-badge ${brief.order ? "is-order" : "is-samples"}`}
+                      >
+                        {brief.order ? "Commande" : "Échantillons"}
+                      </span>
                       Créée le {formatDate(brief.created_at)} · Réf. {brief.id}
                     </p>
                   </div>
@@ -125,6 +130,20 @@ export default function Dashboard({
               </div>
             </article>
           ))}
+
+          {briefs && briefs.length > 0 && (
+            <button className="new-brief-card" onClick={onNew}>
+              <span className="new-brief-plus" aria-hidden="true">
+                +
+              </span>
+              <span>
+                <strong>Un nouveau projet ?</strong>
+                <span className="muted">
+                  Décrivez-le à Umi avec vos mots, en quelques questions.
+                </span>
+              </span>
+            </button>
+          )}
         </section>
 
         <HelpCard />
