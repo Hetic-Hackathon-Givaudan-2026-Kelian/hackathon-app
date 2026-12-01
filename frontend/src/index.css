@@ -2183,6 +2183,75 @@ button:disabled {
 }
 
 /* Le contact humain : carte blanche, avec un visage, bien distincte d'Umi (prune) */
+/* Échantillons ou commande : le type de la demande, en tête de la ligne d'infos */
+.kind-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.kind-badge.is-samples {
+  background: var(--peach-light);
+  color: var(--plum-soft);
+}
+
+.kind-badge.is-order {
+  background: var(--plum);
+  color: var(--white);
+}
+
+/* Le rappel en bas de la liste : créer une nouvelle demande avec Umi */
+.new-brief-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border: 1.5px dashed var(--plum-soft);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.new-brief-card:hover {
+  border-color: var(--plum);
+  background: var(--peach-light);
+}
+
+.new-brief-card > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.new-brief-plus {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.reorder-hint {
+  margin: -4px 0 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
 .contact-card {
   border: 1.5px solid var(--line);
   background: var(--white);
