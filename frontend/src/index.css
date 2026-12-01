@@ -2706,11 +2706,6 @@ button:disabled {
   font-size: 13px;
 }
 
-.order-payment {
-  margin: 0;
-  line-height: 1.6;
-}
-
 .order-address {
   display: flex;
   flex-wrap: wrap;
@@ -2732,6 +2727,38 @@ button:disabled {
   flex-shrink: 0;
   font-size: 14px;
   text-decoration: none;
+}
+
+.order-billing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 24px;
+}
+
+.order-billing address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.order-billing address strong {
+  display: block;
+}
+
+.order-payment-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--rose);
+  list-style: none;
+}
+
+.order-payment-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
 }
 
 .order-address-note {
