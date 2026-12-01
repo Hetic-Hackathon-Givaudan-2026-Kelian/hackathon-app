@@ -9,6 +9,7 @@
   --peach-light: #fcebe3;
   --rose: #f3d3d8;
   --line: #ead9d6;
+  --step-current: #d4567a;
   --white: #ffffff;
   --radius: 999px;
   font-family: "Manrope", system-ui, sans-serif;
@@ -1946,6 +1947,15 @@ button:disabled {
   color: var(--ink);
 }
 
+.step-checks li.is-current {
+  color: var(--step-current);
+  font-weight: 700;
+}
+
+.step-checks li.is-todo {
+  opacity: 0.6;
+}
+
 .step-check {
   display: inline-grid;
   place-items: center;
@@ -1961,6 +1971,31 @@ button:disabled {
   border-color: var(--plum);
   background: var(--plum);
   color: var(--white);
+}
+
+/* l'étape en cours : un point qui « respire » */
+.is-current .step-check {
+  border-color: var(--step-current);
+  background: radial-gradient(
+    circle,
+    var(--step-current) 0 3px,
+    transparent 3.5px
+  );
+  animation: step-pulse 2s ease-in-out infinite;
+}
+
+.is-todo .step-check {
+  border-style: dashed;
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(212 86 122 / 35%);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(212 86 122 / 0%);
+  }
 }
 
 .side-stack {
@@ -2034,13 +2069,59 @@ button:disabled {
   background: #e3d3e6;
 }
 
-.progress .is-done .progress-bar,
-.progress .is-current .progress-bar {
+.progress .is-done .progress-bar {
   background: var(--plum);
+}
+
+.progress .is-current .progress-bar {
+  background: var(--step-current);
+  animation: step-pulse 2s ease-in-out infinite;
+}
+
+.progress .is-current strong,
+.step-now {
+  color: var(--step-current);
 }
 
 .progress .is-todo strong {
   color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* légende des couleurs, à côté du titre « Avancement » */
+.step-legend {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.step-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-legend li::before {
+  content: "";
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.step-legend .is-done::before {
+  background: var(--plum);
+}
+
+.step-legend .is-current::before {
+  background: var(--step-current);
+}
+
+.step-legend .is-todo::before {
+  background: #e3d3e6;
 }
 
 .answers-static {

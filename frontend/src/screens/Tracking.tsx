@@ -7,9 +7,11 @@ import {
   formatDate,
   formatPrice,
   NEXT_STEP,
+  STEP_STATE_LABELS,
   STEPS,
   reorderBrief,
   stepDate,
+  stepState,
   type Brief,
 } from "../briefs";
 import Header from "../components/Header";
@@ -116,17 +118,19 @@ export default function Tracking({
         <main className="space-main">
           <div className="space-list">
             <section className="track-block anim-up">
-              <h2>Avancement</h2>
+              <div className="track-head">
+                <h2>Avancement</h2>
+                <ul className="step-legend" aria-hidden="true">
+                  <li className="is-done">{STEP_STATE_LABELS.done}</li>
+                  <li className="is-current">{STEP_STATE_LABELS.current}</li>
+                  <li className="is-todo">{STEP_STATE_LABELS.todo}</li>
+                </ul>
+              </div>
               <ol className="progress">
                 {STEPS.map((label, index) => {
                   const stepNumber = index + 1;
                   const date = stepDate(brief, stepNumber);
-                  const state =
-                    stepNumber < brief.step || brief.step === STEPS.length
-                      ? "done"
-                      : stepNumber === brief.step
-                        ? "current"
-                        : "todo";
+                  const state = stepState(brief.step, stepNumber);
                   return (
                     <li key={label} className={`is-${state}`}>
                       <span className="progress-bar" />
@@ -134,8 +138,14 @@ export default function Tracking({
                         {stepNumber}. {label}
                       </strong>
                       <span className="muted">
-                        {date ? formatDate(date) : "À venir"}
-                        {state === "current" && " · En cours"}
+                        {state === "todo"
+                          ? STEP_STATE_LABELS.todo
+                          : date
+                            ? formatDate(date)
+                            : STEP_STATE_LABELS[state]}
+                        {state === "current" && (
+                          <span className="step-now"> · En cours</span>
+                        )}
                       </span>
                     </li>
                   );
