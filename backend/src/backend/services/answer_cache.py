@@ -47,7 +47,8 @@ class AnswerCache:
     """Lit les réponses en base une seule fois, puis les garde en mémoire.
 
     La lecture se fait à la première question, pas au démarrage : l'appli démarre
-    même si la base dort. Si la base est injoignable, on réessaiera à la question suivante.
+    même si la base dort. Si la base est injoignable ou la table encore vide,
+    on réessaiera à la question suivante.
     """
 
     def __init__(self) -> None:
@@ -57,10 +58,14 @@ class AnswerCache:
     def data(self) -> CacheFile:
         if self._loaded is None:
             try:
-                self._loaded = load_from_database()
+                loaded = load_from_database()
             except StorageError:
                 # Base injoignable : le client voit le message hors démo, sans plantage.
                 return CacheFile(model="", prompt_version="", generated_at="")
+            if not loaded.entries:
+                # Table encore vide (init_db pas encore lancé) : on relira à la question suivante.
+                return loaded
+            self._loaded = loaded
         return self._loaded
 
     def get(self, conversation: list[str]) -> CacheEntry | None:
