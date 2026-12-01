@@ -148,6 +148,24 @@ export function matchesFilter(brief: Brief, filter: BriefFilter): boolean {
   return filter === "all" || briefStatus(brief) === filter;
 }
 
+/** L'ordre d'affichage des demandes, par date de création. */
+export type BriefSort = "newest" | "oldest";
+
+export const BRIEF_SORTS: { value: BriefSort; label: string }[] = [
+  { value: "newest", label: "Plus récentes d'abord" },
+  { value: "oldest", label: "Plus anciennes d'abord" },
+];
+
+export function sortBriefs(briefs: Brief[], sort: BriefSort): Brief[] {
+  const direction = sort === "newest" ? -1 : 1;
+  return [...briefs].sort(
+    (first, second) =>
+      direction *
+      (new Date(first.created_at).getTime() -
+        new Date(second.created_at).getTime()),
+  );
+}
+
 /** Minuscules et sans accents, pour que « creme » trouve « crème ». */
 function normalizeText(text: string): string {
   return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
