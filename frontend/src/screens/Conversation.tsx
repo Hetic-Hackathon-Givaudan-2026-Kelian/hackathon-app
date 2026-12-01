@@ -4,6 +4,7 @@ import type { AromaCardData } from "../aromas";
 import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
+import SensoryBubble from "../components/SensoryBubble";
 import type { AnswerSource, Message } from "../useChat";
 import type { User } from "../user";
 
@@ -96,6 +97,7 @@ export default function Conversation({
         <Ribbon />
 
         <section className="question-zone" aria-live="polite">
+          <SensoryBubble answers={answers.map((answer) => answer.text)} />
           {answers.length > 0 && (
             <div className="answers-wrap">
               <p className="answers-label">Votre projet</p>
