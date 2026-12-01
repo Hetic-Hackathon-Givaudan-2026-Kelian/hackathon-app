@@ -6,8 +6,8 @@ type Props = {
   className?: string;
 };
 
-/** Visuel d'ambiance. Affiche l'image des maquettes si elle est présente
- *  dans frontend/public/images/, sinon un dessin de secours en CSS. */
+/** Visuel d'ambiance : un dessin en CSS, ou une image si on lui en passe une
+ *  (à déposer dans frontend/public/images/). */
 export default function Visual({ variant, image, className = "" }: Props) {
   const [imageOk, setImageOk] = useState(Boolean(image));
 

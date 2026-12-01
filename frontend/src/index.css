@@ -735,20 +735,23 @@ button:disabled {
 
 .login-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-end;
   font-size: 12px;
 }
 
-.login-form .check {
-  flex-direction: row;
-  align-items: center;
-  font-weight: 500;
-  font-size: 12px;
+.login-help {
+  margin: -6px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--peach-light);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-.login-row a {
-  color: var(--ink);
+.login-help a {
+  color: var(--plum);
+  font-weight: 600;
 }
 
 .or {
