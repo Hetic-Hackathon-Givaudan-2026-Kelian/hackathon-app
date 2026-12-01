@@ -2229,6 +2229,16 @@ button:disabled {
   overflow: visible;
 }
 
+/* Dans le suivi, on a la place : les réponses s'affichent en entier. */
+.answers-static .answer-pill {
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+.answers-static .answer-text {
+  white-space: normal;
+}
+
 .brief-full {
   display: grid;
   grid-template-columns: auto 1fr;
