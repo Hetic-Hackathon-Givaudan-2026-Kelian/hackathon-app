@@ -19,6 +19,7 @@ import Header from "../components/Header";
 import { estimatedSchedule } from "../schedule";
 import HelpCard from "../components/HelpCard";
 import InfoTip from "../components/InfoTip";
+import { briefDetails, briefSynthesis } from "../synthesis";
 import Ribbon from "../components/Ribbon";
 import type { User } from "../user";
 
@@ -253,12 +254,20 @@ export default function Tracking({
                   {showFull ? "Masquer le brief" : "Voir le brief complet"}
                 </button>
               </div>
+              <p className="brief-synthesis">
+                {briefSynthesis(brief.answers, brief.questions)}
+              </p>
               <ul className="answers answers-static">
-                {brief.answers.map((answer) => (
-                  <li key={answer} className="answer-pill">
-                    <span className="answer-text">{answer}</span>
-                  </li>
-                ))}
+                {briefDetails(brief.answers, brief.questions).map(
+                  (detail, index) => (
+                    <li key={index} className="answer-pill">
+                      <span className="answer-text">
+                        <span className="answer-label">{detail.label} :</span>{" "}
+                        {detail.value}
+                      </span>
+                    </li>
+                  ),
+                )}
               </ul>
               {showFull && (
                 <dl className="brief-full">

@@ -104,7 +104,9 @@ def reorder_brief(brief_id: str) -> Brief:
         desired_date=(now + timedelta(days=lead_time)).date(),
     )
     brief = Brief(
-        **previous.model_dump(include={"client", "answers", "aromas", "message"}),
+        **previous.model_dump(
+            include={"client", "answers", "questions", "aromas", "message"}
+        ),
         id=f"DEM-{now:%Y%m%d}-{token_hex(2).upper()}",
         created_at=now,
         history=[
