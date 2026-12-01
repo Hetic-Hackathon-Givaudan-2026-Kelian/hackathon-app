@@ -15,6 +15,7 @@ Projet du Givaudan AI Challenge 2026 (HETIC), équipe Peanuts.
 | Connexion | Comptes de démo et de test en base, mot de passe haché, sans session | Le compte client, par l'annuaire Givaudan |
 | Envoi de la demande | Enregistrée en base, sans back-office : les étapes de démo sont fixées | Transmise aux outils des experts, qui font avancer les étapes |
 | Catalogue | 201 arômes de démonstration | Le catalogue Givaudan |
+| Adresse de livraison | Adresse fictive par compte (`frontend/src/user.ts`), à changer par mail avec le contact | L'adresse de la fiche client Givaudan |
 | Délais (prise en charge, échantillons, facture) | Fourchettes calculées avec des délais moyens supposés (`frontend/src/schedule.ts`) | Le planning réel des équipes Givaudan |
 
 Une réponse en dehors des parcours de démo affiche un message, et les réponses prévues sont proposées.
