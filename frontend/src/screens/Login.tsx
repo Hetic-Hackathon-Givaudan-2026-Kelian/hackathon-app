@@ -12,8 +12,8 @@ type Props = {
 /** Connexion d'après la maquette « Authentification ».
  *  Le mot de passe est vérifié par le back (POST /auth/login, voir user.ts). */
 export default function Login({ onLogin, onBack }: Props) {
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
@@ -65,7 +65,7 @@ export default function Login({ onLogin, onBack }: Props) {
                 setEmail(e.target.value);
                 setError(null);
               }}
-              placeholder="leonie.durand@company.com"
+              placeholder={DEMO_EMAIL}
               autoComplete="email"
               required
             />
