@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 
 import {
+  BRIEF_FILTERS,
   briefTitle,
   briefTone,
   canOrder,
   fetchBriefs,
   formatDate,
+  matchesFilter,
+  matchesSearch,
   type Brief,
+  type BriefFilter,
 } from "../briefs";
 import Header from "../components/Header";
 import HelpCard from "../components/HelpCard";
@@ -32,12 +36,30 @@ export default function Dashboard({
 }: Props) {
   const [briefs, setBriefs] = useState<Brief[] | null>(null);
   const [error, setError] = useState(false);
+  const [filter, setFilter] = useState<BriefFilter>("all");
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     fetchBriefs(user.email)
       .then(setBriefs)
       .catch(() => setError(true));
   }, [user.email]);
+
+  const searchedBriefs = briefs?.filter((brief) => matchesSearch(brief, query));
+  const visibleBriefs = searchedBriefs?.filter((brief) =>
+    matchesFilter(brief, filter),
+  );
+  const isFiltering = filter !== "all" || query.trim() !== "";
+
+  function countFor(value: BriefFilter): number {
+    return (searchedBriefs ?? []).filter((brief) => matchesFilter(brief, value))
+      .length;
+  }
+
+  function clearFilters() {
+    setFilter("all");
+    setQuery("");
+  }
 
   return (
     <div className="page dashboard-page">
@@ -81,7 +103,51 @@ export default function Dashboard({
             </div>
           )}
 
-          {briefs?.map((brief, index) => (
+          {briefs && briefs.length > 0 && (
+            <div className="brief-tools">
+              <label className="brief-search">
+                <span className="visually-hidden">Rechercher une demande</span>
+                <input
+                  type="search"
+                  placeholder="Rechercher : yaourt, framboise, DEM-…"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+              <div
+                className="brief-filters"
+                role="group"
+                aria-label="Filtrer par statut"
+              >
+                {BRIEF_FILTERS.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className="filter-chip"
+                    aria-pressed={filter === value}
+                    onClick={() => setFilter(value)}
+                  >
+                    {label}
+                    <span className="filter-count">{countFor(value)}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="visually-hidden" aria-live="polite">
+                {visibleBriefs?.length ?? 0} demande(s) affichée(s)
+              </p>
+            </div>
+          )}
+
+          {isFiltering && visibleBriefs?.length === 0 && (
+            <div className="empty-card empty-filter">
+              <p>Aucune demande ne correspond à votre recherche.</p>
+              <button className="btn btn-outline" onClick={clearFilters}>
+                Effacer les filtres
+              </button>
+            </div>
+          )}
+
+          {visibleBriefs?.map((brief, index) => (
             <article
               key={brief.id}
               className="brief-card anim-up"

@@ -127,6 +127,47 @@ export function canOrder(brief: Brief): boolean {
   return brief.step >= 3 && brief.step < 5 && brief.order == null;
 }
 
+/** Les filtres du tableau de bord, par statut de la demande. */
+export type BriefFilter = "all" | "in_progress" | "to_order" | "ordered";
+
+export const BRIEF_FILTERS: { value: BriefFilter; label: string }[] = [
+  { value: "all", label: "Toutes" },
+  { value: "in_progress", label: "En cours" },
+  { value: "to_order", label: "À commander" },
+  { value: "ordered", label: "Commandées" },
+];
+
+/** Commandée, à commander (échantillons reçus), ou encore en cours chez les experts. */
+export function briefStatus(brief: Brief): Exclude<BriefFilter, "all"> {
+  if (brief.order != null || brief.step >= 5) return "ordered";
+  if (canOrder(brief)) return "to_order";
+  return "in_progress";
+}
+
+export function matchesFilter(brief: Brief, filter: BriefFilter): boolean {
+  return filter === "all" || briefStatus(brief) === filter;
+}
+
+/** Minuscules et sans accents, pour que « creme » trouve « crème ». */
+function normalizeText(text: string): string {
+  return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+/** Cherche dans ce que le client a dit, la référence et les arômes proposés ou commandés. */
+export function matchesSearch(brief: Brief, query: string): boolean {
+  const words = normalizeText(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+  const searchableText = normalizeText(
+    [
+      ...brief.answers,
+      brief.id,
+      ...brief.aromas.map((aroma) => aroma.name),
+      brief.order?.aroma.name ?? "",
+    ].join(" "),
+  );
+  return words.every((word) => searchableText.includes(word));
+}
+
 /** Le titre d'une demande : la première chose que le client a dite à Umi. */
 export function briefTitle(brief: Brief): string {
   const first = brief.answers[0] ?? "Ma demande";
