@@ -2605,6 +2605,10 @@ button:disabled {
   min-width: 0;
 }
 
+.contact-lines li > span {
+  min-width: 0;
+}
+
 .contact-lines a {
   overflow-wrap: anywhere;
   color: var(--plum);
@@ -2791,4 +2795,15 @@ button:disabled {
 .order-note {
   margin: 0 0 8px !important;
   font-size: 13px;
+}
+
+.channel-hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.channel-hint-center {
+  margin: 6px 0 0;
+  text-align: center;
 }
