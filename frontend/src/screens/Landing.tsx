@@ -40,11 +40,7 @@ export default function Landing({ onStart }: Props) {
       </Header>
 
       <section className="hero">
-        <Visual
-          variant="peach"
-          image="/images/hero.png"
-          className="hero-visual"
-        />
+        <Visual variant="peach" className="hero-visual" />
         <div className="hero-text">
           <h1 className="anim-up">
             Une nouvelle façon
