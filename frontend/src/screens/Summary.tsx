@@ -3,11 +3,13 @@ import { useState } from "react";
 import type { AromaCardData } from "../aromas";
 import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
+import { briefDetails, briefSynthesis } from "../synthesis";
 import { deliveryAddress, type User } from "../user";
 
 type Props = {
   user: User | null;
   answers: string[];
+  questions: string[];
   aromas: AromaCardData[];
   sending: boolean;
   error: string | null;
@@ -20,6 +22,7 @@ type Props = {
 export default function Summary({
   user,
   answers,
+  questions,
   aromas,
   sending,
   error,
@@ -88,11 +91,22 @@ export default function Summary({
         >
           <h2>Votre projet</h2>
           {answers.length > 0 ? (
-            <ul className="summary-list">
-              {answers.map((r, i) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
+            <>
+              <p className="brief-synthesis">
+                {briefSynthesis(answers, questions)}
+              </p>
+              <p className="synthesis-note">
+                Synthèse rédigée automatiquement à partir de vos réponses à Umi.
+              </p>
+              <dl className="brief-details">
+                {briefDetails(answers, questions).map((detail, index) => (
+                  <div key={index}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
           ) : (
             <p className="summary-empty">
               Vous n'avez encore rien décrit à Umi.

@@ -21,6 +21,8 @@ export type Brief = {
   id: string;
   created_at: string;
   answers: string[];
+  /** La question d'Umi avant chaque réponse (absente sur les anciennes demandes). */
+  questions?: string[];
   aromas: BriefAroma[];
   message: string | null;
   step: number;

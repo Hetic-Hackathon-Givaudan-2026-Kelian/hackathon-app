@@ -1519,23 +1519,6 @@ button:disabled {
   color: var(--ink-soft);
 }
 
-.summary-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.summary-list li {
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--peach-light);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 .summary-empty {
   margin: 0;
   color: var(--ink-soft);
@@ -2857,4 +2840,51 @@ button:disabled {
 .channel-hint-center {
   margin: 6px 0 0;
   text-align: center;
+}
+
+/* ---------- Synthèse du brief ---------- */
+
+.brief-synthesis {
+  margin: 0 0 6px;
+  line-height: 1.6;
+}
+
+.synthesis-note {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.brief-details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.brief-details div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+}
+
+.brief-details dt {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.brief-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .brief-details div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.answer-label {
+  color: var(--ink-soft);
+  font-weight: 500;
 }

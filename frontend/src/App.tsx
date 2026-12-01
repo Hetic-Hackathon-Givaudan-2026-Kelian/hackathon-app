@@ -55,6 +55,12 @@ export default function App() {
   const answers = chat.messages
     .filter((message) => message.role === "user")
     .map((message) => message.content);
+  // La question d'Umi juste avant chaque réponse, pour garder le contexte dans la synthèse.
+  const questions = chat.messages.flatMap((message, index) => {
+    if (message.role !== "user") return [];
+    const previous = chat.messages[index - 1];
+    return [previous?.role === "assistant" ? previous.content : ""];
+  });
 
   function toggle(id: string) {
     setSelection(
@@ -159,6 +165,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           answers,
+          questions,
           client: user
             ? {
                 name: `${user.firstName} ${user.lastName}`,
@@ -282,6 +289,7 @@ export default function App() {
         <Summary
           user={user}
           answers={answers}
+          questions={questions}
           aromas={attached}
           sending={sending}
           error={sendError}
