@@ -7,6 +7,7 @@ import {
   formatDate,
   formatPrice,
   NEXT_STEP,
+  STEP_DESCRIPTIONS,
   STEP_STATE_LABELS,
   STEPS,
   reorderBrief,
@@ -15,7 +16,9 @@ import {
   type Brief,
 } from "../briefs";
 import Header from "../components/Header";
+import { estimatedSchedule } from "../schedule";
 import HelpCard from "../components/HelpCard";
+import InfoTip from "../components/InfoTip";
 import Ribbon from "../components/Ribbon";
 import type { User } from "../user";
 
@@ -134,8 +137,13 @@ export default function Tracking({
                   return (
                     <li key={label} className={`is-${state}`}>
                       <span className="progress-bar" />
-                      <strong>
+                      <strong className="progress-label">
                         {stepNumber}. {label}
+                        <InfoTip
+                          label={label}
+                          text={STEP_DESCRIPTIONS[index]}
+                          alignRight={stepNumber >= 4}
+                        />
                       </strong>
                       <span className="muted">
                         {state === "todo"
@@ -151,6 +159,35 @@ export default function Tracking({
                   );
                 })}
               </ol>
+            </section>
+
+            <section className="track-block anim-up">
+              <h2>Calendrier estimé</h2>
+              <ul className="schedule">
+                {estimatedSchedule(brief).map((milestone) => (
+                  <li
+                    key={milestone.label}
+                    className={`is-${milestone.status}`}
+                  >
+                    <span className="schedule-mark" aria-hidden="true">
+                      {milestone.status === "done"
+                        ? "✓"
+                        : milestone.status === "rule"
+                          ? "i"
+                          : "≈"}
+                    </span>
+                    <span>
+                      <strong>{milestone.label}</strong>
+                      <span className="muted">{milestone.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="schedule-note">
+                Estimations indicatives, à partir de délais moyens de
+                démonstration. En production, elles viendraient du planning des
+                équipes Givaudan.
+              </p>
             </section>
 
             {brief.order && (

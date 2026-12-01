@@ -12,7 +12,12 @@ import {
 } from "../briefs";
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
-import type { User } from "../user";
+import {
+  addressChangeMailto,
+  DEMO_CONTACT,
+  deliveryAddress,
+  type User,
+} from "../user";
 
 type Props = {
   user: User;
@@ -67,6 +72,7 @@ export default function Order({
   const estimatedTotal =
     aroma?.price_per_kg != null ? aroma.price_per_kg * quantity : null;
   const quantityOk = quantity >= MINIMUM_ORDER_KG;
+  const address = deliveryAddress(user);
 
   async function confirm() {
     if (!aroma || !quantityOk) return;
@@ -192,6 +198,34 @@ export default function Order({
             </section>
 
             <section className="track-block anim-up">
+              <h2>Adresse de livraison</h2>
+              <div className="order-address">
+                <address>
+                  <strong>
+                    {user.company} · {address.site}
+                  </strong>
+                  {address.street}
+                  <br />
+                  {address.postalCode} {address.city}
+                  <br />
+                  <span className="muted">
+                    À l'attention de {user.firstName} {user.lastName}
+                  </span>
+                </address>
+                <a
+                  className="btn btn-outline order-address-change"
+                  href={addressChangeMailto(user, brief.id)}
+                >
+                  Modifier avec votre contact
+                </a>
+              </div>
+              <p className="muted order-address-note">
+                Adresse enregistrée sur votre compte. Pour livrer ailleurs,{" "}
+                {DEMO_CONTACT.name} met à jour la commande avec vous.
+              </p>
+            </section>
+
+            <section className="track-block anim-up">
               <h2>Paiement</h2>
               <p className="order-payment">
                 Sur facture, à 30 jours, selon les conditions de votre contrat.
@@ -231,6 +265,10 @@ export default function Order({
               </dd>
               <dt>Livraison estimée</dt>
               <dd>{formatDate(estimatedDelivery)}</dd>
+              <dt>Livré à</dt>
+              <dd>
+                {address.postalCode} {address.city}
+              </dd>
             </dl>
             <p className="order-note">
               Prix indicatif du catalogue : le devis final est confirmé par

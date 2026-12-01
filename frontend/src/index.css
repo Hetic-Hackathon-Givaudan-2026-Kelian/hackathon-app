@@ -1831,6 +1831,91 @@ button:disabled {
   font-size: 28px;
 }
 
+.brief-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.brief-search {
+  flex: 1 1 240px;
+}
+
+.brief-search input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e3d3e6;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  background: var(--white);
+}
+
+.brief-search input:focus-visible {
+  outline: 2px solid var(--plum-soft);
+  outline-offset: 2px;
+}
+
+.brief-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #e3d3e6;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.filter-chip:hover {
+  border-color: var(--plum-soft);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--plum);
+  background: var(--plum);
+  color: var(--white);
+}
+
+.filter-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--peach-light);
+  color: var(--plum);
+  font-size: 12px;
+  text-align: center;
+}
+
+.filter-chip[aria-pressed="true"] .filter-count {
+  background: rgb(255 255 255 / 20%);
+  color: var(--white);
+}
+
+.empty-filter {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.empty-filter p {
+  margin: 0;
+}
+
 .brief-card,
 .track-block,
 .empty-card {
@@ -2170,6 +2255,145 @@ button:disabled {
   }
 }
 
+/* « Et ensuite ? » : les prochaines étapes juste après l'envoi du brief */
+.next-steps {
+  margin: 0 0 28px;
+  padding: 20px 24px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  text-align: left;
+}
+
+.next-steps h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.next-steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.next-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.next-steps li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.next-steps-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--peach-light);
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.next-steps .schedule-note {
+  margin-top: 14px;
+}
+
+/* Bulle « i » : explication d'une étape, au survol, au clavier ou au toucher */
+.progress-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.info-tip-button {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+}
+
+.info-tip-button:hover,
+.info-tip-button:focus-visible {
+  color: var(--plum);
+}
+
+.info-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: -12px;
+  z-index: 5;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.info-tip.is-right .info-tip-bubble {
+  right: -12px;
+  left: auto;
+}
+
+.info-tip:hover .info-tip-bubble,
+.info-tip:focus-within .info-tip-bubble,
+.info-tip-bubble.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sur mobile, les étapes sont en colonne : la bulle prend la largeur de l'étape */
+@media (max-width: 640px) {
+  .progress li {
+    position: relative;
+  }
+
+  .progress .info-tip {
+    position: static;
+  }
+
+  .progress .info-tip-bubble,
+  .progress .info-tip.is-right .info-tip-bubble {
+    right: 0;
+    left: 0;
+    width: auto;
+  }
+}
+
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2244,6 +2468,62 @@ button:disabled {
   color: var(--white);
   font-size: 22px;
   font-weight: 700;
+}
+
+/* Calendrier estimé du suivi : fait (✓), estimé (≈) ou règle fixe (i) */
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.schedule li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.schedule li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.schedule .is-done .schedule-mark {
+  background: var(--plum);
+  color: var(--white);
+}
+
+.schedule .is-estimated .schedule-mark {
+  border: 1.5px dashed var(--step-current);
+  color: var(--step-current);
+}
+
+.schedule .is-rule .schedule-mark {
+  border: 1.5px solid var(--ink-soft);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.schedule-note {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
 }
 
 .reorder-hint {
@@ -2415,6 +2695,34 @@ button:disabled {
 .order-payment {
   margin: 0;
   line-height: 1.6;
+}
+
+.order-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.order-address address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.order-address address strong {
+  display: block;
+}
+
+.order-address-change {
+  flex-shrink: 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.order-address-note {
+  margin: 12px 0 0;
+  font-size: 13px;
 }
 
 .order-submit {

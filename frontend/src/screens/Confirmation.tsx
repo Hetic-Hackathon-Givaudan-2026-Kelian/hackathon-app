@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
+import { nextStepsAfterSending } from "../schedule";
 import type { User } from "../user";
 
 type Props = {
@@ -53,6 +54,26 @@ export default function Confirmation({
             Givaudan. Un expert va étudier votre demande et reviendra vers vous.
             Gardez ce numéro pour vos échanges avec nous.
           </p>
+          <section className="next-steps" aria-labelledby="et-ensuite">
+            <h2 id="et-ensuite">Et ensuite ?</h2>
+            <ol>
+              {nextStepsAfterSending().map((step, index) => (
+                <li key={step.label} className={`is-${step.status}`}>
+                  <span className="next-steps-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span>
+                    <strong>{step.label}</strong>
+                    <span className="muted">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="schedule-note">
+              Dates indicatives, à partir de délais moyens de démonstration.
+            </p>
+          </section>
+
           <div className="confirm-actions">
             <button className="btn btn-plum btn-cta" onClick={onTrack}>
               Suivre ma demande <span aria-hidden="true">→</span>
