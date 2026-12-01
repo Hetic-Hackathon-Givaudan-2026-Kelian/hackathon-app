@@ -43,14 +43,14 @@ Comptes (mot de passe `umi2026`) : `leonie.durand@company.com` pour la démo, `i
 
 ## Remplir le cache de l'IA
 
-Les parcours de démo sont dans `ia/cache/scenarios.json`. Avec l'API de l'équipe data lancée :
+Les parcours de démo sont dans `ia/cache/scenarios.json` : le premier message du client, puis sa réponse à chaque question possible (sucrosité, chaleur, certifications). Le modèle choisit l'ordre de ses questions, le script répond à celle qui est posée. Avec l'API de l'équipe data lancée :
 
 ```
 cd backend
 DATA_API_FAKE=false uv run python scripts/build_cache.py
 ```
 
-Le script écrit `ia/cache/responses.json`, à relire en PR avant de fusionner. Ensuite, `uv run python scripts/init_db.py` le charge en base (en ligne : sur Neon, puis Restart du service Render).
+Le script affiche chaque échange et un ✅ par parcours arrivé aux arômes, puis écrit `ia/cache/responses.json`, à relire en PR avant de fusionner. Ensuite, `uv run python scripts/init_db.py` le charge en base (en ligne : sur Neon, puis Restart du service Render).
 Les messages hors parcours sont gardés dans la table `missed_questions`.
 
 ## Architecture
