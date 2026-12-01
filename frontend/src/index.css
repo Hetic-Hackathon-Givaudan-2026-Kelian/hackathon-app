@@ -2170,6 +2170,60 @@ button:disabled {
   }
 }
 
+/* « Et ensuite ? » : les prochaines étapes juste après l'envoi du brief */
+.next-steps {
+  margin: 0 0 28px;
+  padding: 20px 24px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  text-align: left;
+}
+
+.next-steps h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.next-steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.next-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.next-steps li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.next-steps-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--peach-light);
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.next-steps .schedule-note {
+  margin-top: 14px;
+}
+
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;
