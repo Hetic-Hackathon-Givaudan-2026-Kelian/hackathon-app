@@ -19,6 +19,24 @@ type Props = {
 export default function Visual({ variant, layers, className = "" }: Props) {
   const visualRef = useRef<HTMLDivElement>(null);
   const [layersOk, setLayersOk] = useState(Boolean(layers?.length));
+  const [layersReady, setLayersReady] = useState(false);
+
+  // Les calques apparaissent ensemble, en fondu, une fois tous chargés : pas d'image qui arrive à moitié.
+  useEffect(() => {
+    if (!layers?.length) return;
+    let cancelled = false;
+    const decoding = layers.map((layer) => {
+      const image = new Image();
+      image.src = layer.src;
+      return image.decode();
+    });
+    Promise.all(decoding)
+      .then(() => !cancelled && setLayersReady(true))
+      .catch(() => !cancelled && setLayersOk(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [layers]);
 
   // Parallaxe : la position de la souris et le défilement passent en variables CSS,
   // sans faire réafficher React à chaque mouvement.
@@ -51,7 +69,7 @@ export default function Visual({ variant, layers, className = "" }: Props) {
     return (
       <div
         ref={visualRef}
-        className={`visual visual-${variant} visual-layered ${className}`}
+        className={`visual visual-${variant} visual-layered${layersReady ? " is-ready" : ""} ${className}`}
         aria-hidden="true"
       >
         {layers.map((layer) => (
@@ -64,7 +82,6 @@ export default function Visual({ variant, layers, className = "" }: Props) {
               className={`visual-image${layer.float ? " is-floating" : ""}`}
               src={layer.src}
               alt=""
-              onError={() => setLayersOk(false)}
               style={
                 layer.float
                   ? ({
