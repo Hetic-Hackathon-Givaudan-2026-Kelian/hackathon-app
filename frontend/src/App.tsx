@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { toCardData } from "./aromas";
 import Order from "./screens/Order";
+import OrderConfirmation from "./screens/OrderConfirmation";
 import Confirmation from "./screens/Confirmation";
 import Conversation from "./screens/Conversation";
 import Dashboard from "./screens/Dashboard";
@@ -18,6 +19,7 @@ type Screen =
   | "dashboard"
   | "tracking"
   | "order"
+  | "ordered"
   | "conversation"
   | "summary"
   | "sent";
@@ -26,7 +28,12 @@ type Screen =
 type HistoryEntry = { screen: Screen; trackingId: string };
 
 /** Les écrans réservés à un client connecté. */
-const SCREENS_NEEDING_USER: Screen[] = ["dashboard", "tracking", "order"];
+const SCREENS_NEEDING_USER: Screen[] = [
+  "dashboard",
+  "tracking",
+  "order",
+  "ordered",
+];
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("landing");
@@ -246,8 +253,24 @@ export default function App() {
           }
           onTrack={() => openTracking(trackingId)}
           onHome={goToSpace}
-          onConfirmed={(id) => openTracking(id, { replace: true })}
+          onConfirmed={(id) =>
+            // Remplace la commande : précédent ne rouvre pas le formulaire.
+            show("ordered", { id, replace: true })
+          }
           onLogout={logout}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "ordered" && user) {
+    return (
+      <div key="ordered" className="screen-fade">
+        <OrderConfirmation
+          user={user}
+          id={trackingId}
+          onTrack={() => openTracking(trackingId)}
+          onHome={goToSpace}
         />
       </div>
     );
