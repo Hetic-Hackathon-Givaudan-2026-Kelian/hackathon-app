@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
 import { nextStepsAfterSending } from "../schedule";
-import type { User } from "../user";
+import { deliveryAddress, type User } from "../user";
 
 type Props = {
   user: User | null;
@@ -20,6 +20,7 @@ export default function Confirmation({
   onTrack,
   onHome,
 }: Props) {
+  const address = user ? deliveryAddress(user) : null;
   return (
     <div className="page confirmation-page">
       <Header
@@ -69,6 +70,12 @@ export default function Confirmation({
                 </li>
               ))}
             </ol>
+            {user && address && (
+              <p className="schedule-note">
+                Échantillons envoyés à : {user.company}, {address.street},{" "}
+                {address.postalCode} {address.city}.
+              </p>
+            )}
             <p className="schedule-note">
               Dates indicatives, à partir de délais moyens de démonstration.
             </p>
