@@ -1,10 +1,38 @@
 [
   {
-    "name": "Limonade aux agrumes",
-    "messages": ["Une limonade aux agrumes", "Plutôt acidulée", "Aucune exigence"]
+    "name": "Chips apéro d'été",
+    "first_message": "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée",
+    "answers": {
+      "sucrosite": "2",
+      "chaleur": "Cuisson à haute température (friture)",
+      "certifications": "Aucune exigence"
+    }
   },
   {
     "name": "Yaourt aux fruits rouges",
-    "messages": ["Un yaourt", "Fruits rouges", "Plutôt sucré"]
+    "first_message": "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé",
+    "answers": {
+      "sucrosite": "4",
+      "chaleur": "Aucune exigence",
+      "certifications": "Aucune exigence"
+    }
+  },
+  {
+    "name": "Glace gourmande",
+    "first_message": "Une glace réconfortante et gourmande, qui change des parfums habituels",
+    "answers": {
+      "sucrosite": "4",
+      "chaleur": "Aucune exigence",
+      "certifications": "Aucune exigence"
+    }
+  },
+  {
+    "name": "Biscuit vanille",
+    "first_message": "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand",
+    "answers": {
+      "sucrosite": "5",
+      "chaleur": "Aucune exigence",
+      "certifications": "Aucune exigence"
+    }
   }
 ]

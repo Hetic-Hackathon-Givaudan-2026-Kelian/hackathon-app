@@ -1,0 +1,479 @@
+{
+  "model": "qwen2.5:1.5b",
+  "prompt_version": "6.3.0",
+  "generated_at": "2026-12-01T16:57:59+00:00",
+  "entries": {
+    "2a094482944f67403de6361e1def0ada9e1088e6dbe406af73d1ce852e3d2e2e": {
+      "conversation": [
+        "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée"
+      ],
+      "response": {
+        "question": "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée",
+        "status": "needs_clarification",
+        "answer": "Le produit subira-t-il une cuisson ou une pasteurisation ? Vous pouvez répondre oui, non ou « je ne sais pas » ; si vous n’avez pas de contrainte de chaleur, dites-le.",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "910eef419428d457a4677e2c86e0c06f5102400dc6bca814e834bf2825fbfe76": {
+      "conversation": [
+        "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée",
+        "Cuisson à haute température (friture)"
+      ],
+      "response": {
+        "question": "Cuisson à haute température (friture)",
+        "status": "needs_clarification",
+        "answer": "Quel niveau de sucrosité souhaitez-vous, de 1 à 5 ? 1 correspond à peu sucré, 3 à équilibré et 5 à très sucré. Vous pouvez aussi répondre « peu importe ».",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "78ac75afd62fbc0532fce43b8f96460387ce49223151b7c9b70a1e7353e2acbd": {
+      "conversation": [
+        "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée",
+        "Cuisson à haute température (friture)",
+        "2"
+      ],
+      "response": {
+        "question": "2",
+        "status": "needs_clarification",
+        "answer": "Avez-vous besoin d’une certification particulière, par exemple bio, halal, kasher ou vegan, ou aucune exigence ?",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "7edc84ef7b869f870f98d287d3e5e99462dca50dccf5bbb7565b5176cb2faf95": {
+      "conversation": [
+        "Un snack de chips qui me rappelle un apéro entre amis en Grèce au coucher du soleil, avec des herbes et des saveurs de la Méditerranée",
+        "Cuisson à haute température (friture)",
+        "2",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "recommendations_ready",
+        "answer": "Voici les arômes du catalogue les plus proches de votre demande :\n\nCritères numériques appliqués :\n- sucrosité = 2\n\nTenue à la chaleur exigée : élevée.\n\n1. Basilic - snacks (Herbes et épices)\n- Notes : Profil aromatique végétal, épicé ou herbacé.\n- Applications : snacks\n- Sucrosité : 2\n  Tenue à la chaleur : élevée\n  Certifications : non renseigné\n  Prix indicatif : 131.70 €/kg\n  Délai : 17 jours\n  Volume minimum : 5.00 kg\n\n2. Cannelle - snacks (Herbes et épices)\n- Notes : Profil aromatique végétal, épicé ou herbacé.\n- Applications : snacks\n- Sucrosité : 2\n  Tenue à la chaleur : élevée\n  Certifications : non renseigné\n  Prix indicatif : 88.59 €/kg\n  Délai : 22 jours\n  Volume minimum : 20.00 kg\n\n3. Romarin - snacks (Herbes et épices)\n- Notes : Profil aromatique végétal, épicé ou herbacé.\n- Applications : snacks\n- Sucrosité : 2\n  Tenue à la chaleur : élevée\n  Certifications : non renseigné\n  Prix indicatif : 126.31 €/kg\n  Délai : 24 jours\n  Volume minimum : 20.00 kg\n\n4. Coriandre - snacks (Herbes et épices)\n- Notes : Profil aromatique végétal, épicé ou herbacé.\n- Applications : snacks\n- Sucrosité : 2\n  Tenue à la chaleur : élevée\n  Certifications : non renseigné\n  Prix indicatif : 140.28 €/kg\n  Délai : 21 jours\n  Volume minimum : 20.00 kg",
+        "model": "qwen2.5:1.5b",
+        "sources": [
+          {
+            "source_type": "arome",
+            "source_id": "AR-basilic-snacks",
+            "is_synthetic": true,
+            "text": "Arôme : Basilic - snacks. Famille : Herbes et épices. Notes : Profil aromatique végétal, épicé ou herbacé.. Applications : snacks. Sucrosité : 2. Tenue à la chaleur : élevée. Certifications : non renseigné. Prix indicatif : 131.70 euros/kg. Délai : 17 jours. Volume minimum : 5.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7166672348976135,
+            "nom": "Basilic - snacks",
+            "famille": "Herbes et épices",
+            "notes": "Profil aromatique végétal, épicé ou herbacé.",
+            "applications": [
+              "snacks"
+            ],
+            "sucrosite": 2,
+            "tenue_chaleur": "élevée",
+            "prix": 131.7,
+            "delai": 17
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-cannelle-snacks",
+            "is_synthetic": true,
+            "text": "Arôme : Cannelle - snacks. Famille : Herbes et épices. Notes : Profil aromatique végétal, épicé ou herbacé.. Applications : snacks. Sucrosité : 2. Tenue à la chaleur : élevée. Certifications : non renseigné. Prix indicatif : 88.59 euros/kg. Délai : 22 jours. Volume minimum : 20.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7062207460403442,
+            "nom": "Cannelle - snacks",
+            "famille": "Herbes et épices",
+            "notes": "Profil aromatique végétal, épicé ou herbacé.",
+            "applications": [
+              "snacks"
+            ],
+            "sucrosite": 2,
+            "tenue_chaleur": "élevée",
+            "prix": 88.59,
+            "delai": 22
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-romarin-snacks",
+            "is_synthetic": true,
+            "text": "Arôme : Romarin - snacks. Famille : Herbes et épices. Notes : Profil aromatique végétal, épicé ou herbacé.. Applications : snacks. Sucrosité : 2. Tenue à la chaleur : élevée. Certifications : non renseigné. Prix indicatif : 126.31 euros/kg. Délai : 24 jours. Volume minimum : 20.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7048344016075134,
+            "nom": "Romarin - snacks",
+            "famille": "Herbes et épices",
+            "notes": "Profil aromatique végétal, épicé ou herbacé.",
+            "applications": [
+              "snacks"
+            ],
+            "sucrosite": 2,
+            "tenue_chaleur": "élevée",
+            "prix": 126.31,
+            "delai": 24
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-coriandre-snacks",
+            "is_synthetic": true,
+            "text": "Arôme : Coriandre - snacks. Famille : Herbes et épices. Notes : Profil aromatique végétal, épicé ou herbacé.. Applications : snacks. Sucrosité : 2. Tenue à la chaleur : élevée. Certifications : non renseigné. Prix indicatif : 140.28 euros/kg. Délai : 21 jours. Volume minimum : 20.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7024313807487488,
+            "nom": "Coriandre - snacks",
+            "famille": "Herbes et épices",
+            "notes": "Profil aromatique végétal, épicé ou herbacé.",
+            "applications": [
+              "snacks"
+            ],
+            "sucrosite": 2,
+            "tenue_chaleur": "élevée",
+            "prix": 140.28,
+            "delai": 21
+          }
+        ],
+        "suggestions": [
+          "Basilic - snacks",
+          "Cannelle - snacks",
+          "Romarin - snacks",
+          "Coriandre - snacks"
+        ]
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "3c80691d1b05fed3f4b83464c515ee98d29caf47128a1b7c68bc574626006759": {
+      "conversation": [
+        "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé"
+      ],
+      "response": {
+        "question": "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé",
+        "status": "needs_clarification",
+        "answer": "Avez-vous besoin d’une certification particulière, par exemple bio, halal, kasher ou vegan, ou aucune exigence ?",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "b5708a32f00d0da2ccec32294d09704dfa284e60bdc70b544eb8808d896ba8fe": {
+      "conversation": [
+        "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "needs_clarification",
+        "answer": "Quel niveau de sucrosité souhaitez-vous, de 1 à 5 ? 1 correspond à peu sucré, 3 à équilibré et 5 à très sucré. Vous pouvez aussi répondre « peu importe ».",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "5bcb4c298350a2804e5b3659330fe93d31d7592b719530e3039b6b82bbb41434": {
+      "conversation": [
+        "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé",
+        "Aucune exigence",
+        "4"
+      ],
+      "response": {
+        "question": "4",
+        "status": "needs_clarification",
+        "answer": "Le produit subira-t-il une cuisson ou une pasteurisation ? Vous pouvez répondre oui, non ou « je ne sais pas » ; si vous n’avez pas de contrainte de chaleur, dites-le.",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "71cbb5a89a9f0614bb9945513cd27ec7cf85a418864ea5668bdb9752a62f442f": {
+      "conversation": [
+        "Un yaourt aux fruits rouges, avec un goût de framboise et de cassis bien acidulé",
+        "Aucune exigence",
+        "4",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "recommendations_ready",
+        "answer": "Voici les arômes du catalogue les plus proches de votre demande :\n\nCritères numériques appliqués :\n- sucrosité = 4\n\n1. Fraise - produits laitiers (Fruits rouges)\n- Notes : Profil fruité, acidulé et rond.\n- Applications : produits laitiers\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 121.72 €/kg\n  Délai : 14 jours\n  Volume minimum : 15.00 kg\n\n2. Cassis - produits laitiers (Fruits rouges)\n- Notes : Profil fruité, acidulé et rond.\n- Applications : produits laitiers\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 106.01 €/kg\n  Délai : 12 jours\n  Volume minimum : 5.00 kg\n\n3. Cerise - produits laitiers (Fruits rouges)\n- Notes : Profil fruité, acidulé et rond.\n- Applications : produits laitiers\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 66.07 €/kg\n  Délai : 17 jours\n  Volume minimum : 5.00 kg",
+        "model": "qwen2.5:1.5b",
+        "sources": [
+          {
+            "source_type": "arome",
+            "source_id": "AR-fraise-produits-laitiers",
+            "is_synthetic": true,
+            "text": "Arôme : Fraise - produits laitiers. Famille : Fruits rouges. Notes : Profil fruité, acidulé et rond.. Applications : produits laitiers. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 121.72 euros/kg. Délai : 14 jours. Volume minimum : 15.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7386718988418579,
+            "nom": "Fraise - produits laitiers",
+            "famille": "Fruits rouges",
+            "notes": "Profil fruité, acidulé et rond.",
+            "applications": [
+              "produits laitiers"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 121.72,
+            "delai": 14
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-cassis-produits-laitiers",
+            "is_synthetic": true,
+            "text": "Arôme : Cassis - produits laitiers. Famille : Fruits rouges. Notes : Profil fruité, acidulé et rond.. Applications : produits laitiers. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 106.01 euros/kg. Délai : 12 jours. Volume minimum : 5.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7361030578613281,
+            "nom": "Cassis - produits laitiers",
+            "famille": "Fruits rouges",
+            "notes": "Profil fruité, acidulé et rond.",
+            "applications": [
+              "produits laitiers"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 106.01,
+            "delai": 12
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-cerise-produits-laitiers",
+            "is_synthetic": true,
+            "text": "Arôme : Cerise - produits laitiers. Famille : Fruits rouges. Notes : Profil fruité, acidulé et rond.. Applications : produits laitiers. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 66.07 euros/kg. Délai : 17 jours. Volume minimum : 5.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7230059504508972,
+            "nom": "Cerise - produits laitiers",
+            "famille": "Fruits rouges",
+            "notes": "Profil fruité, acidulé et rond.",
+            "applications": [
+              "produits laitiers"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 66.07,
+            "delai": 17
+          }
+        ],
+        "suggestions": [
+          "Fraise - produits laitiers",
+          "Cassis - produits laitiers",
+          "Cerise - produits laitiers"
+        ]
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "3bd0b21b69030d759d9e7fb52181f39e8881664b00936bfaf4720a8b2f8ba2d7": {
+      "conversation": [
+        "Une glace réconfortante et gourmande, qui change des parfums habituels"
+      ],
+      "response": {
+        "question": "Une glace réconfortante et gourmande, qui change des parfums habituels",
+        "status": "needs_clarification",
+        "answer": "Le produit subira-t-il une cuisson ou une pasteurisation ? Vous pouvez répondre oui, non ou « je ne sais pas » ; si vous n’avez pas de contrainte de chaleur, dites-le.",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "3512e642b460a83edede5cca29f9afd213ef2dc07e742777df1fe0cb9995a31e": {
+      "conversation": [
+        "Une glace réconfortante et gourmande, qui change des parfums habituels",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "needs_clarification",
+        "answer": "Avez-vous besoin d’une certification particulière, par exemple bio, halal, kasher ou vegan, ou aucune exigence ?",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "ff5dec82f4f17f78a45d00753c4ca70100edccfe5b8dec9cc8798dad020c9efb": {
+      "conversation": [
+        "Une glace réconfortante et gourmande, qui change des parfums habituels",
+        "Aucune exigence",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "needs_clarification",
+        "answer": "Quel niveau de sucrosité souhaitez-vous, de 1 à 5 ? 1 correspond à peu sucré, 3 à équilibré et 5 à très sucré. Vous pouvez aussi répondre « peu importe ».",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "b66d81a17795356e5c261c81bb2cac3ad6a00636487bc409aab21cc3a524dce4": {
+      "conversation": [
+        "Une glace réconfortante et gourmande, qui change des parfums habituels",
+        "Aucune exigence",
+        "Aucune exigence",
+        "4"
+      ],
+      "response": {
+        "question": "4",
+        "status": "recommendations_ready",
+        "answer": "Voici les arômes du catalogue les plus proches de votre demande :\n\nCritères numériques appliqués :\n- sucrosité = 4\n\n1. Note lactée - glaces (Notes gourmandes)\n- Notes : Profil gourmand, rond et chaleureux.\n- Applications : glaces\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 93.27 €/kg\n  Délai : 19 jours\n  Volume minimum : 15.00 kg\n\n2. Caramel - glaces (Notes gourmandes)\n- Notes : Profil gourmand, rond et chaleureux.\n- Applications : glaces\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 45.31 €/kg\n  Délai : 25 jours\n  Volume minimum : 15.00 kg\n\n3. Vanille - glaces (Notes gourmandes)\n- Notes : Profil gourmand, rond et chaleureux.\n- Applications : glaces\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 85.13 €/kg\n  Délai : 20 jours\n  Volume minimum : 5.00 kg\n\n4. Café - glaces (Notes gourmandes)\n- Notes : Profil gourmand, rond et chaleureux.\n- Applications : glaces\n- Sucrosité : 4\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 46.60 €/kg\n  Délai : 27 jours\n  Volume minimum : 5.00 kg",
+        "model": "qwen2.5:1.5b",
+        "sources": [
+          {
+            "source_type": "arome",
+            "source_id": "AR-note-lactee-glaces",
+            "is_synthetic": true,
+            "text": "Arôme : Note lactée - glaces. Famille : Notes gourmandes. Notes : Profil gourmand, rond et chaleureux.. Applications : glaces. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 93.27 euros/kg. Délai : 19 jours. Volume minimum : 15.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7355189323425293,
+            "nom": "Note lactée - glaces",
+            "famille": "Notes gourmandes",
+            "notes": "Profil gourmand, rond et chaleureux.",
+            "applications": [
+              "glaces"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 93.27,
+            "delai": 19
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-caramel-glaces",
+            "is_synthetic": true,
+            "text": "Arôme : Caramel - glaces. Famille : Notes gourmandes. Notes : Profil gourmand, rond et chaleureux.. Applications : glaces. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 45.31 euros/kg. Délai : 25 jours. Volume minimum : 15.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7316979765892029,
+            "nom": "Caramel - glaces",
+            "famille": "Notes gourmandes",
+            "notes": "Profil gourmand, rond et chaleureux.",
+            "applications": [
+              "glaces"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 45.31,
+            "delai": 25
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-vanille-glaces",
+            "is_synthetic": true,
+            "text": "Arôme : Vanille - glaces. Famille : Notes gourmandes. Notes : Profil gourmand, rond et chaleureux.. Applications : glaces. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 85.13 euros/kg. Délai : 20 jours. Volume minimum : 5.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7297943830490112,
+            "nom": "Vanille - glaces",
+            "famille": "Notes gourmandes",
+            "notes": "Profil gourmand, rond et chaleureux.",
+            "applications": [
+              "glaces"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 85.13,
+            "delai": 20
+          },
+          {
+            "source_type": "arome",
+            "source_id": "AR-cafe-glaces",
+            "is_synthetic": true,
+            "text": "Arôme : Café - glaces. Famille : Notes gourmandes. Notes : Profil gourmand, rond et chaleureux.. Applications : glaces. Sucrosité : 4. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 46.60 euros/kg. Délai : 27 jours. Volume minimum : 5.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.7255052924156189,
+            "nom": "Café - glaces",
+            "famille": "Notes gourmandes",
+            "notes": "Profil gourmand, rond et chaleureux.",
+            "applications": [
+              "glaces"
+            ],
+            "sucrosite": 4,
+            "tenue_chaleur": "moyenne",
+            "prix": 46.6,
+            "delai": 27
+          }
+        ],
+        "suggestions": [
+          "Note lactée - glaces",
+          "Caramel - glaces",
+          "Vanille - glaces",
+          "Café - glaces"
+        ]
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "b8572151065c0852fad0e06140c113c01e967d173ec314e94426b9d9967470bb": {
+      "conversation": [
+        "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand"
+      ],
+      "response": {
+        "question": "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand",
+        "status": "needs_clarification",
+        "answer": "Avez-vous besoin d’une certification particulière, par exemple bio, halal, kasher ou vegan, ou aucune exigence ?",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "9b1250be85e6a5e60fe4a091a35e8fceddd1ecbf99fa062f36da68895f4b38f0": {
+      "conversation": [
+        "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "needs_clarification",
+        "answer": "Quel niveau de sucrosité souhaitez-vous, de 1 à 5 ? 1 correspond à peu sucré, 3 à équilibré et 5 à très sucré. Vous pouvez aussi répondre « peu importe ».",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "c620b8df3eb61c56e0e31d34f523d84885781e6916ad5744dfac472f3582f78d": {
+      "conversation": [
+        "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand",
+        "Aucune exigence",
+        "5"
+      ],
+      "response": {
+        "question": "5",
+        "status": "needs_clarification",
+        "answer": "Le produit subira-t-il une cuisson ou une pasteurisation ? Vous pouvez répondre oui, non ou « je ne sais pas » ; si vous n’avez pas de contrainte de chaleur, dites-le.",
+        "model": "qwen2.5:1.5b",
+        "sources": [],
+        "suggestions": []
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    },
+    "f350a356c0a2cf1baed53baed830181d44f7fa01d4aef62b1e60ddee6a26bd32": {
+      "conversation": [
+        "Un arôme vanille pour des biscuits sablés, avec un goût de beurre gourmand",
+        "Aucune exigence",
+        "5",
+        "Aucune exigence"
+      ],
+      "response": {
+        "question": "Aucune exigence",
+        "status": "recommendations_ready",
+        "answer": "Voici les arômes du catalogue les plus proches de votre demande :\n\nCritères numériques appliqués :\n- sucrosité = 5\n\n1. Vanille - biscuits (Notes gourmandes)\n- Notes : Profil gourmand, rond et chaleureux.\n- Applications : biscuits\n- Sucrosité : 5\n  Tenue à la chaleur : moyenne\n  Certifications : non renseigné\n  Prix indicatif : 87.67 €/kg\n  Délai : 14 jours\n  Volume minimum : 15.00 kg",
+        "model": "qwen2.5:1.5b",
+        "sources": [
+          {
+            "source_type": "arome",
+            "source_id": "AR-vanille-biscuits",
+            "is_synthetic": true,
+            "text": "Arôme : Vanille - biscuits. Famille : Notes gourmandes. Notes : Profil gourmand, rond et chaleureux.. Applications : biscuits. Sucrosité : 5. Tenue à la chaleur : moyenne. Certifications : non renseigné. Prix indicatif : 87.67 euros/kg. Délai : 14 jours. Volume minimum : 15.00 kg. Source : Profil de démonstration synthétique inspiré de familles publiques Givaudan ; ne représente pas une référence SKU Givaudan authentifiée. Sucrosité (échelle 1-5), tenue à la chaleur, certification, prix, délai et volume minimum sont des estimations fictives, non vérifiées et non contractuelles. Sources : https://www.givaudan.com/taste-wellbeing/feel-good/taste-collections ; https://www.givaudan.com/taste-wellbeing/market-drivers/naturals ; https://www.givaudan.com/taste-wellbeing/segments/givaudan-flavour-ingredients/gfi-kitchen-ingredients.",
+            "score": 0.8028889894485474,
+            "nom": "Vanille - biscuits",
+            "famille": "Notes gourmandes",
+            "notes": "Profil gourmand, rond et chaleureux.",
+            "applications": [
+              "biscuits"
+            ],
+            "sucrosite": 5,
+            "tenue_chaleur": "moyenne",
+            "prix": 87.67,
+            "delai": 14
+          }
+        ],
+        "suggestions": [
+          "Vanille - biscuits"
+        ]
+      },
+      "generated_at": "2026-12-01T16:57:59+00:00"
+    }
+  }
+}
