@@ -10,8 +10,7 @@ from backend.agent.events import (
     ToolCallEvent,
     ToolResultEvent,
 )
-from backend.config import settings
-from backend.services.answer_cache import AnswerCache
+from backend.services.answer_cache import AnswerCache, record_missed_question
 
 OUT_OF_DEMO = (
     "Cette réponse ne fait pas partie de la démonstration. "
@@ -23,7 +22,7 @@ class CacheAgent:
     """Agent qui sert les réponses pré-calculées de l'API data (production, sans IA en direct)."""
 
     def __init__(self) -> None:
-        self._cache = AnswerCache(settings.cache_file)
+        self._cache = AnswerCache()
 
     def starters(self) -> list[str]:
         return self._cache.next_messages([])
@@ -40,6 +39,7 @@ class CacheAgent:
         entry = self._cache.get(conversation)
 
         if entry is None:
+            record_missed_question(conversation)
             yield TextEvent(
                 content=OUT_OF_DEMO, source=AnswerSource(kind="unavailable")
             )
