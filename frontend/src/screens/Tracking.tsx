@@ -13,6 +13,7 @@ import {
   reorderBrief,
   stepDate,
   stepState,
+  nextStepText,
   type Brief,
 } from "../briefs";
 import Header from "../components/Header";
@@ -33,6 +34,9 @@ type Props = {
 };
 
 /** Suivi d'une demande : avancement, brief envoyé, historique. */
+/** Le pictogramme de chaque état d'étape, en plus du texte et de la couleur. */
+const STATE_ICONS = { done: "✓", current: "●", todo: "○" };
+
 export default function Tracking({
   user,
   id,
@@ -118,7 +122,9 @@ export default function Tracking({
               Commander l'arôme retenu <span aria-hidden="true">→</span>
             </button>
             <span className="hero-order-hint">
-              Échantillons reçus : vous pouvez commander
+              {brief.step >= 4
+                ? "Échantillons reçus : vous pouvez commander"
+                : "Échantillons en route : vous pouvez déjà commander"}
             </span>
           </div>
         )}
@@ -168,16 +174,23 @@ export default function Tracking({
                           alignRight={stepNumber >= 4}
                         />
                       </strong>
-                      <span className="muted">
-                        {state === "todo"
-                          ? STEP_STATE_LABELS.todo
-                          : date
-                            ? formatDate(date)
-                            : STEP_STATE_LABELS[state]}
-                        {state === "current" && (
-                          <span className="step-now"> · En cours</span>
-                        )}
+                      {/* L'état écrit en toutes lettres, avec son pictogramme : pas seulement la couleur */}
+                      <span className={`progress-state is-${state}`}>
+                        <span className="progress-icon" aria-hidden="true">
+                          {STATE_ICONS[state]}
+                        </span>
+                        {STEP_STATE_LABELS[state]}
                       </span>
+                      {state !== "todo" && date && (
+                        <span className="progress-date muted">
+                          {formatDate(date)}
+                        </span>
+                      )}
+                      {state === "current" && (
+                        <span className="progress-now">
+                          {nextStepText(brief)}
+                        </span>
+                      )}
                     </li>
                   );
                 })}
