@@ -9,6 +9,7 @@ import {
   canOrder,
   fetchBriefs,
   formatDate,
+  formatPrice,
   matchesFilter,
   matchesSearch,
   nextStepText,
@@ -19,6 +20,7 @@ import {
 } from "../briefs";
 import Header from "../components/Header";
 import HelpCard from "../components/HelpCard";
+import { CartIcon } from "../components/Icons";
 import Ribbon from "../components/Ribbon";
 import StepChecks from "../components/StepChecks";
 import { sensoryProfile } from "../sensory";
@@ -189,59 +191,41 @@ export default function Dashboard({
             </div>
           )}
 
-          {visibleBriefs?.map((brief, index) => (
-            <article
-              key={brief.id}
-              className="brief-card anim-up"
-              style={{ "--delay": `${index * 70}ms` } as React.CSSProperties}
-            >
-              <span
-                className={`brief-thumb tone-${briefTone(brief)}`}
-                aria-hidden="true"
+          {visibleBriefs && visibleBriefs.length > 0 && (
+            <>
+              <BriefSection
+                title="Demandes d'échantillons"
+                hint="Vos projets en cours chez les experts, jusqu'à la réception des échantillons."
+                emptyText="Aucune demande d'échantillons en cours."
+                briefs={visibleBriefs.filter((brief) => !isOrdered(brief))}
+                hideWhenEmpty={isFiltering}
+                renderCard={(brief, index) => (
+                  <SampleCard
+                    key={brief.id}
+                    brief={brief}
+                    index={index}
+                    onOpen={onOpen}
+                    onOrder={onOrder}
+                  />
+                )}
               />
-              <div className="brief-body">
-                <div className="brief-head">
-                  <div>
-                    <h3>
-                      {briefTitle(brief)}
-                      {canOrder(brief) && (
-                        <span className="order-badge">À commander</span>
-                      )}
-                    </h3>
-                    <p className="brief-meta">
-                      <span
-                        className={`kind-badge ${brief.order ? "is-order" : "is-samples"}`}
-                      >
-                        {brief.order ? "Commande" : "Échantillons"}
-                      </span>
-                      Créée le {formatDate(brief.created_at)} · Réf. {brief.id}
-                    </p>
-                  </div>
-                  <div className="brief-actions">
-                    {canOrder(brief) && (
-                      <button
-                        className="btn btn-plum btn-small"
-                        onClick={() => onOrder(brief.id)}
-                      >
-                        Commander
-                      </button>
-                    )}
-                    <button
-                      className="btn btn-outline btn-small"
-                      onClick={() => onOpen(brief.id)}
-                    >
-                      Voir le suivi
-                    </button>
-                  </div>
-                </div>
-                <BriefAromaLine brief={brief} />
-                <StepChecks step={brief.step} />
-                <p className="brief-next">
-                  <strong>Prochaine étape :</strong> {nextStepText(brief)}
-                </p>
-              </div>
-            </article>
-          ))}
+              <BriefSection
+                title="Mes commandes"
+                hint="Les arômes commandés après validation des échantillons."
+                emptyText="Aucune commande pour l'instant : commandez un arôme une fois vos échantillons testés."
+                briefs={visibleBriefs.filter(isOrdered)}
+                hideWhenEmpty={isFiltering}
+                renderCard={(brief, index) => (
+                  <OrderCard
+                    key={brief.id}
+                    brief={brief}
+                    index={index}
+                    onOpen={onOpen}
+                  />
+                )}
+              />
+            </>
+          )}
         </section>
 
         <HelpCard />
@@ -268,5 +252,170 @@ function BriefAromaLine({ brief }: { brief: Brief }) {
         </span>
       )}
     </p>
+  );
+}
+
+/** Une commande : la demande est passée en commande, ou c'est une recommande. */
+function isOrdered(brief: Brief): boolean {
+  return brief.order != null || brief.step >= 5;
+}
+
+type SectionProps = {
+  title: string;
+  hint: string;
+  emptyText: string;
+  briefs: Brief[];
+  hideWhenEmpty: boolean;
+  renderCard: (brief: Brief, index: number) => React.ReactNode;
+};
+
+/** Un bloc du tableau de bord : les demandes d'échantillons, ou les commandes. */
+function BriefSection({
+  title,
+  hint,
+  emptyText,
+  briefs,
+  hideWhenEmpty,
+  renderCard,
+}: SectionProps) {
+  if (briefs.length === 0 && hideWhenEmpty) return null;
+  return (
+    <section className="brief-section">
+      <div className="brief-section-head">
+        <h3>
+          {title} <span className="filter-count">{briefs.length}</span>
+        </h3>
+        <p className="muted">{hint}</p>
+      </div>
+      {briefs.length === 0 ? (
+        <p className="brief-section-empty muted">{emptyText}</p>
+      ) : (
+        briefs.map(renderCard)
+      )}
+    </section>
+  );
+}
+
+type CardProps = {
+  brief: Brief;
+  index: number;
+  onOpen: (id: string) => void;
+};
+
+/** Une demande d'échantillons : où elle en est, et ce qu'on peut faire. */
+function SampleCard({
+  brief,
+  index,
+  onOpen,
+  onOrder,
+}: CardProps & { onOrder: (id: string) => void }) {
+  return (
+    <article
+      className="brief-card anim-up"
+      style={{ "--delay": `${index * 70}ms` } as React.CSSProperties}
+    >
+      <span
+        className={`brief-thumb tone-${briefTone(brief)}`}
+        aria-hidden="true"
+      />
+      <div className="brief-body">
+        <div className="brief-head">
+          <div>
+            <h3>
+              {briefTitle(brief)}
+              {canOrder(brief) && (
+                <span className="order-badge">À commander</span>
+              )}
+            </h3>
+            <p className="brief-meta">
+              <span className="kind-badge is-samples">Échantillons</span>
+              Créée le {formatDate(brief.created_at)} · Réf. {brief.id}
+            </p>
+          </div>
+          <div className="brief-actions">
+            {canOrder(brief) && (
+              <button
+                className="btn btn-plum btn-small"
+                onClick={() => onOrder(brief.id)}
+              >
+                Commander
+              </button>
+            )}
+            <button
+              className="btn btn-outline btn-small"
+              onClick={() => onOpen(brief.id)}
+            >
+              Voir le suivi
+            </button>
+          </div>
+        </div>
+        <BriefAromaLine brief={brief} />
+        <StepChecks step={brief.step} />
+        <p className="brief-next">
+          <strong>Prochaine étape :</strong> {nextStepText(brief)}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Une commande : l'arôme commandé, la quantité, le total et la livraison prévue. */
+function OrderCard({ brief, index, onOpen }: CardProps) {
+  const order = brief.order;
+  return (
+    <article
+      className="brief-card order-card anim-up"
+      style={{ "--delay": `${index * 70}ms` } as React.CSSProperties}
+    >
+      <span className="order-card-icon" aria-hidden="true">
+        <CartIcon />
+      </span>
+      <div className="brief-body">
+        <div className="brief-head">
+          <div>
+            <h3>{order ? order.aroma.name : briefTitle(brief)}</h3>
+            <p className="brief-meta">
+              <span className="kind-badge is-order">Commande</span>
+              {order
+                ? `Confirmée le ${formatDate(order.confirmed_at)}`
+                : `Créée le ${formatDate(brief.created_at)}`}{" "}
+              · Réf. {brief.id}
+            </p>
+          </div>
+          <div className="brief-actions">
+            <button
+              className="btn btn-outline btn-small"
+              onClick={() => onOpen(brief.id)}
+            >
+              Voir la commande
+            </button>
+          </div>
+        </div>
+        {order && (
+          <dl className="order-facts">
+            <div>
+              <dt>Quantité</dt>
+              <dd>{order.quantity_kg} kg</dd>
+            </div>
+            <div>
+              <dt>Total estimé</dt>
+              <dd>
+                {order.estimated_total != null
+                  ? formatPrice(order.estimated_total)
+                  : "Sur devis"}
+              </dd>
+            </div>
+            <div>
+              <dt>Livraison</dt>
+              <dd>{formatDate(order.estimated_delivery)}</dd>
+            </div>
+          </dl>
+        )}
+        <p className="order-origin muted">Pour : {briefTitle(brief)}</p>
+        <p className="brief-next">
+          <strong>Prochaine étape :</strong> {nextStepText(brief)}
+        </p>
+      </div>
+    </article>
   );
 }

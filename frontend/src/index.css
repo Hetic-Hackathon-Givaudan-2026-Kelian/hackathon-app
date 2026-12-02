@@ -2481,7 +2481,8 @@ button:disabled {
 }
 
 /* À qui appartient cet espace : la société du client connecté */
-.space-hero .space-owner {
+.space-hero .space-owner,
+.space-hero .track-kind {
   display: inline-block;
   margin: 0 0 12px;
   padding: 4px 12px;
@@ -2687,6 +2688,79 @@ button:disabled {
   color: var(--ink-soft);
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+/* Les deux blocs du tableau de bord : demandes d'échantillons, puis commandes */
+.brief-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.brief-section-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  font-size: 20px;
+}
+
+.brief-section-head p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.brief-section-empty {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px dashed #e3d3e6;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* Une commande : bordure prune à gauche et icône panier, pour la distinguer d'un coup d'œil */
+.order-card {
+  border-left: 4px solid var(--plum);
+  background: linear-gradient(90deg, #fbf4f8 0%, var(--white) 45%);
+}
+
+.order-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--plum);
+  color: var(--white);
+}
+
+.order-card-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.order-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 12px 0 0;
+}
+
+.order-facts dt {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.order-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.order-origin {
+  margin: 10px 0 0;
+  font-size: 13px;
 }
 
 .brief-next {
