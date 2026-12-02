@@ -609,7 +609,7 @@ button:disabled {
 
 /* Sections de l'accueil : beaucoup d'air entre les blocs, textes centrés et courts. */
 .landing-section {
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 96px 24px;
   text-align: center;
@@ -706,8 +706,8 @@ button:disabled {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  gap: 72px;
-  max-width: 1080px;
+  gap: 88px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px 24px 96px;
 }
@@ -722,13 +722,13 @@ button:disabled {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -36px;
+  left: -44px;
   width: 1px;
   background: #ecd9d2;
 }
 
 .showcase {
-  padding: 48px 40px;
+  padding: 56px 48px;
   border-radius: 24px;
   text-align: center;
   background: linear-gradient(180deg, #fde7dc 0%, #fbeee8 60%, #fdf4f0 100%);
@@ -807,8 +807,8 @@ button:disabled {
 .landing-space {
   align-self: center;
   box-sizing: border-box;
-  width: min(1080px, calc(100% - 48px));
-  padding: 64px 32px;
+  width: min(1200px, calc(100% - 48px));
+  padding: 72px 40px;
   border-radius: 24px;
   background: #fdf1ec;
 }
@@ -849,9 +849,9 @@ button:disabled {
   overflow: hidden;
   align-self: center;
   box-sizing: border-box;
-  width: min(1080px, calc(100% - 48px));
+  width: min(1200px, calc(100% - 48px));
   margin: 64px 0 96px;
-  padding: 64px 24px;
+  padding: 80px 24px;
   border-radius: 24px;
   text-align: center;
   background: linear-gradient(90deg, #fde3d6 0%, #fbeee8 55%, #fdf4f0 100%);
