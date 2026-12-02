@@ -5,7 +5,7 @@ import Order from "./screens/Order";
 import OrderConfirmation from "./screens/OrderConfirmation";
 import Confirmation from "./screens/Confirmation";
 import Conversation from "./screens/Conversation";
-import Dashboard from "./screens/Dashboard";
+import Dashboard, { type SpaceTab } from "./screens/Dashboard";
 import Landing from "./screens/Landing";
 import Login from "./screens/Login";
 import Summary from "./screens/Summary";
@@ -136,8 +136,13 @@ export default function App() {
     show("conversation");
   }
 
-  function goToSpace() {
+  /** L'onglet du tableau de bord à ouvrir : les commandes, juste après en avoir passé une. */
+  const [spaceTab, setSpaceTab] = useState<SpaceTab>("samples");
+
+  function goToSpace(tab?: SpaceTab) {
     clearRequest();
+    // Aussi branché directement sur des clics : on n'accepte que « orders », sinon les demandes.
+    setSpaceTab(tab === "orders" ? "orders" : "samples");
     show("dashboard");
   }
 
@@ -225,6 +230,8 @@ export default function App() {
     return (
       <div key="dashboard" className="screen-fade">
         <Dashboard
+          key={spaceTab}
+          initialTab={spaceTab}
           user={user}
           onNew={newRequest}
           onOpen={openTracking}
@@ -279,7 +286,7 @@ export default function App() {
           user={user}
           id={trackingId}
           onTrack={() => openTracking(trackingId)}
-          onHome={goToSpace}
+          onHome={() => goToSpace("orders")}
         />
       </div>
     );

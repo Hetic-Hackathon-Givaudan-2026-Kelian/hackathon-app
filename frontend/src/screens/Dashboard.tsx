@@ -32,7 +32,12 @@ type Props = {
   onOpen: (id: string) => void;
   onOrder: (id: string) => void;
   onLogout: () => void;
+  /** L'onglet ouvert à l'arrivée : les commandes juste après en avoir passé une. */
+  initialTab?: SpaceTab;
 };
+
+/** Les deux démarches du client : demander des échantillons, puis commander. */
+export type SpaceTab = "samples" | "orders";
 
 /** Espace client : les demandes du client et leur avancement. */
 export default function Dashboard({
@@ -41,12 +46,14 @@ export default function Dashboard({
   onOpen,
   onOrder,
   onLogout,
+  initialTab = "samples",
 }: Props) {
   const [briefs, setBriefs] = useState<Brief[] | null>(null);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState<BriefFilter>("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<BriefSort>("newest");
+  const [tab, setTab] = useState<SpaceTab>(initialTab);
 
   useEffect(() => {
     fetchBriefs(user.email)
@@ -55,17 +62,34 @@ export default function Dashboard({
   }, [user.email]);
 
   const searchedBriefs = briefs?.filter((brief) => matchesSearch(brief, query));
+  const inTab = (brief: Brief, someTab: SpaceTab) =>
+    someTab === "orders" ? isOrdered(brief) : !isOrdered(brief);
+  const tabBriefs = searchedBriefs?.filter((brief) => inTab(brief, tab));
   const visibleBriefs =
-    searchedBriefs &&
+    tabBriefs &&
     sortBriefs(
-      searchedBriefs.filter((brief) => matchesFilter(brief, filter)),
+      tabBriefs.filter((brief) => matchesFilter(brief, filter)),
       sort,
     );
   const isFiltering = filter !== "all" || query.trim() !== "";
+  // Côté commandes, pas d'étapes à filtrer : seulement la recherche et le tri.
+  const sampleFilters = BRIEF_FILTERS.filter(
+    ({ value }) => value !== "ordered",
+  );
 
   function countFor(value: BriefFilter): number {
-    return (searchedBriefs ?? []).filter((brief) => matchesFilter(brief, value))
+    return (tabBriefs ?? []).filter((brief) => matchesFilter(brief, value))
       .length;
+  }
+
+  function countInTab(someTab: SpaceTab): number {
+    return (searchedBriefs ?? []).filter((brief) => inTab(brief, someTab))
+      .length;
+  }
+
+  function switchTab(nextTab: SpaceTab) {
+    setTab(nextTab);
+    setFilter("all");
   }
 
   function clearFilters() {
@@ -135,6 +159,35 @@ export default function Dashboard({
           )}
 
           {briefs && briefs.length > 0 && (
+            <div
+              className="space-tabs"
+              role="tablist"
+              aria-label="Mes démarches"
+            >
+              {(
+                [
+                  ["samples", "Demandes d'échantillons"],
+                  ["orders", "Mes commandes"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  id={`onglet-${value}`}
+                  aria-selected={tab === value}
+                  aria-controls="liste-demandes"
+                  className="space-tab"
+                  onClick={() => switchTab(value)}
+                >
+                  {label}
+                  <span className="filter-count">{countInTab(value)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {briefs && briefs.length > 0 && (
             <div className="brief-tools">
               <label className="brief-search">
                 <span className="visually-hidden">Rechercher une demande</span>
@@ -158,24 +211,26 @@ export default function Dashboard({
                   ))}
                 </select>
               </label>
-              <div
-                className="brief-filters"
-                role="group"
-                aria-label="Filtrer par statut"
-              >
-                {BRIEF_FILTERS.map(({ value, label }) => (
-                  <button
-                    key={value}
-                    type="button"
-                    className="filter-chip"
-                    aria-pressed={filter === value}
-                    onClick={() => setFilter(value)}
-                  >
-                    {label}
-                    <span className="filter-count">{countFor(value)}</span>
-                  </button>
-                ))}
-              </div>
+              {tab === "samples" && (
+                <div
+                  className="brief-filters"
+                  role="group"
+                  aria-label="Filtrer par statut"
+                >
+                  {sampleFilters.map(({ value, label }) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className="filter-chip"
+                      aria-pressed={filter === value}
+                      onClick={() => setFilter(value)}
+                    >
+                      {label}
+                      <span className="filter-count">{countFor(value)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               <p className="visually-hidden" aria-live="polite">
                 {visibleBriefs?.length ?? 0} demande(s) affichée(s)
               </p>
@@ -191,15 +246,27 @@ export default function Dashboard({
             </div>
           )}
 
-          {visibleBriefs && visibleBriefs.length > 0 && (
-            <>
-              <BriefSection
-                title="Demandes d'échantillons"
-                hint="Vos projets en cours chez les experts, jusqu'à la réception des échantillons."
-                emptyText="Aucune demande d'échantillons en cours."
-                briefs={visibleBriefs.filter((brief) => !isOrdered(brief))}
-                hideWhenEmpty={isFiltering}
-                renderCard={(brief, index) => (
+          {briefs && briefs.length > 0 && (
+            <div
+              id="liste-demandes"
+              role="tabpanel"
+              aria-labelledby={`onglet-${tab}`}
+              className="brief-panel"
+            >
+              <p className="muted brief-panel-hint">
+                {tab === "samples"
+                  ? "Vos projets en cours chez les experts, jusqu'à la réception des échantillons."
+                  : "Les arômes commandés après validation des échantillons."}
+              </p>
+              {!isFiltering && visibleBriefs?.length === 0 && (
+                <p className="brief-section-empty muted">
+                  {tab === "samples"
+                    ? "Aucune demande d'échantillons en cours."
+                    : "Aucune commande pour l'instant : commandez un arôme une fois vos échantillons testés."}
+                </p>
+              )}
+              {visibleBriefs?.map((brief, index) =>
+                tab === "samples" ? (
                   <SampleCard
                     key={brief.id}
                     brief={brief}
@@ -207,24 +274,16 @@ export default function Dashboard({
                     onOpen={onOpen}
                     onOrder={onOrder}
                   />
-                )}
-              />
-              <BriefSection
-                title="Mes commandes"
-                hint="Les arômes commandés après validation des échantillons."
-                emptyText="Aucune commande pour l'instant : commandez un arôme une fois vos échantillons testés."
-                briefs={visibleBriefs.filter(isOrdered)}
-                hideWhenEmpty={isFiltering}
-                renderCard={(brief, index) => (
+                ) : (
                   <OrderCard
                     key={brief.id}
                     brief={brief}
                     index={index}
                     onOpen={onOpen}
                   />
-                )}
-              />
-            </>
+                ),
+              )}
+            </div>
           )}
         </section>
 
@@ -258,42 +317,6 @@ function BriefAromaLine({ brief }: { brief: Brief }) {
 /** Une commande : la demande est passée en commande, ou c'est une recommande. */
 function isOrdered(brief: Brief): boolean {
   return brief.order != null || brief.step >= 5;
-}
-
-type SectionProps = {
-  title: string;
-  hint: string;
-  emptyText: string;
-  briefs: Brief[];
-  hideWhenEmpty: boolean;
-  renderCard: (brief: Brief, index: number) => React.ReactNode;
-};
-
-/** Un bloc du tableau de bord : les demandes d'échantillons, ou les commandes. */
-function BriefSection({
-  title,
-  hint,
-  emptyText,
-  briefs,
-  hideWhenEmpty,
-  renderCard,
-}: SectionProps) {
-  if (briefs.length === 0 && hideWhenEmpty) return null;
-  return (
-    <section className="brief-section">
-      <div className="brief-section-head">
-        <h3>
-          {title} <span className="filter-count">{briefs.length}</span>
-        </h3>
-        <p className="muted">{hint}</p>
-      </div>
-      {briefs.length === 0 ? (
-        <p className="brief-section-empty muted">{emptyText}</p>
-      ) : (
-        briefs.map(renderCard)
-      )}
-    </section>
-  );
 }
 
 type CardProps = {
