@@ -27,6 +27,10 @@ class BriefRequest(BaseModel):
     )
     aromas: list[AttachedAroma] = Field(default_factory=list)
     message: str | None = Field(default=None, max_length=2000)
+    desired_samples_date: date | None = Field(
+        default=None,
+        description="Date souhaitée de réception des échantillons (facultative)",
+    )
 
 
 class Event(BaseModel):

@@ -2169,6 +2169,19 @@ button:disabled {
   outline-color: var(--plum-soft);
 }
 
+.summary-block .date-input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d9d6e0;
+  font: inherit;
+  font-size: 14px;
+  outline-color: var(--plum-soft);
+}
+
+.summary-block h2 label {
+  cursor: pointer;
+}
+
 .summary-block .arome-grid {
   margin: 0;
 }

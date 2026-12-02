@@ -316,6 +316,11 @@ components:
           type: array
           description: La question d'Umi juste avant chaque réponse (vide pour le premier message)
           items: { type: string }
+        desired_samples_date:
+          type: string
+          format: date
+          nullable: true
+          description: Date souhaitée de réception des échantillons (facultative)
         aromas:
           type: array
           items:
@@ -394,6 +399,11 @@ components:
           description: La question d'Umi juste avant chaque réponse (vide pour le premier message)
           items:
             type: string
+        desired_samples_date:
+          type: string
+          format: date
+          nullable: true
+          description: Date souhaitée de réception des échantillons (facultative)
         aromas:
           type: array
           description: Les arômes du catalogue joints à la demande

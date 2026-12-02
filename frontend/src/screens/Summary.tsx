@@ -15,7 +15,7 @@ type Props = {
   error: string | null;
   onBack: () => void;
   onHome: () => void;
-  onSend: (message: string) => void;
+  onSend: (message: string, desiredSamplesDate: string) => void;
 };
 
 /** Synthèse de la demande, en lecture seule, avant l'envoi aux experts. */
@@ -31,6 +31,7 @@ export default function Summary({
   onSend,
 }: Props) {
   const [message, setMessage] = useState("");
+  const [desiredSamplesDate, setDesiredSamplesDate] = useState("");
 
   return (
     <div className="page summary-page">
@@ -135,6 +136,30 @@ export default function Summary({
 
         <section
           className="summary-block anim-up"
+          style={{ "--delay": "280ms" } as React.CSSProperties}
+        >
+          <h2>
+            <label htmlFor="desired-samples-date">
+              Réception souhaitée des échantillons
+            </label>{" "}
+            <span className="optional">(facultatif)</span>
+          </h2>
+          <input
+            id="desired-samples-date"
+            className="date-input"
+            type="date"
+            min={earliestSamplesDate()}
+            value={desiredSamplesDate}
+            onChange={(event) => setDesiredSamplesDate(event.target.value)}
+          />
+          <p className="summary-email">
+            Délai habituel : 2 à 3 semaines. Votre contact vous confirme si la
+            date est tenable.
+          </p>
+        </section>
+
+        <section
+          className="summary-block anim-up"
           style={{ "--delay": "320ms" } as React.CSSProperties}
         >
           <h2>
@@ -165,7 +190,7 @@ export default function Summary({
           </button>
           <button
             className="btn btn-plum btn-cta"
-            onClick={() => onSend(message)}
+            onClick={() => onSend(message, desiredSamplesDate)}
             disabled={sending || answers.length === 0}
           >
             {sending ? "Envoi en cours…" : "Valider et envoyer ma demande"}
@@ -193,4 +218,11 @@ function SamplesAddress({ user }: { user: User }) {
       </span>
     </p>
   );
+}
+
+/** Au plus tôt dans une semaine, au format attendu par le champ date (AAAA-MM-JJ). */
+function earliestSamplesDate(): string {
+  const date = new Date();
+  date.setDate(date.getDate() + 7);
+  return date.toISOString().slice(0, 10);
 }
