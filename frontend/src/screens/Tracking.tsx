@@ -162,6 +162,8 @@ export default function Tracking({
                   <li className="is-todo">{STEP_STATE_LABELS.todo}</li>
                 </ul>
               </div>
+              {/* Ce qui se passe maintenant, au-dessus des barres, sur toute la largeur */}
+              <p className="progress-lead">{nextStepText(brief)}</p>
               <ol className="progress">
                 {STEPS.map((label, index) => {
                   const stepNumber = index + 1;
@@ -188,11 +190,6 @@ export default function Tracking({
                       {state !== "todo" && date && (
                         <span className="progress-date muted">
                           {formatDate(date)}
-                        </span>
-                      )}
-                      {state === "current" && (
-                        <span className="progress-now">
-                          {nextStepText(brief)}
                         </span>
                       )}
                     </li>
