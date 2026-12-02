@@ -12,6 +12,7 @@ import {
   formatPrice,
   matchesFilter,
   matchesSearch,
+  reorderBrief,
   nextStepText,
   sortBriefs,
   type Brief,
@@ -361,7 +362,7 @@ function SampleCard({
                 className="btn btn-plum btn-small"
                 onClick={() => onOrder(brief.id)}
               >
-                Commander
+                Commander l'arôme
               </button>
             )}
             <button
@@ -373,10 +374,7 @@ function SampleCard({
           </div>
         </div>
         <BriefAromaLine brief={brief} />
-        <StepChecks step={brief.step} />
-        <p className="brief-next">
-          <strong>Prochaine étape :</strong> {nextStepText(brief)}
-        </p>
+        <StepChecks step={brief.step} currentText={nextStepText(brief)} />
       </div>
     </article>
   );
@@ -385,6 +383,22 @@ function SampleCard({
 /** Une commande : l'arôme commandé, la quantité, le total et la livraison prévue. */
 function OrderCard({ brief, index, onOpen }: CardProps) {
   const order = brief.order;
+  const [reordering, setReordering] = useState(false);
+  const [reorderError, setReorderError] = useState(false);
+
+  // Même arôme, même quantité : une nouvelle commande, ouverte aussitôt dans le suivi.
+  async function reorder() {
+    setReordering(true);
+    setReorderError(false);
+    try {
+      const newBrief = await reorderBrief(brief.id);
+      onOpen(newBrief.id);
+    } catch {
+      setReorderError(true);
+      setReordering(false);
+    }
+  }
+
   return (
     <article
       className="brief-card order-card anim-up"
@@ -406,6 +420,15 @@ function OrderCard({ brief, index, onOpen }: CardProps) {
             </p>
           </div>
           <div className="brief-actions">
+            {order && (
+              <button
+                className="btn btn-plum btn-small"
+                onClick={reorder}
+                disabled={reordering}
+              >
+                {reordering ? "Envoi…" : "Recommander"}
+              </button>
+            )}
             <button
               className="btn btn-outline btn-small"
               onClick={() => onOpen(brief.id)}
@@ -435,9 +458,18 @@ function OrderCard({ brief, index, onOpen }: CardProps) {
           </dl>
         )}
         <p className="order-origin muted">Pour : {briefTitle(brief)}</p>
-        <p className="brief-next">
-          <strong>Prochaine étape :</strong> {nextStepText(brief)}
-        </p>
+        {order && (
+          <p className="reorder-hint">
+            « Recommander » passe une nouvelle commande du même arôme, dans la
+            même quantité, avec une nouvelle date de livraison.
+          </p>
+        )}
+        {reorderError && (
+          <p className="error">
+            La commande n'a pas pu être passée. Réessayez dans un instant.
+          </p>
+        )}
+        <p className="order-next">{nextStepText(brief)}</p>
       </div>
     </article>
   );

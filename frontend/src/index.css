@@ -2798,11 +2798,39 @@ button:disabled {
   font-size: 13px;
 }
 
-.brief-next {
-  margin: 12px 0 0;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: #fdf3f6;
+/* Sous l'étape en cours : ce qui se passe, sans encadré (façon suivi de livraison) */
+.step-current-text {
+  position: relative;
+  margin: 8px 0 0;
+  padding-left: 22px;
+  color: var(--step-current);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.step-current-text::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 7px;
+  width: 9px;
+  height: 9px;
+  border-left: 2px solid var(--step-current);
+  border-bottom: 2px solid var(--step-current);
+  border-bottom-left-radius: 4px;
+}
+
+.order-next {
+  margin: 10px 0 0;
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-now {
+  margin-top: 4px;
+  color: var(--ink);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -2973,10 +3001,6 @@ button:disabled {
 }
 
 .progress .is-current strong,
-.step-now {
-  color: var(--step-current);
-}
-
 .progress .is-todo strong {
   color: var(--ink-soft);
   font-weight: 600;
@@ -3126,6 +3150,62 @@ button:disabled {
 
 .next-steps .schedule-note {
   margin-top: 14px;
+}
+
+/* L'état d'une étape du suivi, écrit et pictographié */
+.progress-state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.progress-state.is-done {
+  color: var(--plum);
+}
+
+.progress-state.is-done .progress-icon {
+  border-color: var(--plum);
+  background: var(--plum);
+  color: var(--white);
+}
+
+.progress-state.is-current {
+  color: var(--step-current);
+}
+
+.progress-state.is-todo {
+  color: var(--ink-soft);
+}
+
+.progress-state.is-todo .progress-icon {
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  color: transparent;
+}
+
+.progress-date {
+  font-size: 13px;
+}
+
+/* Sur mobile, chaque étape écrit déjà son état : la légende n'apporte plus rien */
+@media (max-width: 640px) {
+  .step-legend {
+    display: none;
+  }
 }
 
 /* Bulle « i » : explication d'une étape, au survol, au clavier ou au toucher */
