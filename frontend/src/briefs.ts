@@ -143,9 +143,9 @@ export function nextStepText(brief: Brief): string {
     return "Échantillons en route : testez-les dès réception. Vous pouvez déjà commander.";
   }
   if (brief.step === 2) {
-    return "Un expert sélectionne les arômes à vous faire goûter. Rien à faire de votre côté.";
+    return "Un expert sélectionne les arômes à vous faire goûter. Vous pourrez commander dès l'envoi des échantillons.";
   }
-  return "Votre brief est transmis : un expert va le prendre en charge. Rien à faire de votre côté.";
+  return "Votre brief est transmis : un expert va le prendre en charge. Vous pourrez commander dès l'envoi des échantillons.";
 }
 
 /** Les filtres du tableau de bord, par statut de la demande. */
