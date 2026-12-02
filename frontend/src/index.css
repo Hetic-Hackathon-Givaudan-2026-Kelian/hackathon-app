@@ -2805,11 +2805,11 @@ button:disabled {
   font-weight: 600;
 }
 
-.progress-now {
-  margin-top: 4px;
+.progress-lead {
+  margin: 4px 0 16px;
   color: var(--ink);
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .brief-aroma {
