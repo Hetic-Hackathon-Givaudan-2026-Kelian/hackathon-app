@@ -157,7 +157,7 @@ export default function App() {
     show("landing", { replace: true });
   }
 
-  async function sendBrief(message: string) {
+  async function sendBrief(message: string, desiredSamplesDate: string) {
     setSending(true);
     setSendError(null);
     try {
@@ -181,6 +181,7 @@ export default function App() {
             lead_time_days: toNumber(aroma.leadTime),
           })),
           message: message.trim() || null,
+          desired_samples_date: desiredSamplesDate || null,
         }),
       });
       if (!response.ok) throw new Error();

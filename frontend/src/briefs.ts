@@ -23,6 +23,8 @@ export type Brief = {
   answers: string[];
   /** La question d'Umi avant chaque réponse (absente sur les anciennes demandes). */
   questions?: string[];
+  /** Date souhaitée de réception des échantillons (facultative). */
+  desired_samples_date?: string | null;
   aromas: BriefAroma[];
   message: string | null;
   step: number;
