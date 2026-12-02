@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import type { AromaCardData } from "../aromas";
 import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
-import Ribbon from "../components/Ribbon";
 import SensoryBubble from "../components/SensoryBubble";
 import { sensoryProfile } from "../sensory";
 import type { AnswerSource, Message } from "../useChat";
@@ -166,7 +165,6 @@ export default function Conversation({
             <span key={messages.length} className="ambient-flash" />
           )}
         </div>
-        <Ribbon />
 
         <section className="question-zone" aria-live="polite">
           <SensoryBubble

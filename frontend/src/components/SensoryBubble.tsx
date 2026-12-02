@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { sensoryProfile } from "../sensory";
+import AromaParticles from "./AromaParticles";
 
 type Props = {
   answers: string[];
@@ -66,6 +67,16 @@ export default function SensoryBubble({ answers, thinking = false }: Props) {
       }
     >
       <div className="sensory-shell" aria-hidden="true">
+        <AromaParticles
+          colors={profile.colors}
+          thinking={thinking}
+          burstKey={profile.notes.length}
+          burstColor={
+            profile.notes.length > 0
+              ? profile.noteColors[profile.notes[profile.notes.length - 1]]
+              : null
+          }
+        />
         {/* Les ondes, comme un sonar, pendant qu'Umi réfléchit */}
         <span className="sensory-ring" />
         <span className="sensory-ring" />
