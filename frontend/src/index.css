@@ -2456,9 +2456,27 @@ button:disabled {
   min-width: 0;
 }
 
-.space-list > h2 {
+.space-list > h2,
+.space-list-head h2 {
   margin: 0 0 4px;
   font-size: 28px;
+}
+
+.space-list-head p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* À qui appartient cet espace : la société du client connecté */
+.space-hero .space-owner {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 70%);
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .brief-tools {
