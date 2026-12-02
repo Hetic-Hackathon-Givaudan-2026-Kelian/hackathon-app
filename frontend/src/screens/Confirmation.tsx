@@ -86,7 +86,7 @@ export default function Confirmation({
               Suivre ma demande <span aria-hidden="true">→</span>
             </button>
             <button className="btn btn-outline" onClick={onNew}>
-              Démarrer une nouvelle demande
+              Nouvelle demande avec Umi
             </button>
           </div>
         </section>

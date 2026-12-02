@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import {
+  briefApplication,
   BRIEF_FILTERS,
   BRIEF_SORTS,
   briefTitle,
@@ -10,6 +11,7 @@ import {
   formatDate,
   matchesFilter,
   matchesSearch,
+  nextStepText,
   sortBriefs,
   type Brief,
   type BriefFilter,
@@ -19,6 +21,7 @@ import Header from "../components/Header";
 import HelpCard from "../components/HelpCard";
 import Ribbon from "../components/Ribbon";
 import StepChecks from "../components/StepChecks";
+import { sensoryProfile } from "../sensory";
 import type { User } from "../user";
 
 type Props = {
@@ -79,16 +82,24 @@ export default function Dashboard({
       <section className="space-hero">
         <Ribbon />
         <div className="space-hero-text anim-up">
+          <p className="space-owner">Espace client · {user.company}</p>
           <h1>Bonjour {user.firstName},</h1>
           <p>
-            Un nouveau projet de goût ? Dites-le à Umi, il s'occupe du reste.
+            Retrouvez ici vos demandes d'arômes alimentaires. Un nouveau projet
+            de goût ? Dites-le à Umi, il s'occupe du reste.
           </p>
         </div>
       </section>
 
       <main className="space-main">
         <section className="space-list" aria-labelledby="mes-demandes">
-          <h2 id="mes-demandes">Mes demandes</h2>
+          <div className="space-list-head">
+            <h2 id="mes-demandes">Mes demandes d'arômes</h2>
+            <p className="muted">
+              Demandes de {user.company}, sur le compte de {user.firstName}{" "}
+              {user.lastName}
+            </p>
+          </div>
 
           {/* L'action principale, en tête de liste : c'est ici qu'on lance une demande */}
           <section
@@ -223,7 +234,11 @@ export default function Dashboard({
                     </button>
                   </div>
                 </div>
+                <BriefAromaLine brief={brief} />
                 <StepChecks step={brief.step} />
+                <p className="brief-next">
+                  <strong>Prochaine étape :</strong> {nextStepText(brief)}
+                </p>
               </div>
             </article>
           ))}
@@ -232,5 +247,26 @@ export default function Dashboard({
         <HelpCard />
       </main>
     </div>
+  );
+}
+
+/** L'arôme recherché d'un côté, son application de l'autre (retour de test F03). */
+function BriefAromaLine({ brief }: { brief: Brief }) {
+  const notes = sensoryProfile(brief.answers).notes;
+  const application = briefApplication(brief);
+  if (notes.length === 0 && !application) return null;
+  return (
+    <p className="brief-aroma">
+      {notes.length > 0 && (
+        <span>
+          <span className="muted">Arôme recherché :</span> {notes.join(" · ")}
+        </span>
+      )}
+      {application && (
+        <span>
+          <span className="muted">Application :</span> {application}
+        </span>
+      )}
+    </p>
   );
 }

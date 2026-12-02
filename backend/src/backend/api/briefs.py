@@ -105,7 +105,14 @@ def reorder_brief(brief_id: str) -> Brief:
     )
     brief = Brief(
         **previous.model_dump(
-            include={"client", "answers", "questions", "aromas", "message"}
+            include={
+                "client",
+                "answers",
+                "questions",
+                "aromas",
+                "message",
+                "desired_samples_date",
+            }
         ),
         id=f"DEM-{now:%Y%m%d}-{token_hex(2).upper()}",
         created_at=now,

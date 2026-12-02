@@ -16,7 +16,7 @@ import {
   type Brief,
 } from "../briefs";
 import Header from "../components/Header";
-import { estimatedSchedule } from "../schedule";
+import { estimatedSchedule, formatDay } from "../schedule";
 import HelpCard from "../components/HelpCard";
 import InfoTip from "../components/InfoTip";
 import { briefDetails, briefSynthesis } from "../synthesis";
@@ -202,6 +202,13 @@ export default function Tracking({
                 démonstration. En production, elles viendraient du planning des
                 équipes Givaudan.
               </p>
+              {brief.desired_samples_date && (
+                <p className="schedule-note">
+                  Réception souhaitée des échantillons : le{" "}
+                  {formatDay(new Date(brief.desired_samples_date))}. Votre
+                  contact vous confirme si cette date est tenable.
+                </p>
+              )}
             </section>
 
             {brief.order && (
