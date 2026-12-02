@@ -11,6 +11,7 @@ import {
   formatDate,
   matchesFilter,
   matchesSearch,
+  nextStepText,
   sortBriefs,
   type Brief,
   type BriefFilter,
@@ -235,6 +236,9 @@ export default function Dashboard({
                 </div>
                 <BriefAromaLine brief={brief} />
                 <StepChecks step={brief.step} />
+                <p className="brief-next">
+                  <strong>Prochaine étape :</strong> {nextStepText(brief)}
+                </p>
               </div>
             </article>
           ))}
