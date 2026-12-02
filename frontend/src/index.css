@@ -2676,6 +2676,19 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+.brief-aroma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brief-aroma .muted {
+  font-weight: 500;
+}
+
 .step-checks {
   display: flex;
   flex-wrap: wrap;

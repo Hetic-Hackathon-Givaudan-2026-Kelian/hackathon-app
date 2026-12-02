@@ -189,9 +189,54 @@ export function matchesSearch(brief: Brief, query: string): boolean {
 }
 
 /** Le titre d'une demande : la première chose que le client a dite à Umi. */
+/** Le titre d'une demande : « Arôme pour un yaourt… », pour ne pas la confondre
+ *  avec un produit fini (retour de test F02). */
 export function briefTitle(brief: Brief): string {
-  const first = brief.answers[0] ?? "Ma demande";
-  return first.charAt(0).toUpperCase() + first.slice(1);
+  const first = (brief.answers[0] ?? "").trim();
+  if (!first) return "Demande d'arôme";
+  if (/^(un |une |l'|l’)?ar[oô]me/i.test(first)) {
+    return first.charAt(0).toUpperCase() + first.slice(1);
+  }
+  if (/^(un|une|des|du|de la|le|la|les|mon|ma|mes|notre|nos)\s/i.test(first)) {
+    return `Arôme pour ${first.charAt(0).toLowerCase()}${first.slice(1)}`;
+  }
+  return `Arôme : ${first}`;
+}
+
+/** Les grandes familles d'application, reconnues dans ce que dit le client. */
+const APPLICATIONS: { label: string; words: string[] }[] = [
+  {
+    label: "produits laitiers",
+    words: ["yaourt", "yogourt", "fromage blanc", "lait", "creme dessert"],
+  },
+  { label: "glaces", words: ["glace", "sorbet", "creme glacee"] },
+  {
+    label: "biscuits",
+    words: ["biscuit", "sable", "gateau", "cookie", "patisserie"],
+  },
+  {
+    label: "snacks",
+    words: ["chips", "snack", "aperitif", "apero", "crackers"],
+  },
+  {
+    label: "boissons",
+    words: ["boisson", "sirop", "limonade", "jus", "soda", "the glace"],
+  },
+  { label: "confiserie", words: ["bonbon", "confiserie", "chocolat"] },
+];
+
+/** L'application alimentaire de la demande (retour de test F03) : d'après l'arôme
+ *  commandé ou proposé (« Fraise - produits laitiers »), sinon d'après les mots du client. */
+export function briefApplication(brief: Brief): string | null {
+  const aromaName = brief.order?.aroma.name ?? brief.aromas[0]?.name ?? "";
+  const fromAroma = aromaName.split(" - ")[1]?.trim();
+  if (fromAroma) return fromAroma;
+  const said = normalizeText(brief.answers[0] ?? "");
+  return (
+    APPLICATIONS.find(({ words }) =>
+      words.some((word) => new RegExp(`(^|[^a-z])${word}`).test(said)),
+    )?.label ?? null
+  );
 }
 
 export function formatDate(iso: string): string {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import {
+  briefApplication,
   BRIEF_FILTERS,
   BRIEF_SORTS,
   briefTitle,
@@ -19,6 +20,7 @@ import Header from "../components/Header";
 import HelpCard from "../components/HelpCard";
 import Ribbon from "../components/Ribbon";
 import StepChecks from "../components/StepChecks";
+import { sensoryProfile } from "../sensory";
 import type { User } from "../user";
 
 type Props = {
@@ -231,6 +233,7 @@ export default function Dashboard({
                     </button>
                   </div>
                 </div>
+                <BriefAromaLine brief={brief} />
                 <StepChecks step={brief.step} />
               </div>
             </article>
@@ -240,5 +243,26 @@ export default function Dashboard({
         <HelpCard />
       </main>
     </div>
+  );
+}
+
+/** L'arôme recherché d'un côté, son application de l'autre (retour de test F03). */
+function BriefAromaLine({ brief }: { brief: Brief }) {
+  const notes = sensoryProfile(brief.answers).notes;
+  const application = briefApplication(brief);
+  if (notes.length === 0 && !application) return null;
+  return (
+    <p className="brief-aroma">
+      {notes.length > 0 && (
+        <span>
+          <span className="muted">Arôme recherché :</span> {notes.join(" · ")}
+        </span>
+      )}
+      {application && (
+        <span>
+          <span className="muted">Application :</span> {application}
+        </span>
+      )}
+    </p>
   );
 }
