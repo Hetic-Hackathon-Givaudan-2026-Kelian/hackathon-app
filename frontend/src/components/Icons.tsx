@@ -47,3 +47,40 @@ export function UserIcon() {
     </svg>
   );
 }
+
+export function FlaskIcon() {
+  return (
+    <svg {...base}>
+      <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" />
+      <path d="M7.5 15h9" />
+    </svg>
+  );
+}
+
+export function CartIcon() {
+  return (
+    <svg {...base}>
+      <path d="M3 4h2l2.4 11h11l2-8H6.2" />
+      <circle cx="9" cy="19.5" r="1.3" />
+      <circle cx="17" cy="19.5" r="1.3" />
+    </svg>
+  );
+}
+
+export function ClipboardIcon() {
+  return (
+    <svg {...base}>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" />
+    </svg>
+  );
+}
+
+export function BoxIcon() {
+  return (
+    <svg {...base}>
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+      <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
+    </svg>
+  );
+}
