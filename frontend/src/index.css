@@ -2690,23 +2690,58 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-/* Les deux blocs du tableau de bord : demandes d'échantillons, puis commandes */
-.brief-section {
+/* Le sélecteur entre les deux démarches : demandes d'échantillons / commandes */
+.space-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #f3e9ee;
+}
+
+.space-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.space-tab:hover {
+  color: var(--ink);
+}
+
+.space-tab[aria-selected="true"] {
+  background: var(--white);
+  color: var(--plum);
+  box-shadow: 0 2px 10px rgb(74 24 56 / 10%);
+}
+
+.space-tab:focus-visible {
+  outline: 2px solid var(--plum-soft);
+  outline-offset: 2px;
+}
+
+.brief-panel {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 12px;
 }
 
-.brief-section-head h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 2px;
-  font-size: 20px;
-}
-
-.brief-section-head p {
+.brief-panel-hint {
   margin: 0;
   font-size: 14px;
 }
