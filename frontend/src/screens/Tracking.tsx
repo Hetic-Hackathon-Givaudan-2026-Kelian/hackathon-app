@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import {
   briefTitle,
@@ -6,7 +6,6 @@ import {
   fetchBrief,
   formatDate,
   formatPrice,
-  NEXT_STEP,
   STEP_DESCRIPTIONS,
   STEP_STATE_LABELS,
   STEPS,
@@ -69,7 +68,8 @@ export default function Tracking({
       .catch(() => setError(true));
   }, [id]);
 
-  const title = brief ? briefTitle(brief) : "Suivi de demande";
+  // Le titre est la référence de la demande ; le projet passe en sous-titre.
+  const title = brief ? brief.id : "Suivi de demande";
   const lastUpdate = brief?.history.at(-1)?.date;
 
   const orderable = brief != null && canOrder(brief);
@@ -87,7 +87,7 @@ export default function Tracking({
         onHome={onBack}
       >
         <button className="btn btn-outline" onClick={onBack}>
-          Mes demandes
+          Revenir sur l'espace client
         </button>
         <button className="btn btn-outline" onClick={onLogout}>
           Se déconnecter
@@ -107,7 +107,7 @@ export default function Tracking({
           <h1>{title}</h1>
           {brief && (
             <p>
-              Créée le {formatDate(brief.created_at)} · Réf. {brief.id}
+              {briefTitle(brief)} · Créée le {formatDate(brief.created_at)}
               {lastUpdate &&
                 ` · Dernière mise à jour le ${formatDate(lastUpdate)}`}
             </p>
@@ -151,7 +151,11 @@ export default function Tracking({
           <div className="space-list">
             <section className="track-block anim-up">
               <div className="track-head">
-                <h2>Avancement</h2>
+                <h2>
+                  {brief.step < STEPS.length
+                    ? `Prochaine étape : ${STEPS[brief.step]}`
+                    : "Toutes les étapes sont terminées"}
+                </h2>
                 <ul className="step-legend" aria-hidden="true">
                   <li className="is-done">{STEP_STATE_LABELS.done}</li>
                   <li className="is-current">{STEP_STATE_LABELS.current}</li>
@@ -286,20 +290,16 @@ export default function Tracking({
               <p className="brief-synthesis">
                 {briefSynthesis(brief.answers, brief.questions)}
               </p>
-              <ul className="answers answers-static">
-                {briefDetails(brief.answers, brief.questions).map(
-                  (detail, index) => (
-                    <li key={index} className="answer-pill">
-                      <span className="answer-text">
-                        <span className="answer-label">{detail.label} :</span>{" "}
-                        {detail.value}
-                      </span>
-                    </li>
-                  ),
-                )}
-              </ul>
               {showFull && (
                 <dl className="brief-full">
+                  {briefDetails(brief.answers, brief.questions).map(
+                    (detail, index) => (
+                      <Fragment key={index}>
+                        <dt>{detail.label}</dt>
+                        <dd>{detail.value}</dd>
+                      </Fragment>
+                    ),
+                  )}
                   <dt>Arômes joints</dt>
                   <dd>
                     {brief.aromas.length > 0
@@ -326,22 +326,6 @@ export default function Tracking({
           </div>
 
           <div className="side-stack">
-            <aside className="side-card next-card">
-              <h2>Prochaine étape</h2>
-              <p>
-                {orderable
-                  ? "Vos échantillons sont arrivés ? Commandez l'arôme retenu, votre contact confirme le devis."
-                  : NEXT_STEP[brief.step]}
-              </p>
-              {orderable && (
-                <button
-                  className="btn btn-light btn-block"
-                  onClick={() => onOrder(brief.id)}
-                >
-                  Commander
-                </button>
-              )}
-            </aside>
             <HelpCard title="Mon contact Givaudan" />
           </div>
         </main>

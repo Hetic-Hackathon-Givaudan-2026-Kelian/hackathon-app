@@ -9,7 +9,7 @@
   --peach-light: #fcebe3;
   --rose: #f3d3d8;
   --line: #ead9d6;
-  --step-current: #d4567a;
+  --step-current: #7c3aed;
   --white: #ffffff;
   --radius: 999px;
   font-family: "Manrope", system-ui, sans-serif;
@@ -2798,29 +2798,6 @@ button:disabled {
   font-size: 13px;
 }
 
-/* Sous l'étape en cours : ce qui se passe, sans encadré (façon suivi de livraison) */
-.step-current-text {
-  position: relative;
-  margin: 8px 0 0;
-  padding-left: 22px;
-  color: var(--step-current);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.step-current-text::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 7px;
-  width: 9px;
-  height: 9px;
-  border-left: 2px solid var(--step-current);
-  border-bottom: 2px solid var(--step-current);
-  border-bottom-left-radius: 4px;
-}
-
 .order-next {
   margin: 10px 0 0;
   color: var(--plum);
@@ -2913,10 +2890,10 @@ button:disabled {
 @keyframes step-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(212 86 122 / 35%);
+    box-shadow: 0 0 0 0 rgb(124 58 237 / 35%);
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(212 86 122 / 0%);
+    box-shadow: 0 0 0 5px rgb(124 58 237 / 0%);
   }
 }
 

@@ -374,7 +374,7 @@ function SampleCard({
           </div>
         </div>
         <BriefAromaLine brief={brief} />
-        <StepChecks step={brief.step} currentText={nextStepText(brief)} />
+        <StepChecks step={brief.step} />
       </div>
     </article>
   );
