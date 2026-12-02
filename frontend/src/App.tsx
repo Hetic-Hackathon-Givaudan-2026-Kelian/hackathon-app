@@ -50,7 +50,8 @@ export default function App() {
   const chat = useChat();
 
   const aromas = chat.aromas.map(toCardData);
-  const selected = selection ?? aromas.map((aroma) => aroma.id);
+  // Aucun arôme coché d'office : c'est le client qui choisit ce qu'il joint (retour de test F08).
+  const selected = selection ?? [];
   const attached = aromas.filter((aroma) => selected.includes(aroma.id));
   const answers = chat.messages
     .filter((message) => message.role === "user")
