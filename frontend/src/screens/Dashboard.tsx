@@ -81,18 +81,31 @@ export default function Dashboard({
         <div className="space-hero-text anim-up">
           <h1>Bonjour {user.firstName},</h1>
           <p>
-            Décrivez votre produit avec vos mots, l'assistant vous guide
-            question après question.
+            Un nouveau projet de goût ? Dites-le à Umi, il s'occupe du reste.
           </p>
         </div>
-        <button className="btn btn-plum btn-cta anim-up" onClick={onNew}>
-          Nouvelle demande avec Umi <span aria-hidden="true">→</span>
-        </button>
       </section>
 
       <main className="space-main">
         <section className="space-list" aria-labelledby="mes-demandes">
           <h2 id="mes-demandes">Mes demandes</h2>
+
+          {/* L'action principale, en tête de liste : c'est ici qu'on lance une demande */}
+          <section
+            className="start-card anim-up"
+            aria-labelledby="nouvelle-demande"
+          >
+            <div>
+              <h3 id="nouvelle-demande">Nouvelle demande avec Umi</h3>
+              <p>
+                Décrivez le produit à aromatiser avec vos mots. Umi pose les
+                questions utiles et rédige le brief.
+              </p>
+            </div>
+            <button className="btn btn-plum" onClick={onNew}>
+              Commencer <span aria-hidden="true">→</span>
+            </button>
+          </section>
 
           {error && (
             <p className="error">
@@ -102,12 +115,10 @@ export default function Dashboard({
           )}
           {!error && briefs === null && <p className="muted">Chargement…</p>}
           {briefs?.length === 0 && (
-            <div className="empty-card">
-              <p>Vous n'avez pas encore de demande.</p>
-              <button className="btn btn-plum" onClick={onNew}>
-                Décrire mon projet à Umi
-              </button>
-            </div>
+            <p className="muted">
+              Vous n'avez pas encore de demande : commencez par décrire votre
+              projet à Umi.
+            </p>
           )}
 
           {briefs && briefs.length > 0 && (
@@ -216,20 +227,6 @@ export default function Dashboard({
               </div>
             </article>
           ))}
-
-          {briefs && briefs.length > 0 && (
-            <button className="new-brief-card" onClick={onNew}>
-              <span className="new-brief-plus" aria-hidden="true">
-                +
-              </span>
-              <span>
-                <strong>Un nouveau projet ?</strong>
-                <span className="muted">
-                  Décrivez-le à Umi avec vos mots, en quelques questions.
-                </span>
-              </span>
-            </button>
-          )}
         </section>
 
         <HelpCard />

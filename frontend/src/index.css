@@ -3070,45 +3070,40 @@ button:disabled {
 }
 
 /* Le rappel en bas de la liste : créer une nouvelle demande avec Umi */
-.new-brief-card {
+/* « Nouvelle demande avec Umi » : la grande carte en pointillés en tête de la liste */
+.start-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  margin-top: 16px;
-  padding: 18px 22px;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
   border: 1.5px dashed var(--plum-soft);
   border-radius: 18px;
-  background: var(--white);
-  color: var(--ink);
-  text-align: left;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  background: #fdf3f6;
 }
 
-.new-brief-card:hover {
-  border-color: var(--plum);
-  background: var(--peach-light);
+.start-card h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
 }
 
-.new-brief-card > span:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.start-card p {
+  margin: 0;
+  max-width: 440px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.new-brief-plus {
-  display: grid;
-  place-items: center;
+.start-card .btn {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--plum);
-  color: var(--white);
-  font-size: 22px;
-  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .start-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 /* Calendrier estimé du suivi : fait (✓), estimé (≈) ou règle fixe (i) */
