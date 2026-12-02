@@ -2676,6 +2676,15 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+.brief-next {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fdf3f6;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .brief-aroma {
   display: flex;
   flex-wrap: wrap;

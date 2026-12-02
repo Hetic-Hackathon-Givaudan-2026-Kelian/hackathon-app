@@ -129,6 +129,23 @@ export function canOrder(brief: Brief): boolean {
   return brief.step >= 3 && brief.step < 5 && brief.order == null;
 }
 
+/** Ce que le client peut faire, ou doit attendre, selon le statut (retour de test F05). */
+export function nextStepText(brief: Brief): string {
+  if (brief.order != null || brief.step >= 5) {
+    return "Commande confirmée : suivez la livraison et la facture dans le suivi.";
+  }
+  if (brief.step === 4) {
+    return "Échantillons reçus : donnez votre avis à votre contact, puis commandez l'arôme retenu.";
+  }
+  if (brief.step === 3) {
+    return "Échantillons en route : testez-les dès réception. Vous pouvez déjà commander.";
+  }
+  if (brief.step === 2) {
+    return "Un expert sélectionne les arômes à vous faire goûter. Rien à faire de votre côté.";
+  }
+  return "Votre brief est transmis : un expert va le prendre en charge. Rien à faire de votre côté.";
+}
+
 /** Les filtres du tableau de bord, par statut de la demande. */
 export type BriefFilter = "all" | "in_progress" | "to_order" | "ordered";
 
