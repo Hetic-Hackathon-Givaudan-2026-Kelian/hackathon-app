@@ -78,6 +78,8 @@ const SOFT_WORDS = ["doux", "sucre", "rond", "leger", "onctueux"];
 export type SensoryProfile = {
   colors: string[];
   notes: string[];
+  /** Les notes repérées avec leur couleur, pour les étiquettes sous la bulle. */
+  noteColors: Record<string, string>;
   /** Durée d'un cycle de l'animation, en secondes : plus c'est vif, plus ça bouge. */
   speed: number;
 };
@@ -100,15 +102,20 @@ export function sensoryProfile(answers: string[]): SensoryProfile {
     ...DEFAULT_COLORS,
   ].slice(0, 3);
   const notes = matchedNotes.map((note) => note.label);
+  const noteColors: Record<string, string> = Object.fromEntries(
+    matchedNotes.map((note) => [note.label, note.color]),
+  );
 
   let speed = 9;
   if (LIVELY_WORDS.some((word) => allAnswers.includes(word))) {
     notes.push("vif");
+    noteColors.vif = "#ff7a59";
     speed = 5;
   } else if (SOFT_WORDS.some((word) => allAnswers.includes(word))) {
     notes.push("doux");
+    noteColors.doux = "#f4b6c2";
     speed = 13;
   }
 
-  return { colors, notes, speed };
+  return { colors, notes, noteColors, speed };
 }

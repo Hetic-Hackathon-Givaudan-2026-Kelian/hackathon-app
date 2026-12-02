@@ -5,6 +5,7 @@ import AromaCard from "../components/AromaCard";
 import Header from "../components/Header";
 import Ribbon from "../components/Ribbon";
 import SensoryBubble from "../components/SensoryBubble";
+import { sensoryProfile } from "../sensory";
 import type { AnswerSource, Message } from "../useChat";
 import type { User } from "../user";
 
@@ -22,6 +23,23 @@ type Props = {
   selected: string[];
   onToggle: (id: string) => void;
 };
+
+/** Durée minimale de la réflexion affichée. En démo, les réponses viennent du cache et
+ *  arrivent tout de suite : on laisse le temps de voir ce qu'Umi fait. En production,
+ *  le modèle met de toute façon plusieurs secondes. */
+const MIN_THINKING_MS = 1800;
+/** Les étapes réelles du traitement d'une réponse, cochées l'une après l'autre. */
+const THINKING_STEPS = [
+  "Réponse comprise",
+  "Profil sensoriel mis à jour",
+  "Recherche dans le catalogue",
+];
+const STEP_INTERVAL_MS = 550;
+
+/** L'heure actuelle, lue seulement au clic et dans le minuteur (jamais pendant le rendu). */
+function currentTimeMs(): number {
+  return Date.now();
+}
 
 const OPENING =
   "Parlez-moi de votre projet : quel produit préparez-vous, et quel goût imaginez-vous ?";
@@ -42,6 +60,30 @@ export default function Conversation({
   onToggle,
 }: Props) {
   const [input, setInput] = useState("");
+  const [thinkingStartedAt, setThinkingStartedAt] = useState<number | null>(
+    null,
+  );
+  const [thinkingElapsedMs, setThinkingElapsedMs] = useState(0);
+  const loadingRef = useRef(loading);
+
+  useEffect(() => {
+    loadingRef.current = loading;
+  }, [loading]);
+
+  // La réflexion s'arrête quand la réponse est là ET que la durée minimale est passée.
+  useEffect(() => {
+    if (thinkingStartedAt === null) return;
+    const timerId = setInterval(() => {
+      const elapsed = currentTimeMs() - thinkingStartedAt;
+      setThinkingElapsedMs(elapsed);
+      if (elapsed >= MIN_THINKING_MS && !loadingRef.current) {
+        setThinkingStartedAt(null);
+      }
+    }, 120);
+    return () => clearInterval(timerId);
+  }, [thinkingStartedAt]);
+
+  const thinking = loading || thinkingStartedAt !== null;
 
   const opening = user ? `Bonjour ${user.firstName}. ${OPENING}` : OPENING;
 
@@ -73,10 +115,14 @@ export default function Conversation({
   }, [answers.length]);
 
   function submit(text: string) {
-    if (!text.trim() || loading) return;
+    if (!text.trim() || thinking) return;
+    setThinkingStartedAt(currentTimeMs());
+    setThinkingElapsedMs(0);
     onSend(text);
     setInput("");
   }
+
+  const profile = sensoryProfile(answers.map((answer) => answer.text));
 
   return (
     <div className="page page-conversation">
@@ -102,10 +148,31 @@ export default function Conversation({
       </Header>
 
       <main className="conversation">
+        {/* Lumière d'ambiance aux couleurs du projet : plus vive quand Umi réfléchit */}
+        <div
+          className={`ambient-light ${thinking ? "is-thinking" : ""}`}
+          aria-hidden="true"
+          style={
+            {
+              "--ambient-1": profile.colors[0],
+              "--ambient-2": profile.colors[1],
+            } as React.CSSProperties
+          }
+        >
+          <span className="ambient-glow" />
+          <span className="ambient-glow" />
+          {/* Un éclat doux à chaque nouvelle réponse d'Umi */}
+          {!thinking && messages.length > 0 && (
+            <span key={messages.length} className="ambient-flash" />
+          )}
+        </div>
         <Ribbon />
 
         <section className="question-zone" aria-live="polite">
-          <SensoryBubble answers={answers.map((answer) => answer.text)} />
+          <SensoryBubble
+            answers={answers.map((answer) => answer.text)}
+            thinking={thinking}
+          />
           {answers.length > 0 && (
             <div className="answers-wrap">
               <p className="answers-label">Votre projet</p>
@@ -123,19 +190,42 @@ export default function Conversation({
             </div>
           )}
 
-          {loading ? (
-            <p className="thinking anim-up">
-              Umi cherche dans le catalogue
-              <span className="dots">
-                <span />
-                <span />
-                <span />
-              </span>
-            </p>
+          {thinking ? (
+            <ol className="thinking-steps anim-up" aria-label="Umi réfléchit">
+              {THINKING_STEPS.map((step, index) => {
+                const isLast = index === THINKING_STEPS.length - 1;
+                const started = thinkingElapsedMs >= index * STEP_INTERVAL_MS;
+                const done = isLast
+                  ? !loading && thinkingElapsedMs >= MIN_THINKING_MS - 200
+                  : thinkingElapsedMs >= (index + 1) * STEP_INTERVAL_MS;
+                if (!started) return null;
+                return (
+                  <li
+                    key={step}
+                    className={`thinking-step ${done ? "is-done" : ""}`}
+                  >
+                    <span className="thinking-mark" aria-hidden="true">
+                      {done ? "✓" : ""}
+                    </span>
+                    {step}
+                    {!done && (
+                      <span className="dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
           ) : aromas.length > 0 ? (
             <div key="resultats" className="anim-up results">
-              <h1 className="question">
-                Voici les arômes du catalogue qui correspondent à votre projet
+              <h1
+                className="question"
+                aria-label="Voici les arômes du catalogue qui correspondent à votre projet"
+              >
+                <WordByWord text="Voici les arômes du catalogue qui correspondent à votre projet" />
               </h1>
               <p className="hint">
                 Sélectionnez ceux que vous souhaitez joindre à votre demande.
@@ -161,7 +251,9 @@ export default function Conversation({
             </div>
           ) : (
             <div key={question} className="anim-up">
-              <h1 className="question">{question}</h1>
+              <h1 className="question" aria-label={question}>
+                <WordByWord text={question} />
+              </h1>
               {source && <SourceBadge source={source} />}
               {notice && (
                 <p className="notice" role="status">
@@ -210,13 +302,13 @@ export default function Conversation({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Décrivez votre idée, vos envies, vos contraintes…"
-            disabled={loading}
+            disabled={thinking}
             aria-label="Votre réponse"
           />
           <button
             className="send"
             aria-label="Envoyer"
-            disabled={loading || !input.trim()}
+            disabled={thinking || !input.trim()}
           >
             ↑
           </button>
@@ -243,5 +335,36 @@ function SourceBadge({ source }: { source: AnswerSource }) {
       {source.model && ` · ${source.model}`}
       {date && ` · ${date}`}
     </p>
+  );
+}
+
+/** La phrase apparaît mot à mot, avec un léger flou qui se dissipe : Umi « formule ». */
+function WordByWord({ text }: { text: string }) {
+  // « ? », « ! », « : »… restent collés au mot d'avant (espace insécable), comme en français.
+  const words = text
+    .split(/\s+/)
+    .filter(Boolean)
+    .reduce<string[]>((joined, word) => {
+      if (/^[?!:;»]$/.test(word) && joined.length > 0) {
+        joined[joined.length - 1] += `\u00a0${word}`;
+      } else {
+        joined.push(word);
+      }
+      return joined;
+    }, []);
+  return (
+    <>
+      {words.map((word, index) => (
+        <span
+          key={index}
+          className="word"
+          aria-hidden="true"
+          style={{ "--w": index } as React.CSSProperties}
+        >
+          {word}
+          {index < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
   );
 }
