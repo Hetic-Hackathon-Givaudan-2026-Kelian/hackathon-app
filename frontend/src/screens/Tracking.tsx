@@ -75,7 +75,9 @@ export default function Tracking({
       <Header
         trail={[
           { label: "Espace client", onClick: onBack },
-          `Suivi : ${title}`,
+          brief && (brief.order != null || brief.step >= 5)
+            ? `Commande : ${title}`
+            : `Suivi : ${title}`,
         ]}
         user={user}
         onHome={onBack}
@@ -91,6 +93,13 @@ export default function Tracking({
       <section className="space-hero">
         <Ribbon />
         <div className="space-hero-text anim-up">
+          {brief && (
+            <p className="track-kind">
+              {brief.order != null || brief.step >= 5
+                ? "Commande"
+                : "Demande d'échantillons"}
+            </p>
+          )}
           <h1>{title}</h1>
           {brief && (
             <p>
